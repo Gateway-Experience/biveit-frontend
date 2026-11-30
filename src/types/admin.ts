@@ -27,6 +27,18 @@ export type AdminProject = {
 // One user on the admin's users page (GET /admin/users). last_active_at: the newest of their last chat message, their
 // last project edit and signing up (browsing alone doesn't move it). cost_usd: all their agents ever cost, at today's
 // prices.
+// A message sent through Contact us (GET /admin/support-requests). `email` is only where they asked us to reply;
+// user_id is who was signed in when they sent it, if anyone.
+export type AdminSupportRequest = {
+  id: number;
+  email: string;
+  message: string;
+  user_id: number | null;
+  answered_at: string | null;
+  answered_by_username: string | null;
+  created_at: string;
+};
+
 export type AdminUser = {
   id: number;
   email: string | null; // null for guests

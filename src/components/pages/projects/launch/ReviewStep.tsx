@@ -9,7 +9,7 @@ import { DnsRecordsTable } from 'src/components/pages/projects/launch/LaunchProg
 import OtherPaymentContacts from 'src/components/pages/projects/launch/OtherPaymentContacts';
 import { Button } from 'src/components/shadui/button';
 import { Checkbox } from 'src/components/shadui/checkbox';
-import { formatUsd } from 'src/services/pricing';
+import { formatUsd, getRegularPrice } from 'src/services/pricing';
 import type { DnsRecord, DomainChoice, LaunchPlan, PlanKey, Registrant } from 'src/types/launch';
 
 // Intentions: the last screen before paying -- every line with what it costs today, what renews when and for how
@@ -63,7 +63,8 @@ export default function ReviewStep({ projectId, projectName, plan, plans, domain
   const dueToday = (planInfo?.price_usd || 0) + domainToday;
   const planRenewsInDays = plan === 'yearly' ? 365 : 30;
   const lines = _.compact([
-    planInfo && { key: 'plan', label: t('launch_review_plan_line', { plan: t(`launch_plan_${planInfo.key}`) }), today: planInfo.price_usd, regular: null },
+    // The plan's usual price crossed out while it's on sale (display only: today's price is what's charged).
+    planInfo && { key: 'plan', label: t('launch_review_plan_line', { plan: t(`launch_plan_${planInfo.key}`) }), today: planInfo.price_usd, regular: getRegularPrice(planInfo.key) },
     isBuyingDomain && {
       key: 'domain',
       label: t('launch_review_domain_line', { domain: domain.name }),

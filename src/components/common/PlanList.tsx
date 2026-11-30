@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import { CheckIcon } from 'lucide-react';
 
 import PriceTagBadge from 'src/components/common/PriceTagBadge';
+import RegularPrice from 'src/components/common/RegularPrice';
 import { getPriceLabels, PLANS } from 'src/services/pricing';
 import type { PlanKey } from 'src/types/launch';
 
@@ -54,6 +55,7 @@ export default function PlanList({ className, selectedPlanId, onSelect, hiddenPl
               <p className='mt-0.5 text-xs text-muted-foreground'>{t(plan.taglineKey)}</p>
             </div>
             <div className='shrink-0 text-right'>
+              <RegularPrice price={plan.regularPriceParam && prices[plan.regularPriceParam]} className='text-xs' />
               <p className='whitespace-nowrap'>
                 <span className='font-heading text-lg font-bold'>{prices[plan.priceParam]}</span>
                 <span className='ml-1 text-xs text-muted-foreground'>{t(plan.periodKey)}</span>

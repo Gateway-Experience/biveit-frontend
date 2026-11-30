@@ -257,7 +257,22 @@ function focusCheckedMenuItem(menuName: string) {
   });
 }
 
+// The time zones a browser in Vietnam reports (the older name is still around on some systems).
+const _VIETNAM_TIME_ZONES = ['Asia/Ho_Chi_Minh', 'Asia/Saigon'];
+
+// [Pure-ish] Whether the visitor seems to be in Vietnam, going by the time zone their device is set to. It's the
+// device's own setting, read without asking anyone, so it's a hint (a traveller's laptop may still be on home time),
+// good for picking a first language, not for anything that matters.
+function isLikelyInVietnam() {
+  try {
+    return _.includes(_VIETNAM_TIME_ZONES, Intl.DateTimeFormat().resolvedOptions().timeZone);
+  } catch {
+    return false;
+  }
+}
+
 export {
+  isLikelyInVietnam,
   pruneVietnameseAccentMarks,
   itemListStrToArray,
   sleep,

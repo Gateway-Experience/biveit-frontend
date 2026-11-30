@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/commissioner";
+@import "@fontsource-variable/epilogue";
+@import "@fontsource-variable/manrope";
 @plugin "@tailwindcss/typography";
 
 /* `.force-light` pins a subtree to the light theme even when the app is in dark mode (e.g. PublicLayout,
@@ -36,13 +38,15 @@
   --color-brand-lavender: var(--brand-lavender);
   --color-backdrop-top: var(--backdrop-top);
   --color-backdrop-bottom: var(--backdrop-bottom);
-  /* One font for everything: Commissioner, a Myriad-like humanist sans, for headings and body alike (the
+  /* One font for everything: Commissioner (on Vietnamese pages Epilogue, with Manrope headings: see --brand-font), a Myriad-like humanist sans, for headings and body alike (the
      heading token stays so headings can move to their own font again with a one-line change). It covers
      Latin, Vietnamese and Cyrillic. Pick fonts that ship a Vietnamese subset, otherwise accented letters get
      patched in from a fallback font and look mismatched. Chinese, Japanese and Korean fall through to the
      system UI font, which looks native on each OS. */
-  --font-heading: 'Commissioner Variable', system-ui, sans-serif;
-  --font-sans: 'Commissioner Variable', system-ui, sans-serif;
+  /* They read --brand-heading-font and --brand-font (below): Commissioner for both, or on a Vietnamese page
+     Manrope for headings and Epilogue for the rest. */
+  --font-heading: var(--brand-heading-font);
+  --font-sans: var(--brand-font);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -592,3 +596,15 @@
   100% { opacity: 0; }
 }
 
+/* The fonts everything's set in (the theme's --font-sans reads --brand-font, --font-heading reads
+   --brand-heading-font): Commissioner for both, except on a Vietnamese page (<html lang="vi">), which has Epilogue for
+   text and Manrope for headings and titles: their Vietnamese reads more naturally, with the accents sitting the way
+   people are used to. The browser only downloads those two when a Vietnamese page uses them. */
+:root {
+  --brand-font: 'Commissioner Variable', system-ui, sans-serif;
+  --brand-heading-font: var(--brand-font);
+}
+:root:lang(vi) {
+  --brand-font: 'Epilogue Variable', system-ui, sans-serif;
+  --brand-heading-font: 'Manrope Variable', system-ui, sans-serif;
+}
