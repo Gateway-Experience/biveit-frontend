@@ -19,6 +19,7 @@ import PrivacyPolicy from 'src/components/pages/PrivacyPolicy';
 import TermsOfService from 'src/components/pages/TermsOfService';
 import CookiePolicy from 'src/components/pages/CookiePolicy';
 import Pricing from 'src/components/pages/Pricing';
+import ContactUs from 'src/components/pages/ContactUs';
 import { PATHS } from 'src/utils/constants';
 import ShowCase from 'src/components/pages/ShowCase';
 import AdminDashboard from 'src/components/pages/admin/AdminDashboard';
@@ -26,6 +27,7 @@ import AdminProjectDetail from 'src/components/pages/admin/AdminProjectDetail';
 import AdminDomainTest from 'src/components/pages/admin/AdminDomainTest';
 import AdminAiUsage from 'src/components/pages/admin/AdminAiUsage';
 import AdminUsers from 'src/components/pages/admin/AdminUsers';
+import AdminSupport from 'src/components/pages/admin/AdminSupport';
 import AdminConversation from 'src/components/pages/admin/AdminConversation';
 import { useStore } from 'src/state-store';
 import { isSignedInUser } from 'src/services/user';
@@ -58,7 +60,7 @@ function HomeRoute() {
   return _LANDING_URL ? <RedirectToLanding /> : <Navigate to={PATHS.login} replace />;
 }
 
-// Pages anyone can open (pricing, policies): inside the app with its sidebar when signed in, and with the
+// Pages anyone can open (pricing, policies, contact us): inside the app with its sidebar when signed in, and with the
 // landing page's top bar and footer otherwise, since that's where visitors come to them from.
 function OpenPageLayout() {
   const user = useStore(state => state.user);
@@ -84,12 +86,14 @@ function AppRoutes() {
         <Route path={PATHS.adminDomainTest} element={<AdminDomainTest />} />
         <Route path={PATHS.adminAiUsage} element={<AdminAiUsage />} />
         <Route path={PATHS.adminUsers} element={<AdminUsers />} />
+        <Route path={PATHS.adminSupport} element={<AdminSupport />} />
       </Route>
       <Route element={<OpenPageLayout />}>
         <Route path={PATHS.termsOfService} element={<TermsOfService />} />
         <Route path={PATHS.privacyPolicy} element={<PrivacyPolicy />} />
         <Route path={PATHS.cookiePolicy} element={<CookiePolicy />} />
         <Route path={PATHS.pricing} element={<Pricing />} />
+        <Route path={PATHS.contact} element={<ContactUs />} />
       </Route>
       <Route element={<DefaultLayout isWorkspace />}>
         <Route path={`${PATHS.projects}/:projectId`} element={<ProtectedRoute><ProjectDetail /></ProtectedRoute>} />

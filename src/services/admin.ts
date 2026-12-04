@@ -1,6 +1,6 @@
 import { callBe } from 'src/utils/request';
 import type {
-  AdminUser, AiCostReport, AiCostSeries, PlatformStatus, ProjectDeployments, ProjectPlan, ProjectPlanRequest, ProjectStatus,
+  AdminSupportRequest, AdminUser, AiCostReport, AiCostSeries, PlatformStatus, ProjectDeployments, ProjectPlan, ProjectPlanRequest, ProjectStatus,
   SandboxMode, ServerUsage,
 } from 'src/types/admin';
 import type { AiMessage } from 'src/types/chat';
@@ -29,6 +29,16 @@ async function getServerUsage(): Promise<ServerUsage> {
 
 async function getPlatformStatus(): Promise<PlatformStatus> {
   return callBe('/admin/platform');
+}
+
+// What people sent through Contact us, open or answered, newest first.
+async function getSupportRequests(isAnswered: boolean): Promise<AdminSupportRequest[]> {
+  return callBe({ url: '/admin/support-requests', params: { answered: isAnswered } });
+}
+
+// 409 when another admin got there first.
+async function markSupportRequestAnswered(requestId: number): Promise<void> {
+  await callBe({ method: 'POST', url: `/admin/support-requests/${requestId}/answered` });
 }
 
 // Every user, guests too, newest signup first. The page sorts and filters them itself.
@@ -175,6 +185,8 @@ export {
   getServerUsage,
   getPlatformStatus,
   getUsers,
+  getSupportRequests,
+  markSupportRequestAnswered,
   getProjectStatus,
   startProject,
   stopProject,

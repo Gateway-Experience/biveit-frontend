@@ -51,11 +51,12 @@ function PublicFooter() {
           <BrandLogo hasWordmark={false} markClassName='h-6' />
           {t('landing_footer_rights', { year: new Date().getFullYear(), appName: APP_NAME })}
         </div>
-        <div className='flex items-center gap-4'>
+        <div className='flex flex-wrap items-center justify-center gap-x-4 gap-y-1'>
           <Link to={PATHS.pricing} className='hover:text-foreground'>{t('pricing_nav')}</Link>
           <Link to={PATHS.termsOfService} className='hover:text-foreground'>{t('terms_title')}</Link>
           <Link to={PATHS.privacyPolicy} className='hover:text-foreground'>{t('landing_footer_privacy')}</Link>
           <Link to={PATHS.cookiePolicy} className='hover:text-foreground'>{t('cookie_policy_title')}</Link>
+          <Link to={PATHS.contact} className='hover:text-foreground'>{t('contact_title')}</Link>
         </div>
       </div>
     </footer>

@@ -37,10 +37,17 @@ const SIDEBAR_WIDTH_PX = 256;
 //   yearlyFreeDomainMaxPrice  on the yearly plan, a domain at this yearly price or less gets its first year free
 //                             (one per site, then its normal price); a dearer one gets nothing off
 //                             (biveit-backend's DOMAIN_PRICE_POINTS, `discountable`)
+//   monthlyRegularPrice, yearlyRegularPrice  the subscriptions' prices outside the sale, shown crossed out next to the
+//                             prices above. Display only: what's charged is always the price above (the backend's plans).
+//                             null = no sale for that plan, nothing crossed out.
+//   salePercentOff           what the sale tag says ("30% off"); null = no tag
 const PRICING = {
   oneTimePrice: 19,
   monthlyPrice: 19,
   yearlyPrice: 159,
+  monthlyRegularPrice: 29 as number | null,
+  yearlyRegularPrice: 229 as number | null,
+  salePercentOff: 30 as number | null,
   domainFromPrice: 10,
   yearlyFreeDomainMaxPrice: 20,
 };
@@ -84,10 +91,12 @@ const PATHS = {
   trash: '/projects/trash',
   archived: '/projects/archived',
   pricing: '/pricing',
+  contact: '/contact',
   admin: '/admin',
   adminDomainTest: '/admin/domain-name-test',
   adminAiUsage: '/admin/ai-usage',
   adminUsers: '/admin/users',
+  adminSupport: '/admin/support',
 };
 
 export {

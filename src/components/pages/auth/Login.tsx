@@ -157,6 +157,11 @@ export default function Login() {
           {isSubmitting && <Spinner />}
           {t('login_submit')}
         </Button>
+
+        <p className='text-center text-sm text-muted-foreground'>
+          {t('login_trouble')}{' '}
+          <Link to={PATHS.contact} data-link='contact' className='font-semibold text-foreground underline-offset-3 hover:underline'>{t('contact_title')}</Link>
+        </p>
       </form>
     </AuthPageLayout>
   );

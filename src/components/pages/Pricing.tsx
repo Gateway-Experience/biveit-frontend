@@ -5,6 +5,7 @@ import { CheckIcon, ChevronDownIcon, GlobeIcon } from 'lucide-react';
 
 import LinkButton from 'src/components/common/LinkButton';
 import PriceTagBadge from 'src/components/common/PriceTagBadge';
+import RegularPrice from 'src/components/common/RegularPrice';
 import { getPriceLabels, PLANS } from 'src/services/pricing';
 import { PATHS, SUPPORT_EMAIL } from 'src/utils/constants';
 
@@ -67,9 +68,16 @@ export default function Pricing() {
             )}
             <p className='relative font-heading text-lg font-semibold'>{t(plan.nameKey)}</p>
             <p className='relative mt-1 text-sm text-muted-foreground'>{t(plan.taglineKey)}</p>
-            <div className='relative mt-5 flex items-baseline gap-1.5'>
-              <span className='font-heading text-4xl font-bold tracking-[-0.03em]'>{prices[plan.priceParam]}</span>
-              <span className='text-sm text-muted-foreground'>{t(plan.periodKey)}</span>
+            <div className='relative mt-5'>
+              {/* While on sale: the usual price crossed out, with the sale tag, on a line of its own above the price. The
+                  line is kept (empty) on a card that isn't on sale, so the prices still line up across the cards. */}
+              <div className='flex h-7 items-center text-lg'>
+                <RegularPrice price={plan.regularPriceParam && prices[plan.regularPriceParam]} />
+              </div>
+              <div className='flex items-baseline gap-1.5'>
+                <span className='font-heading text-4xl font-bold tracking-[-0.03em]'>{prices[plan.priceParam]}</span>
+                <span className='text-sm text-muted-foreground'>{t(plan.periodKey)}</span>
+              </div>
             </div>
             {/* Rendered even when empty, as are the list and the domain: each card fills all six rows. */}
             <p className='relative mt-1 text-sm font-medium text-ring'>{plan.noteKey && t(plan.noteKey, prices)}</p>

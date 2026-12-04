@@ -4,8 +4,9 @@ import { cn } from 'cn';
 import { CheckIcon, MinusIcon } from 'lucide-react';
 
 import PriceTagBadge from 'src/components/common/PriceTagBadge';
+import RegularPrice from 'src/components/common/RegularPrice';
 import { Button } from 'src/components/shadui/button';
-import { formatUsd } from 'src/services/pricing';
+import { formatUsd, getRegularPrice } from 'src/services/pricing';
 import type { LaunchPlan, PlanKey } from 'src/types/launch';
 
 // Intentions: the launch dialog's first question -- how the user wants their site: monthly, yearly (highlighted:
@@ -63,6 +64,7 @@ export default function PlanStep({ plans, hideOneTime, onChoose }: {
         {_.map(shownKeys, key => {
           const plan = byKey[key];
           const isYearly = key === 'yearly';
+          const regularPrice = getRegularPrice(key);
           return (
             <div
               key={key}
@@ -80,6 +82,8 @@ export default function PlanStep({ plans, hideOneTime, onChoose }: {
                 {isYearly && <PriceTagBadge>{t('launch_best_value')}</PriceTagBadge>}
               </div>
               <div>
+                {/* The backend's plans only know what's charged; the usual price shown beside it comes from PRICING. */}
+                <RegularPrice price={_.isNil(regularPrice) ? null : money(regularPrice)} className='text-sm' />
                 <div className='text-xl font-bold'>{priceLine(plan)}</div>
                 {isYearly && byKey.monthly && (
                   <div className='text-xs text-muted-foreground'>

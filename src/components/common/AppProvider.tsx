@@ -11,6 +11,7 @@ import i18nMappings from 'src/utils/i18nMappings';
 import { setAnalyticsEnabled, identifyUser } from 'src/services/analytics';
 import { LANGUAGE_PARAM, SUPPORTED_LANGUAGES } from 'src/utils/constants';
 import { useFollowLogoutFromOtherTabs } from 'src/utils/hooks';
+import { isLikelyInVietnam } from 'src/utils/common';
 
 // i18nMappings is keyed by text, then language. Flip it into one resource bundle per language;
 // keys missing a translation are left out so i18next falls back to the default language for them.
@@ -19,6 +20,13 @@ const i18nResources = _.fromPairs(_.map(SUPPORTED_LANGUAGE_CODES, language => [
   language,
   { translation: _.omitBy(_.mapValues(i18nMappings, language), _.isNil) },
 ]));
+
+// A first visit's language, by where the visitor seems to be: Vietnamese in Vietnam (we're based there), English
+// everywhere else. Only for first visits: a language from the URL or one picked before comes ahead of it.
+const _locationLanguageDetector = {
+  name: 'location',
+  lookup: () => (isLikelyInVietnam() ? 'vi' : 'en'),
+};
 
 export default function AppProvider({ children }: { children: React.ReactNode }) {
   const set = useStore(state => state.set);
@@ -36,18 +44,19 @@ export default function AppProvider({ children }: { children: React.ReactNode })
     i18next.on('languageChanged', language => {
       document.documentElement.lang = language;
     });
+    const languageDetector = new LanguageDetector();
+    languageDetector.addDetector(_locationLanguageDetector);
     i18next
-      .use(LanguageDetector)
+      .use(languageDetector)
       .use(initReactI18next)
       .init({
         // No forced `lng`: a language in the URL (LANGUAGE_PARAM, from the landing site's links) wins; then
         // the one the user picked last time (cached in localStorage, by changeLanguage and by the URL one);
-        // then first-time visitors get their browser's language if we support it (region dropped, so "vi-VN"
-        // counts as "vi"), otherwise the env default.
+        // then first-time visitors get one by where they seem to be (_locationLanguageDetector).
         fallbackLng: import.meta.env.VITE_APP_LANGUAGE || 'en',
         supportedLngs: SUPPORTED_LANGUAGE_CODES,
         detection: {
-          order: ['querystring', 'localStorage', 'navigator'],
+          order: ['querystring', 'localStorage', _locationLanguageDetector.name],
           lookupQuerystring: LANGUAGE_PARAM,
           caches: ['localStorage'],
           convertDetectedLanguage: (detectedLanguage: string) => detectedLanguage.split('-')[0],
