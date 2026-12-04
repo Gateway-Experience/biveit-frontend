@@ -67,9 +67,6 @@ export type AdminDevenv = {
 export type ProjectStatus = {
   project: { id: number; name: string; stage: string; description: string | null };
   conversation_id: number; // its current conversation (what its owner's chat shows)
-  // That conversation's context, worked out from its model calls (biveit-backend usage.get_conversation_context):
-  // how full it is as a % of the window, and how many times it's been compacted. Both are estimates.
-  conversation_context: { context_pct: number; compactions: number };
   is_running: boolean; // its container
   devenv: AdminDevenv;
   sections: StatusSection[];
