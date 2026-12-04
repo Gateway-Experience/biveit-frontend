@@ -15,7 +15,8 @@ import { PATHS } from 'src/utils/constants';
 
 // Intentions: one project in the admin dashboard (/admin/projects/<id>) -- its status sections (workspace,
 // the agent's session, container, dev servers, data), the same ones `scripts.manage status <id>` prints --
-// its description, a link to its chat (AdminConversation, read-only), its dev environment (AdminDevServers: the dev site's link, starting stopped servers),
+// its description, how full its current conversation's context is and how many times it's been compacted, a link to its
+// chat (AdminConversation, read-only), its dev environment (AdminDevServers: the dev site's link, starting stopped servers),
 // its plan (AdminPlan: setting one by hand), its production site (AdminDeployments: deploying it by hand), and turning it
 // off or back on (one button, by whether its container runs). Stopping takes down its runners, dev servers and
 // container; nothing on disk is touched. Starting is what the owner opening the project does, and runs in the
@@ -75,6 +76,12 @@ export default function AdminProjectDetail() {
           </h1>
           {status?.project.description && (
             <p className='max-w-3xl whitespace-pre-wrap text-sm text-muted-foreground' data-field='description'>{status.project.description}</p>
+          )}
+          {status && (
+            <div className='flex flex-col text-sm text-muted-foreground'>
+              <span data-field='context-pct'>Context: {status.conversation_context.context_pct}% of the window used</span>
+              <span data-field='compactions'>Compactions: {status.conversation_context.compactions}</span>
+            </div>
           )}
         </div>
         <div className='flex gap-2'>
