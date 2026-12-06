@@ -192,7 +192,7 @@ export default function InteractionPanel({ interactions, onSubmit, onDismissAndS
       data-component='interaction-panel'
       data-interactionids={_.map(interactions, 'id').join(',')}
       data-stepindex={currentIndex}
-      className='flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs animate-in fade-in-0 slide-in-from-bottom-1 dark:bg-input/30'
+      className='flex min-h-0 flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs animate-in fade-in-0 slide-in-from-bottom-1 dark:bg-input/30'
     >
       <div className='flex items-center justify-between gap-3'>
         <span className={_STEP_LABEL_CLASS}>
@@ -228,77 +228,83 @@ export default function InteractionPanel({ interactions, onSubmit, onDismissAndS
 
       {question && (
         <>
-          {encouragementKey && (
-            <p data-encouragement={encouragementKey} className='-mt-1 flex items-center gap-1.5 text-xs font-medium text-brand-strong'>
-              <SparklesIcon className='size-3.5' />
-              {t(encouragementKey)}
-            </p>
-          )}
-
-          <div>
-            <p className='font-medium'>{question.question}</p>
-            {/* Multi-select is easy to miss (people tick one and move on), so it gets a badge, not just grey text. */}
-            {question.multi_select
-              ? (
-                <span className='mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-brand-strong'>
-                  <ListChecksIcon className='size-3.5' />
-                  {t('chat_question_hint_multi')}
-                </span>
-              )
-              : <p className='mt-0.5 text-xs text-muted-foreground'>{t('chat_question_hint_single')}</p>}
-          </div>
-
-          <div className='flex flex-col gap-1.5'>
-            {question.multi_select
-              ? (
-                <div role='group' aria-label={question.question} className='flex flex-col gap-1.5'>
-                  {_.map(getQuestionOptions(question), option => (
-                    <label key={option.label} data-option={option.label} className={_OPTION_ROW_CLASS}>
-                      <Checkbox
-                        checked={_.includes(draft.selected, option.label)}
-                        disabled={isSubmitting}
-                        onCheckedChange={() => setDrafts(replaceCurrentDraft({ ...draft, selected: _.xor(draft.selected, [option.label]) }))}
-                      />
-                      <OptionText label={option.label} description={option.description} />
-                    </label>
-                  ))}
-                </div>
-              )
-              : (
-                <RadioGroup
-                  aria-label={question.question}
-                  // Nothing picked (or a custom answer typed instead) reads as no selection.
-                  value={_.first(draft.selected) ?? null}
-                  // Single-select takes one answer: picking an option replaces any custom text.
-                  onValueChange={value => setDrafts(replaceCurrentDraft({ selected: [value as string], custom: '' }))}
-                  className='gap-1.5'
-                >
-                  {_.map(getQuestionOptions(question), option => (
-                    <label key={option.label} data-option={option.label} className={_OPTION_ROW_CLASS}>
-                      <RadioGroupItem value={option.label} disabled={isSubmitting} />
-                      <OptionText label={option.label} description={option.description} />
-                    </label>
-                  ))}
-                </RadioGroup>
-              )}
-            {question.allow_custom && (
-              <Input
-                value={draft.custom}
-                disabled={isSubmitting}
-                placeholder={t('chat_question_custom_placeholder')}
-                // Single-select: typing your own answer replaces the picked option.
-                onChange={e => setDrafts(replaceCurrentDraft(question.multi_select
-                  ? { ...draft, custom: e.target.value }
-                  : { custom: e.target.value, selected: [] }))}
-                onKeyDown={e => {
-                  if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
-                    e.preventDefault();
-                    advance();
-                  }
-                }}
-                className='h-10'
-              />
+          {/* Intentions: a long question (several options with subtitles) can be taller than the chat itself, on a
+              phone especially. The chat's panel clips what overflows, so this middle part scrolls on its own while
+              the header (dismiss) and the buttons below stay in view. -m-1 p-1 keeps focus rings from getting clipped.
+              References: AgentChat's bottom area, which lets this panel shrink (min-h-0). */}
+          <div data-component='interaction-question-body' className='-m-1 flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain p-1'>
+            {encouragementKey && (
+              <p data-encouragement={encouragementKey} className='-mt-1 flex items-center gap-1.5 text-xs font-medium text-brand-strong'>
+                <SparklesIcon className='size-3.5' />
+                {t(encouragementKey)}
+              </p>
             )}
+
+            <div>
+              <p className='font-medium'>{question.question}</p>
+              {/* Multi-select is easy to miss (people tick one and move on), so it gets a badge, not just grey text. */}
+              {question.multi_select
+                ? (
+                  <span className='mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-brand-strong'>
+                    <ListChecksIcon className='size-3.5' />
+                    {t('chat_question_hint_multi')}
+                  </span>
+                )
+                : <p className='mt-0.5 text-xs text-muted-foreground'>{t('chat_question_hint_single')}</p>}
+            </div>
+
+            <div className='flex flex-col gap-1.5'>
+              {question.multi_select
+                ? (
+                  <div role='group' aria-label={question.question} className='flex flex-col gap-1.5'>
+                    {_.map(getQuestionOptions(question), option => (
+                      <label key={option.label} data-option={option.label} className={_OPTION_ROW_CLASS}>
+                        <Checkbox
+                          checked={_.includes(draft.selected, option.label)}
+                          disabled={isSubmitting}
+                          onCheckedChange={() => setDrafts(replaceCurrentDraft({ ...draft, selected: _.xor(draft.selected, [option.label]) }))}
+                        />
+                        <OptionText label={option.label} description={option.description} />
+                      </label>
+                    ))}
+                  </div>
+                )
+                : (
+                  <RadioGroup
+                    aria-label={question.question}
+                    // Nothing picked (or a custom answer typed instead) reads as no selection.
+                    value={_.first(draft.selected) ?? null}
+                    // Single-select takes one answer: picking an option replaces any custom text.
+                    onValueChange={value => setDrafts(replaceCurrentDraft({ selected: [value as string], custom: '' }))}
+                    className='gap-1.5'
+                  >
+                    {_.map(getQuestionOptions(question), option => (
+                      <label key={option.label} data-option={option.label} className={_OPTION_ROW_CLASS}>
+                        <RadioGroupItem value={option.label} disabled={isSubmitting} />
+                        <OptionText label={option.label} description={option.description} />
+                      </label>
+                    ))}
+                  </RadioGroup>
+                )}
+              {question.allow_custom && (
+                <Input
+                  value={draft.custom}
+                  disabled={isSubmitting}
+                  placeholder={t('chat_question_custom_placeholder')}
+                  // Single-select: typing your own answer replaces the picked option.
+                  onChange={e => setDrafts(replaceCurrentDraft(question.multi_select
+                    ? { ...draft, custom: e.target.value }
+                    : { custom: e.target.value, selected: [] }))}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      advance();
+                    }
+                  }}
+                  className='h-10'
+                />
+              )}
+            </div>
           </div>
 
           <div className='flex flex-wrap items-center gap-2'>

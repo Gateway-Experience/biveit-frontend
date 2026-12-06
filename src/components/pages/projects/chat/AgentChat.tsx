@@ -396,7 +396,9 @@ export default function AgentChat({
             <MessageScrollerButton />
           </MessageScroller>
 
-          <div className={cn(_COLUMN_CLASS, 'pt-2 pb-4')}>
+          {/* flex + min-h-0: a question taller than the chat shrinks to fit and scrolls inside (InteractionPanel),
+              instead of being cut off by the panel. */}
+          <div className={cn(_COLUMN_CLASS, 'flex min-h-0 flex-col pt-2 pb-4')}>
             {/* While the agent waits on an answer, the question (or action) takes the input's place (the BE refuses text
                 until then). The composer stays mounted underneath, just hidden, so a half-typed message and
                 its uploaded files are still there once the question is answered or dismissed. */}
