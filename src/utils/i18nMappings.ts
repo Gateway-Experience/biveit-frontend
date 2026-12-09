@@ -1423,6 +1423,22 @@ export default {
     ru: 'Закрыть вопрос и вернуться в чат',
     ko: '질문을 닫고 채팅으로 돌아가기',
   },
+  chat_question_minimize: {
+    en: 'Minimize to read the chat',
+    vi: 'Thu nhỏ để xem đoạn chat',
+    zh: '最小化以查看聊天',
+    ja: '最小化してチャットを見る',
+    ru: 'Свернуть, чтобы читать чат',
+    ko: '최소화하고 채팅 보기',
+  },
+  chat_question_expand: {
+    en: 'Tap to answer',
+    vi: 'Chạm để trả lời',
+    zh: '点按以回答',
+    ja: 'タップして回答',
+    ru: 'Нажмите, чтобы ответить',
+    ko: '탭하여 답하기',
+  },
   chat_question_hint_single: {
     en: 'Pick one',
     vi: 'Chọn một',

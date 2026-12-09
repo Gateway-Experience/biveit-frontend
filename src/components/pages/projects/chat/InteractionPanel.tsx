@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeftIcon, FastForwardIcon, ListChecksIcon, SparklesIcon, UndoIcon, XIcon } from 'lucide-react';
+import { cn } from 'cn';
+import { ChevronLeftIcon, FastForwardIcon, ListChecksIcon, Maximize2Icon, MinusIcon, SparklesIcon, UndoIcon, XIcon } from 'lucide-react';
 
 import Modal from 'src/components/common/Modal';
 import { Spinner } from 'src/components/common/Spinner';
@@ -15,6 +16,7 @@ import {
   type ActionDraft, type InteractionDraft, type QuestionDraft,
 } from 'src/services/chatInteractions';
 import { CHAT_TEXT_SIZE_CLASS } from 'src/components/pages/projects/chat/chatStyles';
+import { useIsMobile } from 'src/utils/hooks';
 import type { ApprovalDecision, InteractionAnswer, RequestedAction, ToolUseBlock } from 'src/types/chat';
 
 // One option as a full-width clickable row; the radio/checkbox inside carries the checked state.
@@ -136,6 +138,12 @@ export default function InteractionPanel({ interactions, onSubmit, onDismissAndS
   const [drafts, setDrafts] = useState<InteractionDraft[]>(() => _.map(items, getEmptyDraft));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSkipConfirmOpen, setIsSkipConfirmOpen] = useState(false);
+  // Intentions: on a phone the card can fill the whole chat, hiding what the agent said right before asking. Minimizing
+  // shrinks it to a slim bar so the chat's readable again; the drafts live here, so nothing picked is lost. Phones
+  // only: on wider screens the chat shows above the card anyway (and turning a phone sideways shows it in full).
+  const isMobile = useIsMobile();
+  const [isMinimized, setIsMinimized] = useState(false);
+  const isShownMinimized = isMobile && isMinimized;
 
   const item = items[currentIndex];
   const isLastItem = currentIndex === _.size(items) - 1;
@@ -169,6 +177,7 @@ export default function InteractionPanel({ interactions, onSubmit, onDismissAndS
 
   const dismissFromHere = () => submitAnswers(buildSubmissionAnswers(interactions, drafts, { abortedAtIndex: currentIndex }));
   const previousAnsweredQuestion = _.last(answeredQuestions);
+  const stepLabel = question ? t('chat_question_progress', { current: currentIndex + 1, total: _.size(items) }) : t('chat_action_label');
   const encouragementKey = question && _pickEncouragementKey(_.size(answeredQuestions) + currentIndex, specDocNames);
 
   // Moves on with `nextDrafts` (the drafts as of this step being done), or submits them all on the last step.
@@ -192,29 +201,58 @@ export default function InteractionPanel({ interactions, onSubmit, onDismissAndS
       data-component='interaction-panel'
       data-interactionids={_.map(interactions, 'id').join(',')}
       data-stepindex={currentIndex}
-      className='flex min-h-0 flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs animate-in fade-in-0 slide-in-from-bottom-1 dark:bg-input/30'
+      data-minimized={isShownMinimized}
+      className={cn(
+        'flex min-h-0 flex-col gap-3 rounded-2xl border bg-card shadow-xs animate-in fade-in-0 slide-in-from-bottom-1 dark:bg-input/30',
+        isShownMinimized ? 'px-4 py-1.5' : 'p-4',
+      )}
     >
-      <div className='flex items-center justify-between gap-3'>
-        <span className={_STEP_LABEL_CLASS}>
-          {question
-            ? t('chat_question_progress', { current: currentIndex + 1, total: _.size(items) })
-            : t('chat_action_label')}
-        </span>
-        {question && (
-          <Button
-            variant='ghost'
-            size='icon-xs'
-            disabled={isSubmitting}
-            aria-label={t('chat_question_dismiss')}
-            title={t('chat_question_dismiss')}
-            onClick={dismissFromHere}
+      {isShownMinimized
+        ? (
+          // The whole bar is the button: an easy target to get back to answering.
+          <button
+            type='button'
+            aria-label={t('chat_question_expand')}
+            onClick={() => setIsMinimized(false)}
+            className='flex min-h-9 w-full items-center gap-3 text-left'
           >
-            <XIcon />
-          </Button>
+            <span className={cn(_STEP_LABEL_CLASS, 'shrink-0')}>{stepLabel}</span>
+            <span className='min-w-0 flex-1 truncate text-sm font-medium'>{question?.question ?? t('chat_question_expand')}</span>
+            <Maximize2Icon className='size-4 shrink-0 text-muted-foreground' />
+          </button>
+        )
+        : (
+          <div className='flex items-center justify-between gap-3'>
+            <span className={_STEP_LABEL_CLASS}>{stepLabel}</span>
+            <div className='flex items-center gap-1'>
+              {isMobile && (
+                <Button
+                  variant='ghost'
+                  size='icon-xs'
+                  aria-label={t('chat_question_minimize')}
+                  title={t('chat_question_minimize')}
+                  onClick={() => setIsMinimized(true)}
+                >
+                  <MinusIcon />
+                </Button>
+              )}
+              {question && (
+                <Button
+                  variant='ghost'
+                  size='icon-xs'
+                  disabled={isSubmitting}
+                  aria-label={t('chat_question_dismiss')}
+                  title={t('chat_question_dismiss')}
+                  onClick={dismissFromHere}
+                >
+                  <XIcon />
+                </Button>
+              )}
+            </div>
+          </div>
         )}
-      </div>
 
-      {item.kind === 'action' && (
+      {item.kind === 'action' && !isShownMinimized && (
         <ActionStep
           action={item.action}
           decision={(drafts[currentIndex] as ActionDraft).decision}
@@ -226,7 +264,7 @@ export default function InteractionPanel({ interactions, onSubmit, onDismissAndS
         />
       )}
 
-      {question && (
+      {question && !isShownMinimized && (
         <>
           {/* Intentions: a long question (several options with subtitles) can be taller than the chat itself, on a
               phone especially. The chat's panel clips what overflows, so this middle part scrolls on its own while
