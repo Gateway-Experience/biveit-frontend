@@ -58,6 +58,7 @@ function getLaunchSteps(status: LaunchStatus, t: (key: string, params?: Record<s
 export function DnsRecordsTable({ records }: { records: DnsRecord[] }) {
   const { t } = useTranslation();
   const hasRecordsToRemove = _.some(records, { action: 'remove' });
+  const wwwRecord = _.find(records, { action: 'optional' });
   return (
     <div className='flex flex-col gap-2'>
       <table className='w-full text-left text-xs' data-component='dns-records'>
@@ -71,7 +72,7 @@ export function DnsRecordsTable({ records }: { records: DnsRecord[] }) {
                 ? <td className='py-2 whitespace-nowrap text-destructive'>{t('launch_own_remove')}</td>
                 : (
                   <td className={cn('py-2 whitespace-nowrap', record.found ? 'text-primary' : 'text-muted-foreground')}>
-                    {record.found ? t('launch_own_found') : t('launch_own_not_yet')}
+                    {record.found ? t('launch_own_found') : t(record.action === 'optional' ? 'launch_own_optional' : 'launch_own_not_yet')}
                   </td>
                 )}
             </tr>
@@ -79,6 +80,7 @@ export function DnsRecordsTable({ records }: { records: DnsRecord[] }) {
         </tbody>
       </table>
       {hasRecordsToRemove && <p className='text-xs text-destructive'>{t('launch_own_remove_aaaa_note')}</p>}
+      {wwwRecord && <p className='text-xs text-muted-foreground'>{t('launch_own_www_note', { www: wwwRecord.name, domain: wwwRecord.value })}</p>}
     </div>
   );
 }

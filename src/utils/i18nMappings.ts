@@ -4592,6 +4592,22 @@ export default {
     ru: 'Пока нет',
     ko: '아직 없음',
   },
+  launch_own_optional: {
+    en: 'Optional',
+    vi: 'Tùy chọn',
+    zh: '可选',
+    ja: '任意',
+    ru: 'По желанию',
+    ko: '선택 사항',
+  },
+  launch_own_www_note: {
+    en: 'The www record is optional: add it if you also want {{www}} to work. It takes visitors to {{domain}}.',
+    vi: 'Bản ghi www là tùy chọn: thêm nó nếu bạn muốn {{www}} cũng hoạt động. Khách truy cập sẽ được chuyển tới {{domain}}.',
+    zh: 'www 记录是可选的：如果你也希望 {{www}} 可以访问，就添加它。访客会被带到 {{domain}}。',
+    ja: 'www レコードは任意です。{{www}} でもアクセスできるようにしたい場合は追加してください。訪問者は {{domain}} に移動します。',
+    ru: 'Запись www необязательна: добавьте её, если хотите, чтобы {{www}} тоже работал. Посетители попадут на {{domain}}.',
+    ko: 'www 레코드는 선택 사항이에요. {{www}}로도 접속되게 하려면 추가하세요. 방문자는 {{domain}}으로 이동해요.',
+  },
   launch_own_remove: {
     en: 'Remove it',
     vi: 'Hãy xoá',

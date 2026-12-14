@@ -102,7 +102,9 @@ export default function Modal({
             </>
           )
           : header}
-        <div className='flex h-full flex-col justify-between'>
+        {/* min-w-0: the dialog is a grid, and a grid item grows to its widest unbreakable content by default -- one
+            wide child (say, unwrappable tab labels on a phone) would push the whole body past the dialog's edge. */}
+        <div className='flex h-full min-w-0 flex-col justify-between'>
           {/* Spacing: under our own title the header's bottom padding already makes most of the gap, so the body adds
               little, leaving the title as far from the content as from the top edge (the header's pt-6). A custom
               `header` brings its own spacing, so it gets the full padding. At the bottom, 20px: about the gap between
