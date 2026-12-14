@@ -6,14 +6,18 @@ import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import { Badge } from 'src/components/shadui/badge';
 import { Button } from 'src/components/shadui/button';
 import { Card, CardContent, CardHeader, CardTitle } from 'src/components/shadui/card';
-import { ADMIN_QUERY_KEY, getUsers } from 'src/services/admin';
+import { ADMIN_QUERY_KEY, getUsers, impersonateUser } from 'src/services/admin';
 import type { AdminUser } from 'src/types/admin';
+import { PATHS } from 'src/utils/constants';
+import { useSwitchSession } from 'src/utils/hooks';
 
 // Intentions: every user on the platform (/admin/users) -- who they are, when they were last active, how many
 // projects they have and what their agents have cost so far. The BE hands back the whole list; sorting (newest
 // signup first by default, any column by clicking its header) happens here. No guest handling: the platform doesn't
 // mint guests for now (the BE still lists any it has). The page runs wider than the other admin pages
 // (AdminLayout's _WIDE_PAGE_PATHS), so all the columns fit. English only, like all of /admin.
+// "View as" signs this browser in as the user, to debug from their side (ImpersonationBanner gets you back). Not
+// offered for admins: the BE refuses those.
 
 type SortKey = 'id' | 'name' | 'email' | 'is_admin' | 'project_count' | 'cost_usd' | 'created_at' | 'last_active_at';
 
@@ -32,6 +36,8 @@ const _formatDate = (at: string) => new Date(at).toLocaleString();
 
 export default function AdminUsers() {
   const [sort, setSort] = useState<{ key: SortKey; isDescending: boolean }>({ key: 'created_at', isDescending: true });
+  const [viewingAsId, setViewingAsId] = useState<number | null>(null);
+  const switchSession = useSwitchSession();
   const { data: users, isFetching, isError, refetch } = useQuery({
     queryKey: [ADMIN_QUERY_KEY, 'users'],
     queryFn: getUsers,
@@ -42,6 +48,10 @@ export default function AdminUsers() {
   const [withValue, withoutValue] = _.partition(users, user => !_.isNil(user[sort.key]));
   const sortedUsers = [..._.orderBy(withValue, [sort.key], [sort.isDescending ? 'desc' : 'asc']), ...withoutValue];
   // A new column starts descending (biggest, newest first) -- the useful end for most of them.
+  const viewAs = (userId: number) => {
+    setViewingAsId(userId);
+    switchSession(() => impersonateUser(userId), PATHS.projects).catch(() => setViewingAsId(null));
+  };
   const sortBy = (key: SortKey) => setSort(current => ({ key, isDescending: current.key === key ? !current.isDescending : true }));
 
   return (
@@ -76,6 +86,7 @@ export default function AdminUsers() {
                     </button>
                   </th>
                 ))}
+                <th />
               </tr>
             </thead>
             <tbody>
@@ -88,7 +99,20 @@ export default function AdminUsers() {
                   <td className='py-2 pr-4 text-right font-mono'>{user.project_count}</td>
                   <td className='py-2 pr-4 text-right font-mono'>${user.cost_usd.toFixed(2)}</td>
                   <td className='py-2 pr-4 whitespace-nowrap text-muted-foreground'>{_formatDate(user.created_at)}</td>
-                  <td className='py-2 whitespace-nowrap text-muted-foreground'>{_formatDate(user.last_active_at)}</td>
+                  <td className='py-2 pr-4 whitespace-nowrap text-muted-foreground'>{_formatDate(user.last_active_at)}</td>
+                  <td className='py-2 text-right'>
+                    {!user.is_admin && (
+                      <Button
+                        variant='ghost'
+                        size='sm'
+                        onClick={() => viewAs(user.id)}
+                        disabled={!_.isNil(viewingAsId)}
+                        data-action='impersonate'
+                      >
+                        {viewingAsId === user.id ? 'Opening…' : 'View as'}
+                      </Button>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
