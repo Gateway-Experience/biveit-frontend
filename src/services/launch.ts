@@ -63,6 +63,12 @@ async function activateLaunchDomain(projectId: number, domain: string): Promise<
   return callBe({ url: `/projects/${projectId}/launch/domains/activate`, method: 'POST', data: { domain } });
 }
 
+// Take one of the project's domains off -- mostly to undo a typo. Refused (409) for the one the site's served on
+// (DOMAIN_ACTIVE: switch away first), one bought through us (DOMAIN_PURCHASED), and one being set up (BUSY).
+async function removeLaunchDomain(projectId: number, domain: string): Promise<void> {
+  await callBe({ url: `/projects/${projectId}/launch/domains/${encodeURIComponent(domain)}`, method: 'DELETE' });
+}
+
 async function getDomainSwitch(projectId: number, operationId: string): Promise<DomainSwitch> {
   return callBe(`/projects/${projectId}/launch/domains/switches/${operationId}`);
 }
@@ -98,6 +104,7 @@ export {
   getSubdomainSuggestion,
   chooseSubdomain,
   activateLaunchDomain,
+  removeLaunchDomain,
   getDomainSwitch,
   upgradePlan,
   redeploySite,

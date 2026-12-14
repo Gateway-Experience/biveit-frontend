@@ -14,7 +14,9 @@ import SiteShowcase from 'src/components/pages/projects/deploy/SiteShowcase';
 import LaunchProgress, { DnsRecordsTable } from 'src/components/pages/projects/launch/LaunchProgress';
 import { Button } from 'src/components/shadui/button';
 import { DialogDescription, DialogTitle } from 'src/components/shadui/dialog';
-import { LAUNCH_QUERY_KEY, activateLaunchDomain, checkOwnDomain, downloadCode, getDomainSwitch, redeploySite, upgradePlan } from 'src/services/launch';
+import {
+  LAUNCH_QUERY_KEY, activateLaunchDomain, checkOwnDomain, downloadCode, getDomainSwitch, redeploySite, removeLaunchDomain, upgradePlan,
+} from 'src/services/launch';
 import { PLANS } from 'src/services/pricing';
 import type { LaunchStatus, OpenLaunchDialog, PlanKey } from 'src/types/launch';
 import { PATHS } from 'src/utils/constants';
@@ -169,6 +171,20 @@ function LaunchState({ projectId, projectName, status, onLaunch }: {
   const [recordsDomain, setRecordsDomain] = useState<string | null>(null);
   // The switch the user started from here (its operation id), followed until it's done -- only to tell them how it went.
   const [switchOperationId, setSwitchOperationId] = useState<string | null>(null);
+  // The domain whose Remove is asking "are you sure?" (one at a time).
+  const [confirmingRemoval, setConfirmingRemoval] = useState<string | null>(null);
+  const { mutate: removeDomain, isPending: isRemoving } = useMutation({
+    mutationFn: (domain: string) => removeLaunchDomain(projectId, domain),
+    onSuccess: (_result, domain) => {
+      notify('success', t('launch_domain_removed', { domain }));
+      setConfirmingRemoval(null);
+      queryClient.invalidateQueries({ queryKey: [LAUNCH_QUERY_KEY, projectId] });
+    },
+    onError: (error, domain) => {
+      const code: string = _.get(error, 'data.detail') || '';
+      notify('error', t(`launch_error_${code}`, { domain, defaultValue: t('launch_error_generic') }));
+    },
+  });
   const { mutate: activateDomain, isPending: isActivating, variables: activatingDomain } = useMutation({
     mutationFn: (domain: string) => activateLaunchDomain(projectId, domain),
     onSuccess: (result, domain) => {
@@ -219,8 +235,6 @@ function LaunchState({ projectId, projectName, status, onLaunch }: {
   // A running monthly plan that isn't cancelled can move to yearly.
   const canUpgrade = status.plan?.plan === 'monthly' && !status.plan.ends_at;
   const yearlyPrice = _.find(status.plans, { key: 'yearly' })?.price_usd;
-  // Offer another domain only when there's none to switch to (docs/launchflow.txt: "no servable domains").
-  const hasServableDomain = _.some(status.site_domains, 'servable');
   const setupFailure = status.setup_failure;
 
   return (
@@ -340,19 +354,34 @@ function LaunchState({ projectId, projectName, status, onLaunch }: {
                         {t('launch_domain_use')}
                       </Button>
                     )}
+                    {/* One bought through us stays (still billed); the BE refuses it anyway. */}
+                    {row.kind !== 'purchased' && confirmingRemoval !== row.domain && (
+                      <Button variant='ghost' size='sm' className='text-muted-foreground' disabled={isRemoving} onClick={() => setConfirmingRemoval(row.domain)} data-action='remove-domain'>
+                        {t('launch_domain_remove')}
+                      </Button>
+                    )}
                   </span>
                 )}
               </div>
+              {confirmingRemoval === row.domain && !row.active && (
+                <div className='flex flex-wrap items-center gap-2' data-component='remove-domain-confirm'>
+                  <span className='text-muted-foreground'>{t('launch_domain_remove_confirm', { domain: row.domain })}</span>
+                  <Button size='sm' variant='destructive' disabled={isRemoving} onClick={() => removeDomain(row.domain)} data-action='confirm-remove-domain'>
+                    {isRemoving && <Spinner data-icon='inline-start' />}
+                    {t('launch_domain_remove')}
+                  </Button>
+                  <Button size='sm' variant='ghost' disabled={isRemoving} onClick={() => setConfirmingRemoval(null)}>{t('project_action_cancel')}</Button>
+                </div>
+              )}
               {recordsDomain === row.domain && !row.active && (
                 <OwnDomainRecords projectId={projectId} domain={row.domain} />
               )}
             </div>
           ))}
-          {!hasServableDomain && (
-            <Button variant='link' size='sm' className='self-start px-0' onClick={() => onLaunch('domain', { source: 'add_domain' })} data-action='add-domain'>
-              {t('launch_domain_add')}
-            </Button>
-          )}
+          {/* Always there: adding one never moves a live site onto it -- switching ("Use this domain") is its own step. */}
+          <Button variant='link' size='sm' className='self-start px-0' onClick={() => onLaunch('domain', { source: 'add_domain' })} data-action='add-domain'>
+            {t('launch_domain_add')}
+          </Button>
         </div>
       )}
 
