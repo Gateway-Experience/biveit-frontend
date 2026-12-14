@@ -27,7 +27,9 @@ import type { DomainChoice, DomainOffer } from 'src/types/launch';
 
 const _OWN_RECHECK_MS = 30000;
 
-type DomainTab = 'buy' | 'own' | 'subdomain';
+const _TAB_TRIGGER_CLASS = 'h-auto min-h-9 min-w-0 flex-1 py-1.5 leading-tight whitespace-normal';
+
+type DomainTab ='buy' | 'own' | 'subdomain';
 
 export default function DomainStep({ projectId, hasDiscount, subdomainParent, onSwitchToYearly, onAskAgent, onChoose, onBack }: {
   projectId: number;
@@ -44,10 +46,12 @@ export default function DomainStep({ projectId, hasDiscount, subdomainParent, on
   return (
     <div className='flex flex-col gap-4' data-component='launch-domain-step'>
       <Tabs value={tab} onValueChange={value => setTab(value as DomainTab)}>
-        <TabsList className='w-full'>
-          <TabsTrigger value='buy' className='flex-1'>{t('launch_domain_tab_buy')}</TabsTrigger>
-          <TabsTrigger value='own' className='flex-1'>{t('launch_domain_tab_own')}</TabsTrigger>
-          {subdomainParent && <TabsTrigger value='subdomain' className='flex-1'>{t('launch_domain_tab_subdomain')}</TabsTrigger>}
+        {/* Three labels side by side don't fit a phone in some languages (Vietnamese), so they wrap onto two lines
+            and the bar grows taller, rather than staying on one line and overflowing the dialog. */}
+        <TabsList className='w-full group-data-horizontal/tabs:h-auto'>
+          <TabsTrigger value='buy' className={_TAB_TRIGGER_CLASS}>{t('launch_domain_tab_buy')}</TabsTrigger>
+          <TabsTrigger value='own' className={_TAB_TRIGGER_CLASS}>{t('launch_domain_tab_own')}</TabsTrigger>
+          {subdomainParent && <TabsTrigger value='subdomain' className={_TAB_TRIGGER_CLASS}>{t('launch_domain_tab_subdomain')}</TabsTrigger>}
         </TabsList>
         <TabsContent value='buy' className='pt-3'>
           <BuyDomain projectId={projectId} hasDiscount={hasDiscount} onSwitchToYearly={onSwitchToYearly} onChoose={onChoose} />
