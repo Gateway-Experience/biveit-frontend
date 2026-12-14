@@ -24,6 +24,8 @@ import type { DomainChoice, LaunchStatus, PlanKey, Registrant } from 'src/types/
 //             `initialPlan`, when the plan was picked before opening (the Deploy tab's choice), skips the plan step;
 //             going back from the domain still shows it, to change.
 //   'domain'  a domain for a running plan (none yet, a failed one replaced, or another one): domain -> review.
+//             For a site that's live already, the new domain is only ADDED (the site stays where it is until the user
+//             switches in the Deploy tab's Your domains), so instead of the go-live progress the dialog closes there.
 // Plan and domain are separate purchases on the backend; this dialog just asks for both in one go. Paying opens the
 // provider's checkout for the plan in a new tab, and the dialog follows along by polling the launch status. The
 // user's own domain, or a free subdomain of ours, is added right away (nothing to pay). A domain to buy gets its checkout once the plan is paid --
@@ -76,6 +78,8 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
   const startPlan = mode === 'new' && !(initialPlan === 'one_time' && status.access.can_download) ? initialPlan : null;
   // Read when the dialog opens, not live: a status refresh mid-way (a domain turning servable) mustn't restart it.
   const [needsDomain, setNeedsDomain] = useState(() => _needsDomain(status));
+  // Read on opening too: whether this is adding a domain to a live site (see 'domain' above).
+  const [isAddingToLiveSite, setIsAddingToLiveSite] = useState(() => mode === 'domain' && !!status.domain);
   const [step, setStep] = useState<Step>(_getFirstStep(mode, startPlan, needsDomain));
   const [plan, setPlan] = useState<PlanKey | null>(startPlan);
   const [domain, setDomain] = useState<DomainChoice | null>(null);
@@ -87,6 +91,7 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
     if (open) {
       const needsDomainNow = _needsDomain(status);
       setNeedsDomain(needsDomainNow);
+      setIsAddingToLiveSite(mode === 'domain' && !!status.domain);
       setStep(_getFirstStep(mode, startPlan, needsDomainNow));
       setPlan(startPlan);
       setDomain(null);
@@ -162,6 +167,11 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
   });
 
   useEffect(() => {
+    if (open && step === 'progress' && isAddingToLiveSite) {
+      notify('success', t('launch_domain_added', { domain: domain?.name || '' }));
+      onClose();
+      return;
+    }
     if (open && step === 'progress') {
       onUnderWay?.();
     }
