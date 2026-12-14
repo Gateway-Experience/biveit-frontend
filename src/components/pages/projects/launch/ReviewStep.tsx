@@ -113,7 +113,7 @@ export default function ReviewStep({ projectId, projectName, plan, plans, domain
         )}
       </div>
 
-      {domain?.kind === 'own' && ownDomainRecords && !_.every(ownDomainRecords, 'found') && (
+      {domain?.kind === 'own' && ownDomainRecords && !_.every(_.reject(ownDomainRecords, { action: 'optional' }), 'found') && (
         <div className='rounded-xl border p-3'>
           <p className='mb-2 text-xs text-muted-foreground'>{t('launch_own_not_ready_warning', { domain: domain.name })}</p>
           <DnsRecordsTable records={ownDomainRecords} />

@@ -26,7 +26,8 @@ export type LaunchStage =
 
 // action 'add': a record the domain needs (found = it's there). 'remove': one it must lose -- an AAAA pointing
 // elsewhere would make the certificate fail; listed only while it's there.
-export type DnsRecord = { type: 'A' | 'TXT' | 'AAAA'; name: string; value: string; action: 'add' | 'remove'; found: boolean };
+// action 'optional': the www CNAME -- only so www.<domain> works too (redirecting to the domain); never needed for it.
+export type DnsRecord = { type: 'A' | 'TXT' | 'AAAA' | 'CNAME'; name: string; value: string; action: 'add' | 'remove' | 'optional'; found: boolean };
 
 export type OwnDomainCheck = {
   domain: string;
