@@ -4,6 +4,7 @@ import type {
   SandboxMode, ServerUsage,
 } from 'src/types/admin';
 import type { AiMessage } from 'src/types/chat';
+import type { User } from 'src/types/user';
 import type { DnsRecord, DomainContact, DomainVerification, RegistrarDomain } from 'src/types/domains';
 
 // Intentions: the admin dashboard's calls (biveit-backend controllers/admin). Admins only -- the BE answers
@@ -44,6 +45,11 @@ async function markSupportRequestAnswered(requestId: number): Promise<void> {
 // Every user, guests too, newest signup first. The page sorts and filters them itself.
 async function getUsers(): Promise<AdminUser[]> {
   return callBe('/admin/users');
+}
+
+// "View as" the user: the BE swaps this browser's session for one as them (an hour, or until the banner's Exit).
+async function impersonateUser(userId: number): Promise<User> {
+  return callBe({ method: 'POST', url: `/admin/users/${userId}/impersonate` });
 }
 
 async function getProjectStatus(projectId: number): Promise<ProjectStatus> {
@@ -185,6 +191,7 @@ export {
   getServerUsage,
   getPlatformStatus,
   getUsers,
+  impersonateUser,
   getSupportRequests,
   markSupportRequestAnswered,
   getProjectStatus,

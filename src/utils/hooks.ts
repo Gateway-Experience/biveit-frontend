@@ -381,6 +381,19 @@ function useForgetUser() {
   }, [set, queryClient]);
 }
 
+// Swaps this browser's session for another (an admin's "View as" and back, see ImpersonationBanner) and lands on
+// `path`. `switchSession`: the BE call that sets the new session cookie. A full page load rather than a navigate:
+// it drops everything the old session left in memory -- the store, open sockets, in-flight queries -- along with
+// the (persisted) query cache, so nothing of one account shows up as the other's.
+function useSwitchSession() {
+  const forgetUser = useForgetUser();
+  return useCallback(async (switchSession: () => Promise<unknown>, path: string) => {
+    await switchSession();
+    forgetUser();
+    window.location.assign(path);
+  }, [forgetUser]);
+}
+
 // Logs the user out and lands them on the login page. The session is an httpOnly cookie, so only the BE can
 // clear it: wait for that before dropping local state, or a reload would sign them straight back in.
 function useLogout() {
@@ -430,4 +443,5 @@ export {
   useUpdateUser,
   useLogout,
   useFollowLogoutFromOtherTabs,
+  useSwitchSession,
 };

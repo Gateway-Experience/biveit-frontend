@@ -7,6 +7,7 @@ import { initReactI18next } from 'react-i18next';
 import { callBe } from 'src/utils/request';
 import { useStore } from 'src/state-store';
 import FullScreenLoading from 'src/components/common/FullScreenLoading';
+import ImpersonationBanner from 'src/components/common/ImpersonationBanner';
 import i18nMappings from 'src/utils/i18nMappings';
 import { setAnalyticsEnabled, identifyUser } from 'src/services/analytics';
 import { LANGUAGE_PARAM, SUPPORTED_LANGUAGES } from 'src/utils/constants';
@@ -96,11 +97,13 @@ export default function AppProvider({ children }: { children: React.ReactNode })
       });
   }, [set, initialized, setInitialized]);
 
-  // Tracking follows the visitor's cookie choice: off until they say OK (or tick analytics in the
-  // preferences), and back off the moment they untick it.
+  // Tracking is on, except while an admin is viewing as a user: their clicks would land on the user's profile. Waits
+  // for /me, as that's what says which it is.
   useEffect(() => {
-    setAnalyticsEnabled(true);
-  }, []);
+    if (initialized) {
+      setAnalyticsEnabled(!user?.impersonated_by);
+    }
+  }, [initialized, user]);
 
   // Keeps analytics attribution in step with whoever is signed in. Logout clears `user`,
   // and resetAnalytics() is called there directly since identify() has no "nobody" state.
@@ -116,6 +119,7 @@ export default function AppProvider({ children }: { children: React.ReactNode })
   return (
     <div data-userid={_.get(user, '_id', '')}>
       {children}
+      <ImpersonationBanner />
     </div>
   );
 }

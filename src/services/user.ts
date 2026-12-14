@@ -46,7 +46,13 @@ function addJourneyStep(journey: UserJourney, step: string, options: { data?: Re
   return callBe({ method: 'POST', url: `/me/journeys/${journey}/steps`, data: { step, data: options.data || {} } });
 }
 
+// Back to the admin's own session from a "View as" one. Resolves to the admin.
+function stopImpersonation(): Promise<User> {
+  return callBe({ method: 'POST', url: '/auth/impersonation/stop' });
+}
+
 export {
+  stopImpersonation,
   addJourneyStep,
   getAvatarUrl,
   getUsername,

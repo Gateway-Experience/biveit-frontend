@@ -24,6 +24,9 @@ export type User = {
   last_name?: string | null; // can be '' — not everyone has one
   has_password?: boolean; // false for Google-only accounts: the profile page then sets a first password
   role?: 'ADMIN' | null; // null for a normal user; ADMIN opens the admin dashboard (the BE checks it too)
+  // The admin's id when this is an admin viewing the app as the user (the admin Users page's "View as"); absent
+  // otherwise. Shows ImpersonationBanner, and keeps analytics off so the admin's clicks aren't counted as theirs.
+  impersonated_by?: number;
   profile_picture?: string;
   language?: string; // the language picker's choice ('en' | 'vi'), saved by LanguageSelector
   google_id?: string;
