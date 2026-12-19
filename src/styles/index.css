@@ -608,3 +608,14 @@
   --brand-font: 'Epilogue Variable', system-ui, sans-serif;
   --brand-heading-font: 'Manrope Variable', system-ui, sans-serif;
 }
+
+/* On a Vietnamese page, a line of text trimmed to its capital letters' height (from the top of the caps to the
+   baseline), so centring it beside something (a logo, an icon) lines up the letters themselves. Epilogue, the
+   Vietnamese pages' font, keeps extra room under its letters, which sits them about 1.5px high when centred on
+   their line; the other languages' fonts already centre right, and trimming them would put them off instead.
+   Browsers without text-box just ignore it. */
+@utility text-box-cap-vi {
+  &:lang(vi) {
+    text-box: trim-both cap alphabetic;
+  }
+}

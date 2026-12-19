@@ -49,7 +49,8 @@ function PublicFooter() {
       <div className={cn(_WIDE_WIDTH_CLASS, 'flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row')}>
         <div className='flex items-center gap-2'>
           <BrandLogo hasWordmark={false} markClassName='h-6' />
-          {t('landing_footer_rights', { year: new Date().getFullYear(), appName: APP_NAME })}
+          {/* text-box-cap-vi: on a Vietnamese page, centred on its letters rather than its line (styles/index.css). */}
+          <span className='text-box-cap-vi'>{t('landing_footer_rights', { year: new Date().getFullYear(), appName: APP_NAME })}</span>
         </div>
         <div className='flex flex-wrap items-center justify-center gap-x-4 gap-y-1'>
           <Link to={PATHS.pricing} className='hover:text-foreground'>{t('pricing_nav')}</Link>
