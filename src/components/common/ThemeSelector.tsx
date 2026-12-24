@@ -22,8 +22,8 @@ const _THEMES = [
 
 // Intentions: the light / dark switch, sitting next to the language switcher wherever that is (the sidebar, the
 // public pages' top bar, the sign-in screens) and shaped like it. "System" follows the device's own setting.
-// next-themes keeps the choice in this browser and puts the `dark` class on <html> (ThemeProvider); the landing site
-// is a separate app and stays light.
+// next-themes keeps the choice in this browser and puts the `dark` class on <html> (ThemeProvider). The landing site has
+// the same switch, and the choice travels between the two (services/theme).
 // The menu's items are radio items: the choice in use carries a tick. (Plain items only had the menu's focus
 // highlight, which sits on the first item when it opens -- so "Light" looked chosen even in dark mode.)
 // `options.label`: the word "Theme" next to the icon (roomy spots like the sidebar), or just the icon. It's always that
@@ -39,7 +39,7 @@ export default function ThemeSelector({ className, options = {} }: {
   // next-themes only knows the stored choice once mounted; until then show the default, so the first render matches.
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => setIsMounted(true), []);
-  const current = _THEMES.find(option => option.value === (isMounted ? theme : 'light')) || _THEMES[0];
+  const current = _THEMES.find(option => option.value === (isMounted ? theme : 'system')) || _THEMES[0];
 
   return (
     // The highlight starts on the choice in use (focusCheckedMenuItem).

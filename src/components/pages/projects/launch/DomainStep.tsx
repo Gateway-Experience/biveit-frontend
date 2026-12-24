@@ -12,7 +12,7 @@ import { Button } from 'src/components/shadui/button';
 import { Input } from 'src/components/shadui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'src/components/shadui/tabs';
 import { LAUNCH_QUERY_KEY, checkOwnDomain, getSubdomainSuggestion, searchLaunchDomains } from 'src/services/launch';
-import { formatUsd } from 'src/services/pricing';
+import { formatMoney, getCurrency } from 'src/services/pricing';
 import type { DomainChoice, DomainOffer } from 'src/types/launch';
 
 // Intentions: the launch dialog's domain question -- a hosted site needs one: buy it through us, use the user's own,
@@ -21,6 +21,7 @@ import type { DomainChoice, DomainOffer } from 'src/types/launch';
 // (on the Search button or Enter -- not as they type: each search asks the registrar, and half-typed names aren't
 // worth it). Each shows its price, struck through to free for the first year when the plan is yearly. Own: the two DNS records to add and
 // whether they're found yet (re-checked every few seconds) -- not ready yet is a warning, not a stop.
+// `canBuy`: false while purchases are closed, which leaves just the ways that cost nothing.
 // `hasDiscount`: whether discountable domains get the domain discount this time (yearly plan; today, the first year
 // free); `onSwitchToYearly` offers that switch
 // from the monthly plan (absent when it doesn't apply).
@@ -31,8 +32,9 @@ const _TAB_TRIGGER_CLASS = 'h-auto min-h-9 min-w-0 flex-1 py-1.5 leading-tight w
 
 type DomainTab ='buy' | 'own' | 'subdomain';
 
-export default function DomainStep({ projectId, hasDiscount, subdomainParent, onSwitchToYearly, onAskAgent, onChoose, onBack }: {
+export default function DomainStep({ projectId, canBuy, hasDiscount, subdomainParent, onSwitchToYearly, onAskAgent, onChoose, onBack }: {
   projectId: number;
+  canBuy: boolean;
   hasDiscount: boolean;
   subdomainParent: string | null;
   onSwitchToYearly?: () => void;
@@ -41,7 +43,7 @@ export default function DomainStep({ projectId, hasDiscount, subdomainParent, on
   onBack?: () => void;
 }) {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<DomainTab>('buy');
+  const [tab, setTab] = useState<DomainTab>(canBuy ? 'buy' : 'own');
 
   return (
     <div className='flex flex-col gap-4' data-component='launch-domain-step'>
@@ -49,13 +51,15 @@ export default function DomainStep({ projectId, hasDiscount, subdomainParent, on
         {/* Three labels side by side don't fit a phone in some languages (Vietnamese), so they wrap onto two lines
             and the bar grows taller, rather than staying on one line and overflowing the dialog. */}
         <TabsList className='w-full group-data-horizontal/tabs:h-auto'>
-          <TabsTrigger value='buy' className={_TAB_TRIGGER_CLASS}>{t('launch_domain_tab_buy')}</TabsTrigger>
+          {canBuy && <TabsTrigger value='buy' className={_TAB_TRIGGER_CLASS}>{t('launch_domain_tab_buy')}</TabsTrigger>}
           <TabsTrigger value='own' className={_TAB_TRIGGER_CLASS}>{t('launch_domain_tab_own')}</TabsTrigger>
           {subdomainParent && <TabsTrigger value='subdomain' className={_TAB_TRIGGER_CLASS}>{t('launch_domain_tab_subdomain')}</TabsTrigger>}
         </TabsList>
-        <TabsContent value='buy' className='pt-3'>
-          <BuyDomain projectId={projectId} hasDiscount={hasDiscount} onSwitchToYearly={onSwitchToYearly} onChoose={onChoose} />
-        </TabsContent>
+        {canBuy && (
+          <TabsContent value='buy' className='pt-3'>
+            <BuyDomain projectId={projectId} hasDiscount={hasDiscount} onSwitchToYearly={onSwitchToYearly} onChoose={onChoose} />
+          </TabsContent>
+        )}
         <TabsContent value='own' className='pt-3'>
           <OwnDomain projectId={projectId} onChoose={onChoose} />
         </TabsContent>
@@ -103,7 +107,8 @@ function BuyDomain({ projectId, hasDiscount, onSwitchToYearly, onChoose }: {
     // REGISTRAR_BUSY: the registrar is rate-limiting us, and retrying straight away only keeps it that way.
     retry: (failureCount, error) => _.get(error, 'data.detail') !== 'REGISTRAR_BUSY' && failureCount < 3,
   });
-  const money = (amount: number) => formatUsd(amount, i18n.language);
+  const currency = getCurrency();
+  const money = (amount: number) => formatMoney(amount, currency, i18n.language);
   // Only what can be bought here -- except the exact domain they searched for, whatever it is, so they get an answer
   // about it (taken, or not sold here). The BE sends everything, flags and all: the agent uses the same answer.
   const searchedDomain = _toSearchedDomain(searchedQuery);
@@ -149,21 +154,21 @@ function BuyDomain({ projectId, hasDiscount, onSwitchToYearly, onChoose }: {
               )}
             >
               <span className='flex min-w-0 items-center gap-2'>
-                {isSelected && <CheckIcon className='size-4 shrink-0 text-primary' />}
+                {isSelected && <CheckIcon className='size-4 shrink-0 text-brand-strong' />}
                 <span className='truncate font-medium'>{offer.domain}</span>
               </span>
               <span className='shrink-0 text-right text-xs'>
                 {!offer.available && <span className='text-muted-foreground'>{t('launch_domain_taken')}</span>}
                 {offer.available && !offer.sold && <span className='text-muted-foreground'>{t('launch_domain_not_sold')}</span>}
-                {offer.sold && offer.price_per_year !== null && (isFree
+                {offer.sold && offer.prices && (isFree
                   ? (
                     <span>
-                      <s className='text-muted-foreground'>{money(offer.price_per_year)}</s>
+                      <s className='text-muted-foreground'>{money(offer.prices[currency])}</s>
                       {' '}<strong>{money(0)}</strong> {t('launch_domain_first_year')}
-                      <Info text={t('launch_domain_free_info', { price: money(offer.price_per_year) })} leftSpacing='0.25rem' />
+                      <Info text={t('launch_domain_free_info', { price: money(offer.prices[currency]) })} leftSpacing='0.25rem' />
                     </span>
                   )
-                  : <strong>{t('launch_domain_per_year', { price: money(offer.price_per_year) })}</strong>)}
+                  : <strong>{t('launch_domain_per_year', { price: money(offer.prices[currency]) })}</strong>)}
                 {offer.sold && !hasDiscount && offer.discountable && onSwitchToYearly && (
                   <span className='block text-muted-foreground'>{t('launch_domain_free_with_yearly')}</span>
                 )}
@@ -179,8 +184,8 @@ function BuyDomain({ projectId, hasDiscount, onSwitchToYearly, onChoose }: {
       )}
       <Button
         disabled={!selected}
-        onClick={() => selected && selected.price_per_year !== null && onChoose({
-          kind: 'buy', name: selected.domain, price_per_year: selected.price_per_year, discountable: selected.discountable,
+        onClick={() => selected && selected.price_per_year !== null && selected.prices && onChoose({
+          kind: 'buy', name: selected.domain, price_per_year: selected.price_per_year, prices: selected.prices, discountable: selected.discountable,
         })}
         data-action='choose-domain'
       >
@@ -217,7 +222,7 @@ function OwnDomain({ projectId, onChoose }: { projectId: number; onChoose: (doma
           <p className='text-sm'>{t('launch_own_records_intro')}</p>
           <div className='rounded-xl border p-3'><DnsRecordsTable records={check.records} /></div>
           {check.verified
-            ? <p className='text-sm text-primary'>{t('launch_own_ready')}</p>
+            ? <p className='text-sm text-brand-strong'>{t('launch_own_ready')}</p>
             : <p className='text-sm text-muted-foreground'>{t('launch_own_not_ready_warning', { domain: check.domain })}</p>}
           <Button onClick={() => onChoose({ kind: 'own', name: check.domain, records: check.records })} data-action='choose-own-domain'>
             {t('launch_continue')}

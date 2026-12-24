@@ -1,13 +1,11 @@
 import { cn } from 'cn';
 
-import logoDarkUrl from 'src/assets/brand/biveit-logo-dark.png';
 import logoUrl from 'src/assets/brand/biveit-logo.png';
 import wordmarkDarkUrl from 'src/assets/brand/biveit-wordmark-dark.png';
 import wordmarkUrl from 'src/assets/brand/biveit-wordmark.png';
 import { APP_NAME } from 'src/utils/constants';
 
-// [Pure] Both colour versions of one image; CSS shows the right one for the theme (`dark:` skips force-light
-// pages like the public pricing and policy pages, so those always get the light version).
+// [Pure] Both colour versions of one image; CSS shows the right one for the theme.
 function _renderThemedImage(lightUrl: string, darkUrl: string, className: string, options: { dataComponent?: string } = {}) {
   return (
     <>
@@ -17,13 +15,12 @@ function _renderThemedImage(lightUrl: string, darkUrl: string, className: string
   );
 }
 
-// Intentions: the brand artwork (the "biveit lime & lavender" set): a "V" with a navy left/bottom arm and a
-// lavender upper-right arm, and an all-lowercase "biveit" wordmark ("bive" navy, "it" lavender). In the dark
-// theme the navy parts are lime instead (the set's original colours), since navy vanishes on a dark page.
-// Raster exports of the chosen design, trimmed to their edges and saved at ~4× their on-screen size so they
-// stay sharp on retina screens. The favicons in public/favicons come from the same set (lime version).
+// Intentions: the brand artwork: a "V" whose left arm runs from orange to pink and right arm from mauve to violet (Muta's
+// logo gradient), the same in both themes, and a "Biveit" wordmark, navy in the light theme and white in the dark one.
+// Raster exports, trimmed to their edges and saved at ~4x their on-screen size so they stay sharp on retina screens.
+// The favicons in public/favicons are the same mark.
 function BrandMark({ className }: { className?: string }) {
-  return _renderThemedImage(logoUrl, logoDarkUrl, cn('h-9 w-auto shrink-0', className));
+  return <img src={logoUrl} alt='' aria-hidden='true' draggable={false} className={cn('h-9 w-auto shrink-0', className)} />;
 }
 
 // Mark + wordmark. `hasWordmark={false}` gives just the mark. Screen readers get the name from APP_NAME.

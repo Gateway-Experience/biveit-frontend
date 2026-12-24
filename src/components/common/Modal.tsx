@@ -81,7 +81,8 @@ export default function Modal({
       <DialogContent
         showCloseButton={false}
         className={cn(
-          'gap-0 p-0',
+          // Taller than the screen (the launch dialog's review): it scrolls, so its buttons can always be reached.
+          'max-h-[calc(100svh-2rem)] gap-0 overflow-y-auto p-0',
           // rounded-none!: full screen has no corners, over the dialog's rounded-surface.
           fullScreen ? 'h-full max-h-full w-full max-w-full rounded-none!' : SIZES[size],
           className,

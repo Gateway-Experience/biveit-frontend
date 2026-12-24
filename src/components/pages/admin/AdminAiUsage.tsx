@@ -200,7 +200,7 @@ export default function AdminAiUsage() {
                   data-projectid={project.project_id}
                 >
                   <td className='py-2 pr-4 font-mono'>{project.project_id}</td>
-                  <td className='py-2 pr-4 font-medium text-primary'>{project.name ?? `Project #${project.project_id}`}</td>
+                  <td className='py-2 pr-4 font-medium text-brand-strong'>{project.name ?? `Project #${project.project_id}`}</td>
                   <td className='py-2 pr-4'>{project.user_name}</td>
                   <td className='py-2 text-right font-mono tabular-nums'>{formatUsd(project.cost_usd)}</td>
                 </tr>

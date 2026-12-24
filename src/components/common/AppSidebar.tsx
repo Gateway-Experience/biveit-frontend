@@ -6,7 +6,7 @@ import { cn } from 'cn';
 import {
   ArchiveIcon, CheckIcon, ChevronRightIcon, ChevronsUpDownIcon, EllipsisIcon, FolderIcon, FolderInputIcon, FolderMinusIcon,
   FolderPlusIcon, HouseIcon, LifeBuoyIcon, LogInIcon, LogOutIcon, PencilIcon, PinIcon, PinOffIcon, PlusIcon,
-  SearchIcon, Trash2Icon, UserIcon, UserPlusIcon,
+  ReceiptTextIcon, SearchIcon, Trash2Icon, UserIcon, UserPlusIcon,
 } from 'lucide-react';
 
 import BrandLogo from 'src/components/common/BrandLogo';
@@ -594,6 +594,10 @@ export default function AppSidebar() {
                     <DropdownMenuItem render={<Link to={PATHS.userProfile} onClick={closeIfMobile} />}>
                       <UserIcon />
                       {t('nav_profile')}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem render={<Link to={PATHS.orders} onClick={closeIfMobile} />}>
+                      <ReceiptTextIcon />
+                      {t('orders_title')}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={logout}>

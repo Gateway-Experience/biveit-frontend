@@ -1,6 +1,6 @@
 import { callBe } from 'src/utils/request';
 import type {
-  AdminSupportRequest, AdminUser, AiCostReport, AiCostSeries, PlatformStatus, ProjectDeployments, ProjectPlan, ProjectPlanRequest, ProjectStatus,
+  AdminSupportRequest, AdminUser, AiCostReport, AiCostSeries, FeatureFlags, PlatformStatus, ProjectDeployments, ProjectPlan, ProjectPlanRequest, ProjectStatus,
   SandboxMode, ServerUsage,
 } from 'src/types/admin';
 import type { AiMessage } from 'src/types/chat';
@@ -114,6 +114,15 @@ async function getSandboxMode(): Promise<SandboxMode> {
   return callBe('/admin/sandbox-mode');
 }
 
+async function getFeatures(): Promise<FeatureFlags> {
+  return callBe('/admin/features');
+}
+
+// For everyone, at once. Answers the flags as they are now.
+async function setFeature(key: string, isEnabled: boolean): Promise<FeatureFlags> {
+  return callBe({ url: `/admin/features/${key}`, method: 'PUT', data: { enabled: isEnabled } });
+}
+
 // true: sandbox, false: live, null: back to the server's default.
 async function setSandboxMode(sandbox: boolean | null): Promise<SandboxMode> {
   return callBe({ url: '/admin/sandbox-mode', method: 'PUT', data: { sandbox } });
@@ -205,6 +214,8 @@ export {
   getProjectPlan,
   saveProjectPlan,
   deleteProjectPlan,
+  getFeatures,
+  setFeature,
   getSandboxMode,
   setSandboxMode,
   getDomainTestAccount,

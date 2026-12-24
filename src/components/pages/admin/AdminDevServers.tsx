@@ -38,7 +38,7 @@ export default function AdminDevServers({ projectId, devenv, onStarted }: Props)
           <dt className='text-muted-foreground'>dev site</dt>
           <dd className='font-mono text-xs leading-5'>
             {isBuilt
-              ? <a href={devenv.preview_url!} target='_blank' rel='noreferrer' className='text-primary hover:underline' data-link='dev-site'>{devenv.preview_url}</a>
+              ? <a href={devenv.preview_url!} target='_blank' rel='noreferrer' className='text-brand-strong hover:underline' data-link='dev-site'>{devenv.preview_url}</a>
               : 'not built yet'}
           </dd>
           {_.map(devenv.servers, server => (

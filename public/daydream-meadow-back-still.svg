@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="300" viewBox="0 900 1440 300" preserveAspectRatio="none" fill="none">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#DCECF1"/><stop offset=".65" stop-color="#EFF4ED"/><stop offset="1" stop-color="#F7F5E5"/></linearGradient>
- <radialGradient id="sun"><stop stop-color="#FFF9D9" stop-opacity=".95"/><stop offset="1" stop-color="#FFF9D9" stop-opacity="0"/></radialGradient>
- <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#E7EDDF"/><stop offset="1" stop-color="#D9E3D0"/></linearGradient>
- <g id="leaf"><path d="M-10 2C-7-10 5-13 13-10 13 1 2 8-10 2Z" fill="#B9CDA1"/><path d="m-9 2 16-9" stroke="#9DB38A" stroke-width="1"/></g>
- <path id="star" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFFDF0"/>
- <g id="cloud" fill="#FFFDF7"><path d="M0 36C-2 21 12 10 29 13 35-6 66-6 77 12 93 1 118 11 120 28 141 24 157 36 155 46H0Z"/><path d="M14 50h120" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".4"/></g>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#E4E2FF"/><stop offset=".65" stop-color="#F4EEFF"/><stop offset="1" stop-color="#FFEEE2"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#FFE3C4" stop-opacity=".95"/><stop offset="1" stop-color="#FFE3C4" stop-opacity="0"/></radialGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#F0DEF7"/><stop offset="1" stop-color="#E3CBF0"/></linearGradient>
+ <g id="leaf"><path d="M-10 2C-7-10 5-13 13-10 13 1 2 8-10 2Z" fill="#CD8EE8"/><path d="m-9 2 16-9" stroke="#AE75CF" stroke-width="1"/></g>
+ <path id="star" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFF6EA"/>
+ <g id="cloud" fill="#FFFAFD"><path d="M0 36C-2 21 12 10 29 13 35-6 66-6 77 12 93 1 118 11 120 28 141 24 157 36 155 46H0Z"/><path d="M14 50h120" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".4"/></g>
 </defs>
 <style>
 @keyframes cloudDrift{0%,100%{transform:translateX(-14px)}50%{transform:translateX(24px)}}
@@ -19,7 +19,7 @@
 .cloud,.spark,.fall,.crown{animation:none!important}.fall{display:none}.spark{opacity:.5}
 </style>
 <!-- Three broad meadow contours give depth without dense detail. -->
-<path d="M0 980c204-72 327-8 523 24 294 47 592-100 917-41v237H0Z" fill="#E5EBE0"/>
+<path d="M0 980c204-72 327-8 523 24 294 47 592-100 917-41v237H0Z" fill="#EDE0F4"/>
 <path d="M0 1070c232-90 440 15 702 2 272-14 505-85 738-24v152H0Z" fill="url(#grass)"/>
-<path d="M0 1162c214-58 379-15 557-8 361 15 569-62 883-35v81H0Z" fill="#CFDCC4" opacity=".45"/>
+<path d="M0 1162c214-58 379-15 557-8 361 15 569-62 883-35v81H0Z" fill="#DABCEC" opacity=".45"/>
 </svg>

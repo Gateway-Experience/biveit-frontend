@@ -40,7 +40,7 @@ export default function PillTabsList({ tabs, className }: {
             // Dark theme: the card's navy is lifted towards the text colour, or it'd vanish into the dark panel. Mixed (not
             // see-through), since the pill tucked under it mustn't show through.
             'dark:bg-[color-mix(in_oklab,var(--card),var(--foreground)_14%)] dark:data-active:border-0 dark:data-active:text-selection-foreground',
-            // Hovering the selected one keeps its text, rather than the hover's (light in the dark theme, unreadable on lime).
+            // Hovering the selected one keeps its text, rather than the hover's (they differ in the dark theme).
             'data-active:hover:text-selection-foreground dark:data-active:hover:text-selection-foreground',
             index > 0 && _OVERLAP_CLASS,
           )}

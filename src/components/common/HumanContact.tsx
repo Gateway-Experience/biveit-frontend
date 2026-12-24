@@ -11,7 +11,7 @@ export default function HumanContact({ i18nKey, className }: { i18nKey: string; 
       <Trans
         i18nKey={i18nKey}
         values={{ email: SUPPORT_EMAIL }}
-        components={{ email: <a href={`mailto:${SUPPORT_EMAIL}`} className='font-medium text-foreground underline underline-offset-2 hover:text-primary' /> }}
+        components={{ email: <a href={`mailto:${SUPPORT_EMAIL}`} className='font-medium text-foreground underline underline-offset-2 hover:text-brand-strong' /> }}
       />
     </p>
   );

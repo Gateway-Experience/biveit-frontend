@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import i18next from 'i18next';
 import _ from 'lodash';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { initReactI18next } from 'react-i18next';
 
 import { callBe } from 'src/utils/request';
@@ -10,6 +11,7 @@ import FullScreenLoading from 'src/components/common/FullScreenLoading';
 import ImpersonationBanner from 'src/components/common/ImpersonationBanner';
 import i18nMappings from 'src/utils/i18nMappings';
 import { setAnalyticsEnabled, identifyUser } from 'src/services/analytics';
+import { getSystemConfig, isLanguageEnabled, SYSTEM_CONFIG_QUERY_KEY } from 'src/services/systemConfig';
 import { LANGUAGE_PARAM, SUPPORTED_LANGUAGES } from 'src/utils/constants';
 import { useFollowLogoutFromOtherTabs } from 'src/utils/hooks';
 import { isLikelyInVietnam } from 'src/utils/common';
@@ -29,10 +31,29 @@ const _locationLanguageDetector = {
   lookup: () => (isLikelyInVietnam() ? 'vi' : 'en'),
 };
 
+// Where i18next keeps the language picked last.
+const _LANGUAGE_STORAGE_KEY = 'i18nextLng';
+
+const _SYSTEM_CONFIG_QUERY = { queryKey: [SYSTEM_CONFIG_QUERY_KEY], queryFn: getSystemConfig };
+
+// Intentions: show the language the user picked, or the first-visit one while theirs is switched off (admin Features
+// page). Their pick stays stored, so they get it back when it's on again: changeLanguage saves whatever it switches
+// to, hence putting the pick back after.
+async function _applyLanguageFlags(systemConfig: Record<string, unknown>) {
+  const pickedLanguage = localStorage.getItem(_LANGUAGE_STORAGE_KEY) || i18next.resolvedLanguage || 'en';
+  const language = isLanguageEnabled(pickedLanguage, systemConfig) ? pickedLanguage : _locationLanguageDetector.lookup();
+  if (language !== i18next.language) {
+    await i18next.changeLanguage(language);
+    localStorage.setItem(_LANGUAGE_STORAGE_KEY, pickedLanguage);
+  }
+}
+
 export default function AppProvider({ children }: { children: React.ReactNode }) {
   const set = useStore(state => state.set);
   const user = useStore(state => state.user);
   const [initialized, setInitialized] = useState(false);
+  const queryClient = useQueryClient();
+  const { data: systemConfig } = useQuery(_SYSTEM_CONFIG_QUERY);
   useFollowLogoutFromOtherTabs();
 
   // All initialization should be done here.
@@ -72,6 +93,11 @@ export default function AppProvider({ children }: { children: React.ReactNode })
       url.searchParams.delete(LANGUAGE_PARAM);
       window.history.replaceState(window.history.state, '', url);
     }
+    // Asked alongside /me, so a switched-off language is never shown, not even for a moment. Best effort: without an
+    // answer every language counts as on.
+    const languageFlagsApplied = queryClient.fetchQuery({ ..._SYSTEM_CONFIG_QUERY, staleTime: 0 })
+      .then(_applyLanguageFlags)
+      .catch(() => {});
     callBe('/me')
       .then(data => {
         set({ user: data });
@@ -92,10 +118,18 @@ export default function AppProvider({ children }: { children: React.ReactNode })
           return Promise.reject(e);
         }
       })
-      .finally(() => {
+      .finally(async () => {
+        await languageFlagsApplied;
         setInitialized(true);
       });
-  }, [set, initialized, setInitialized]);
+  }, [set, initialized, setInitialized, queryClient]);
+
+  // A language switched on or off while the page is open.
+  useEffect(() => {
+    if (initialized && systemConfig) {
+      _applyLanguageFlags(systemConfig);
+    }
+  }, [initialized, systemConfig]);
 
   // Tracking is on, except while an admin is viewing as a user: their clicks would land on the user's profile. Waits
   // for /me, as that's what says which it is.

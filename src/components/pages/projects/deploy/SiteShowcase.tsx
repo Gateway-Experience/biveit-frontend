@@ -22,7 +22,7 @@ function _toDomainGuess(projectName: string) {
 // Original purpose: the top of the Deploy tab's offer, before anything's launched -- a picture of what launching
 // gets them: their own site in a browser window, at its own address, live.
 // A slightly tilted browser frame holding the site's latest snapshot (or, before there's one, a sketch of a page in
-// the brand colours), the address bar typing out a domain made from the project's name, and a lime "Live" sticker
+// the brand colours), the address bar typing out a domain made from the project's name, and an orange "Live" sticker
 // on the corner. People who prefer less motion get the address already typed.
 // `pictureUrl`: the site's snapshot (services/project.getSitePreviewUrl), null when there isn't one yet.
 export default function SiteShowcase({ projectName, pictureUrl, className }: { projectName: string; pictureUrl: string | null; className?: string }) {
@@ -51,7 +51,7 @@ export default function SiteShowcase({ projectName, pictureUrl, className }: { p
 
   return (
     <div data-component='site-showcase' className={cn('relative w-full px-2 pt-2 pb-3', className)}>
-      {/* A soft lavender glow behind the window, so it floats off the pane. */}
+      {/* A soft coral glow behind the window, so it floats off the pane. */}
       <span aria-hidden='true' className='absolute inset-x-4 top-5 bottom-1 rounded-[2rem] bg-primary/30 blur-2xl' />
       <div className='relative -rotate-2 overflow-hidden rounded-2xl border bg-card shadow-xl shadow-brand-ink/10 transition-transform duration-500 hover:rotate-0'>
         <div className='flex items-center gap-2 border-b bg-muted/60 px-2.5 py-1.5'>
@@ -84,7 +84,7 @@ export default function SiteShowcase({ projectName, pictureUrl, className }: { p
 }
 
 // [Pure] Stands in for the snapshot before there is one: the outline of a home page (nav, headline, a button, three
-// cards), in the brand's lavender and lime, so the window never looks empty. Its lines are in the text colour, so they
+// cards), in the brand's colours, so the window never looks empty. Its lines are in the text colour, so they
 // show in both themes.
 function PageSketch() {
   return (

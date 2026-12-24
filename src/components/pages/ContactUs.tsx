@@ -63,7 +63,7 @@ export default function ContactUs() {
           {repliedToEmail
             ? (
               <div data-contactsent className='flex items-start gap-3 text-sm'>
-                <MailCheckIcon className='mt-0.5 size-4 shrink-0 text-primary' />
+                <MailCheckIcon className='mt-0.5 size-4 shrink-0 text-brand-strong' />
                 <p>{t('contact_sent', { email: repliedToEmail })}</p>
               </div>
             )

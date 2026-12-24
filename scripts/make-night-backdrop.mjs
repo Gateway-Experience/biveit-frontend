@@ -24,50 +24,50 @@ const _FILES = [
   'daydream-grass-right.svg',
 ];
 
-// Day colour -> night colour. The sky's pale blues and creams turn deep blue (lighter towards the horizon, like the
-// last light), the sun's warm glow becomes cold moonlight, clouds dim to blue-grey, the meadow and tree go dark
-// blue-green, and the stars/sparkles and lavender flowers keep shining.
+// Day colour -> night colour. The sky's lilac and peach turn deep indigo (plum towards the horizon, like the
+// last light), the sun's warm glow becomes a dim rose, clouds dim to violet-grey, the meadow and tree go dark
+// violet, and the stars/sparkles and pink flowers keep shining.
 const _NIGHT_COLORS = {
   // sky gradient: top, middle, horizon
-  '#DCECF1': '#121A36',
-  '#EFF4ED': '#18213F',
-  '#F7F5E5': '#212C48',
+  '#E4E2FF': '#0B0A24',
+  '#F4EEFF': '#151138',
+  '#FFEEE2': '#2A1845',
   // the sun's glow -> moonlight
-  '#FFF9D9': '#3C4C7E',
+  '#FFE3C4': '#6B3A72',
   // sparkles -> stars
-  '#FFFDF0': '#FFF6D2',
+  '#FFF6EA': '#FFE6D0',
   // clouds and their highlights; white flowers
-  '#FFFDF7': '#2B3858',
-  '#FFFFFF': '#40507A',
+  '#FFFAFD': '#2B2454',
+  '#FFFFFF': '#473A7C',
   // distant meadow
-  '#E7EDDF': '#1C3134',
-  '#D9E3D0': '#16282C',
-  '#E5EBE0': '#1D3235',
-  '#D5DFCC': '#1A2E31',
-  '#CFDCC4': '#1F3537',
+  '#F0DEF7': '#191735',
+  '#E3CBF0': '#13112D',
+  '#EDE0F4': '#1A1836',
+  '#DFC7ED': '#171532',
+  '#DABCEC': '#1C1938',
   // grass and leaves
-  '#B9CDA1': '#2C4B42',
-  '#9DB38A': '#233E37',
-  '#A7B48F': '#28433C',
-  '#B2C1A6': '#2A443F',
+  '#CD8EE8': '#31244D',
+  '#AE75CF': '#271D40',
+  '#BD7CCE': '#2C2145',
+  '#BE99D5': '#2C2346',
   // the tree
-  '#95AC8F': '#203B35',
-  '#9EAC91': '#243F38',
-  '#A3AB93': '#27413A',
-  '#ABBDA0': '#2A473F',
-  '#B8C5A9': '#2F5047',
-  '#C2D0AE': '#33564C',
-  '#C4C6AF': '#304B45',
-  '#D3DFBE': '#385B51',
-  // lavender flowers, a touch dimmer
-  '#B8A4D6': '#9583C2',
-  // the projects page's website outlines: lime and lavender lines, kept bright enough to read on the dark page
-  '#A8BB88': '#5E7346',
-  '#C9F56A': '#B5E05C',
-  '#A28CC8': '#8673B5',
-  '#AB96CF': '#8E7CBC',
-  '#B5A4CF': '#9888C0',
-  '#B8A4E8': '#A08CDA',
+  '#9A7EC3': '#241A3D',
+  '#AB81C2': '#281D41',
+  '#B585C0': '#2B2043',
+  '#B691D3': '#2F2349',
+  '#C79CD9': '#342752',
+  '#D4A0E6': '#392A58',
+  '#D8A4D6': '#33284D',
+  '#E5B2F3': '#3E2F5D',
+  // pink flowers, a touch dimmer
+  '#F08FB0': '#E0709A',
+  // the projects page's website outlines: orange and mauve lines, kept bright enough to read on the dark page
+  '#C08FC9': '#763A72',
+  '#FF9A3D': '#FF9A3D',
+  '#A57BD6': '#5D98BC',
+  '#AE84DB': '#669FC2',
+  '#B793DE': '#73A6C5',
+  '#B266C7': '#C98ADB',
 };
 
 const _RABBIT_NIGHT_COLOR = '#B9C4DE';

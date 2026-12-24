@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="140" height="80" viewBox="40 1120 140 80" fill="none">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#DCECF1"/><stop offset=".65" stop-color="#EFF4ED"/><stop offset="1" stop-color="#F7F5E5"/></linearGradient>
- <radialGradient id="sun"><stop stop-color="#FFF9D9" stop-opacity=".95"/><stop offset="1" stop-color="#FFF9D9" stop-opacity="0"/></radialGradient>
- <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#E7EDDF"/><stop offset="1" stop-color="#D9E3D0"/></linearGradient>
- <g id="leaf"><path d="M-10 2C-7-10 5-13 13-10 13 1 2 8-10 2Z" fill="#B9CDA1"/><path d="m-9 2 16-9" stroke="#9DB38A" stroke-width="1"/></g>
- <path id="star" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFFDF0"/>
- <g id="cloud" fill="#FFFDF7"><path d="M0 36C-2 21 12 10 29 13 35-6 66-6 77 12 93 1 118 11 120 28 141 24 157 36 155 46H0Z"/><path d="M14 50h120" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".4"/></g>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#E4E2FF"/><stop offset=".65" stop-color="#F4EEFF"/><stop offset="1" stop-color="#FFEEE2"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#FFE3C4" stop-opacity=".95"/><stop offset="1" stop-color="#FFE3C4" stop-opacity="0"/></radialGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#F0DEF7"/><stop offset="1" stop-color="#E3CBF0"/></linearGradient>
+ <g id="leaf"><path d="M-10 2C-7-10 5-13 13-10 13 1 2 8-10 2Z" fill="#CD8EE8"/><path d="m-9 2 16-9" stroke="#AE75CF" stroke-width="1"/></g>
+ <path id="star" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFF6EA"/>
+ <g id="cloud" fill="#FFFAFD"><path d="M0 36C-2 21 12 10 29 13 35-6 66-6 77 12 93 1 118 11 120 28 141 24 157 36 155 46H0Z"/><path d="M14 50h120" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".4"/></g>
 </defs>
 <style>
 @keyframes cloudDrift{0%,100%{transform:translateX(-14px)}50%{transform:translateX(24px)}}
@@ -18,7 +18,7 @@
 .crown{transform-origin:1335px 820px;animation:crownSway 14s ease-in-out infinite}
 .cloud,.spark,.fall,.crown{animation:none!important}.fall{display:none}.spark{opacity:.5}
 </style>
-<g stroke="#B2C1A6" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M68 1152l-4-20m4 20 9-15m52 30-6-25m6 25 8-14"/></g>
-<g stroke="#A7B48F" stroke-width="1.5"><path d="M165 1171v-23m-8 11 8 6"/></g>
-<g fill="#B8A4D6"><circle cx="165" cy="1147" r="4"/></g>
+<g stroke="#BE99D5" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M68 1152l-4-20m4 20 9-15m52 30-6-25m6 25 8-14"/></g>
+<g stroke="#BD7CCE" stroke-width="1.5"><path d="M165 1171v-23m-8 11 8 6"/></g>
+<g fill="#F08FB0"><circle cx="165" cy="1147" r="4"/></g>
 </svg>

@@ -71,7 +71,7 @@ export function DnsRecordsTable({ records }: { records: DnsRecord[] }) {
               {record.action === 'remove'
                 ? <td className='py-2 whitespace-nowrap text-destructive'>{t('launch_own_remove')}</td>
                 : (
-                  <td className={cn('py-2 whitespace-nowrap', record.found ? 'text-primary' : 'text-muted-foreground')}>
+                  <td className={cn('py-2 whitespace-nowrap', record.found ? 'text-brand-strong' : 'text-muted-foreground')}>
                     {record.found ? t('launch_own_found') : t(record.action === 'optional' ? 'launch_own_optional' : 'launch_own_not_yet')}
                   </td>
                 )}
@@ -97,7 +97,7 @@ export default function LaunchProgress({ status }: { status: LaunchStatus }) {
       <ol className='flex flex-col gap-2.5 text-sm'>
         {_.map(steps, step => (
           <li key={step.key} className={cn('flex items-center gap-2.5', step.state === 'todo' && 'text-muted-foreground')} data-step={step.key} data-state={step.state}>
-            {step.state === 'done' && <CheckIcon className='size-4 shrink-0 text-primary' />}
+            {step.state === 'done' && <CheckIcon className='size-4 shrink-0 text-brand-strong' />}
             {step.state === 'active' && <Spinner className='size-4 shrink-0' />}
             {step.state === 'failed' && <XIcon className='size-4 shrink-0 text-destructive' />}
             {step.state === 'todo' && <CircleIcon className='size-4 shrink-0' />}

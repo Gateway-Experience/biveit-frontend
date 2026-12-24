@@ -9,6 +9,11 @@ type GoogleSignInButtonProps = {
   // Same-origin path the BE sends the browser back to after a successful sign-in. Anything that
   // isn't a plain `/path` gets swapped for `/` by the BE, so only pass app routes here.
   nextPath?: string;
+  // Which Terms the person has agreed to, on the sign-up page. Without it the BE won't make a new account: it sends
+  // them to /register?error=TERMS_NOT_ACCEPTED to agree first.
+  termsVersion?: string;
+  // Checked on click: false stops it (the page says why).
+  canStart?: () => boolean;
   className?: string;
 };
 
@@ -20,11 +25,19 @@ type GoogleSignInButtonProps = {
 // Where the visitor came from (services/arrivalSource) and the language they're seeing the app in ride along as
 // query params -- a redirect has no body -- and the BE keeps them on the account if this turns out to be a signup.
 // References: fourpixie-backend/docs/google-login-fe-handoff.md §2
-export default function GoogleSignInButton({ nextPath = '/', className }: GoogleSignInButtonProps) {
+export default function GoogleSignInButton({ nextPath = '/', termsVersion, canStart, className }: GoogleSignInButtonProps) {
   const { t, i18n } = useTranslation();
 
   const startGoogleSignIn = () => {
-    const params = new URLSearchParams({ next: nextPath, ...ARRIVAL_SOURCE, language: i18n.resolvedLanguage || '' });
+    if (canStart && !canStart()) {
+      return;
+    }
+    const params = new URLSearchParams({
+      next: nextPath,
+      ...ARRIVAL_SOURCE,
+      language: i18n.resolvedLanguage || '',
+      ...(termsVersion ? { terms_version: termsVersion } : {}),
+    });
     window.location.href = `${import.meta.env.VITE_API_BASE_URL}/auth/google/login?${params}`;
   };
 

@@ -11,8 +11,7 @@ import { TabsList, TabsTrigger } from 'src/components/shadui/tabs';
 // goes inside `Tabs` like any TabsList.
 // Both the pill and the dot are the tabs' own indicators, placed by the --active-tab-* variables the tabs keep up to
 // date; the dot's stretch is its two ends moving at different times, the leading one first (`segmented-tabs-dot` in
-// styles/index.css, which reads the direction of the switch). The dot is the theme's primary colour: lavender in
-// light, lime in dark.
+// styles/index.css, which reads the direction of the switch). The dot is the theme's primary colour.
 export default function SegmentedTabsList({ tabs, className }: {
   tabs: { value: string; label: ReactNode; dataProps?: Record<string, string | boolean | undefined> }[];
   className?: string;

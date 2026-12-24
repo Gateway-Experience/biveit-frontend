@@ -27,7 +27,7 @@ import { getPreviewState } from 'src/services/devenv';
 import { getProjects, getSitePreviewUrl } from 'src/services/project';
 import { PATHS } from 'src/utils/constants';
 import { useElementSize, useMediaQuery, usePrevious } from 'src/utils/hooks';
-import type { OpenLaunchDialog, PlanKey } from 'src/types/launch';
+import type { OpenLaunchDialog } from 'src/types/launch';
 import type { Project } from 'src/types/project';
 
 // Tailwind's `lg`: from here up the preview sits beside the chat; below it, it's a tab in the chat panel.
@@ -136,16 +136,12 @@ function ProjectWorkspace({ projectId }: { projectId: number }) {
   // The launch: its status (shared by the Deploy tab and the dialog) and the dialog, opened in the mode asked for.
   const { data: launchStatus } = useLaunchStatus(projectId, !!buildApprovedAt);
   const isLaunchPending = launchStatus?.stage === 'not_paid';
-  // What the dialog was opened for (its mode, and the plan if one was picked already); null = closed.
-  const [launchRequest, setLaunchRequest] = useState<{ mode: 'new' | 'domain'; plan: PlanKey | null } | null>(null);
+  // What the dialog was opened for; null = closed.
+  const [launchRequest, setLaunchRequest] = useState<{ mode: 'new' | 'domain' } | null>(null);
   const openLaunchDialog: OpenLaunchDialog = (mode, options) => {
     setIsSiteReadyModalOpen(false);
-    setLaunchRequest({ mode, plan: options.plan || null });
+    setLaunchRequest({ mode });
     trackEvent('launch_dialog_opened', { project_id: projectId, mode, source: options.source });
-    // A plan picked before opening skips the dialog's plan step -- still a plan choice as far as the funnel goes.
-    if (options.plan) {
-      trackEvent('launch_option_selected', { project_id: projectId, step: 'plan', plan: options.plan, is_preselected: true });
-    }
   };
   const deploy = buildApprovedAt && (
     <DeployPanel
@@ -221,7 +217,6 @@ function ProjectWorkspace({ projectId }: { projectId: number }) {
           projectName={project?.name || ''}
           open={!!launchRequest}
           mode={launchRequest?.mode || 'new'}
-          initialPlan={launchRequest?.plan}
           status={launchStatus}
           onClose={() => setLaunchRequest(null)}
           onUnderWay={showDeploy}

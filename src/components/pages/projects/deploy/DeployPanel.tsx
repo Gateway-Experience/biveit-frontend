@@ -17,15 +17,13 @@ import { DialogDescription, DialogTitle } from 'src/components/shadui/dialog';
 import {
   LAUNCH_QUERY_KEY, activateLaunchDomain, checkOwnDomain, downloadCode, getDomainSwitch, redeploySite, removeLaunchDomain, upgradePlan,
 } from 'src/services/launch';
-import { PLANS } from 'src/services/pricing';
-import type { LaunchStatus, OpenLaunchDialog, PlanKey } from 'src/types/launch';
+import { formatMoney } from 'src/services/pricing';
+import type { LaunchStatus, OpenLaunchDialog } from 'src/types/launch';
 import { PATHS } from 'src/utils/constants';
 
 // The celebration's blocks come in one after another, once the pop-up itself has risen into place.
 // `both` keeps each one hidden during its delay instead of flashing in first.
 const _ENTER_CLASS = 'animate-in fade-in-0 slide-in-from-bottom-3 duration-500 ease-out [animation-fill-mode:both]';
-
-const _BEST_VALUE_PLAN: PlanKey = _.find(PLANS, 'isBestValue')?.id || 'yearly';
 
 // How often a domain switch in progress is asked about.
 const _SWITCH_POLL_MS = 3000;
@@ -71,15 +69,15 @@ export default function DeployPanel({ variant = 'tab', projectId, projectName, s
     <div data-component='deploy-panel' data-variant={variant} data-stage={status?.stage} className={cn('flex min-h-0 flex-col overflow-y-auto', className)}>
       <div className={cn('mx-auto flex w-full shrink-0 grow flex-col', isCelebration ? 'max-w-xl gap-7 px-6 pt-12 pb-10 sm:px-8' : 'max-w-xl gap-5 px-5 py-6')}>
         {!isCelebration && !status && <div className='flex justify-center py-10'><Spinner className='size-5 text-muted-foreground' /></div>}
-        {showsOffer && isCelebration && <LaunchOffer isCelebration canBuyCode={!status?.access.can_download} onLaunch={plan => onLaunch('new', { source: 'offer_celebration', plan })} />}
+        {showsOffer && isCelebration && <LaunchOffer isCelebration canLaunch={!!status?.purchases_open} onLaunch={() => onLaunch('new', { source: 'offer_celebration' })} />}
         {/* The tab's offer: the showcase and plans together, what happens next pushed to the bottom. */}
         {showsOffer && !isCelebration && (
           <div className='flex grow flex-col justify-between gap-8'>
             <LaunchOffer
               isCelebration={false}
               showcase={<SiteShowcase projectName={projectName} pictureUrl={sitePictureUrl} className='mx-auto max-w-[16rem] sm:mx-0 sm:w-56 sm:shrink-0' />}
-              canBuyCode={!status?.access.can_download}
-              onLaunch={plan => onLaunch('new', { source: 'offer_tab', plan })}
+              canLaunch={!!status?.purchases_open}
+              onLaunch={() => onLaunch('new', { source: 'offer_tab' })}
             />
             <LaunchSteps />
           </div>
@@ -90,18 +88,17 @@ export default function DeployPanel({ variant = 'tab', projectId, projectName, s
   );
 }
 
-// The plans are a choice here, best value picked to start with; launching carries the pick into the dialog.
-// `canBuyCode`: false once the code's been bought, which leaves just the plans that put the site online.
+// What it costs (PlanList), then on to the launch dialog, which asks for the choice. `canLaunch`: false while purchases
+// are closed -- the button then says "Coming soon" and does nothing.
 // `showcase` (the tab only): the picture of their site going live, beside the headline where there's room, above it
 // otherwise.
-function LaunchOffer({ isCelebration, showcase, canBuyCode, onLaunch }: {
+function LaunchOffer({ isCelebration, showcase, canLaunch, onLaunch }: {
   isCelebration: boolean;
   showcase?: React.ReactNode;
-  canBuyCode: boolean;
-  onLaunch: (plan: PlanKey) => void;
+  canLaunch: boolean;
+  onLaunch: () => void;
 }) {
   const { t } = useTranslation();
-  const [selectedPlan, setSelectedPlan] = useState<PlanKey>(_BEST_VALUE_PLAN);
   // Each block's entrance, only when celebrating.
   const enter = (order: number) => (isCelebration ? { className: _ENTER_CLASS, style: _getEnterStyle(order) } : {});
   const Title = isCelebration ? DialogTitle : 'h2';
@@ -128,9 +125,9 @@ function LaunchOffer({ isCelebration, showcase, canBuyCode, onLaunch }: {
       </div>
       <div {...enter(2)}>
         <div className='rounded-2xl border bg-card p-5'>
-          <PlanList selectedPlanId={selectedPlan} onSelect={setSelectedPlan} hiddenPlanIds={canBuyCode ? [] : ['one_time']} />
-          <Button size='lg' className='mt-5 w-full' onClick={() => onLaunch(selectedPlan)} data-action='launch' data-plan={selectedPlan}>
-            {t('launch_cta')}
+          <PlanList />
+          <Button size='lg' className='mt-5 w-full' disabled={!canLaunch} onClick={onLaunch} data-action='launch'>
+            {t(canLaunch ? 'launch_cta' : 'pricing_coming_soon')}
           </Button>
           {/* A new tab: this sits in the project workspace (or its celebration pop-up), which shouldn't be left. */}
           <Link to={PATHS.pricing} target='_blank' className='mt-3 block text-center text-xs text-muted-foreground hover:text-foreground hover:underline'>
@@ -232,9 +229,10 @@ function LaunchState({ projectId, projectName, status, onLaunch }: {
   const isGoingLive = _.includes(['registering_domain', 'waiting_dns', 'deploying', 'failed', 'live'], status.stage);
   const canRedeploy = status.access.can_host && !!status.domain && !status.deployment.deploying;
   const planName = status.plan ? t(`launch_plan_${status.plan.plan}`) : '';
-  // A running monthly plan that isn't cancelled can move to yearly.
-  const canUpgrade = status.plan?.plan === 'monthly' && !status.plan.ends_at;
-  const yearlyPrice = _.find(status.plans, { key: 'yearly' })?.price_usd;
+  // A running monthly plan that isn't cancelled can move to yearly (while anything can be bought).
+  const canUpgrade = status.purchases_open && status.plan?.plan === 'monthly' && !status.plan.ends_at;
+  // In the currency they already pay in, whatever this device would be shown.
+  const yearlyPrice = status.plan && _.find(status.plans, { key: 'yearly' })?.prices[status.plan.currency];
   const setupFailure = status.setup_failure;
 
   return (
@@ -283,7 +281,9 @@ function LaunchState({ projectId, projectName, status, onLaunch }: {
       {(status.stage === 'code_only' || status.stage === 'ended') && (
         <div className='flex flex-col gap-3'>
           <p className='text-sm'>{t(status.stage === 'ended' ? 'launch_ended_body' : 'launch_owned_code_note')}</p>
-          <Button className='self-start' onClick={() => onLaunch('new', { source: 'host_it' })} data-action='host-it'>{t('launch_cta')}</Button>
+          <Button className='self-start' disabled={!status.purchases_open} onClick={() => onLaunch('new', { source: 'host_it' })} data-action='host-it'>
+            {t(status.purchases_open ? 'launch_cta' : 'pricing_coming_soon')}
+          </Button>
         </div>
       )}
 
@@ -305,14 +305,14 @@ function LaunchState({ projectId, projectName, status, onLaunch }: {
         )}
         {status.access.edit_until && (
           <>
-            <dt className='text-muted-foreground'>{t('launch_plan_one_time')}</dt>
+            <dt className='text-muted-foreground'>{t(`launch_plan_${status.one_time?.plan || 'one_time'}`)}</dt>
             <dd>{t('launch_edits_until', { date: formatDate(status.access.edit_until), ...unescaped })}</dd>
           </>
         )}
       </dl>
       {isConfirmingUpgrade && (
         <div className='flex flex-col gap-2 rounded-xl border p-3 text-sm' data-component='upgrade-confirm'>
-          <p>{t('launch_upgrade_confirm_body', { price: yearlyPrice })}</p>
+          <p>{t('launch_upgrade_confirm_body', { price: status.plan && yearlyPrice ? formatMoney(yearlyPrice, status.plan.currency, i18n.language) : '', ...unescaped })}</p>
           <div className='flex gap-2'>
             <Button size='sm' disabled={isUpgrading} onClick={() => upgrade()} data-action='confirm-upgrade'>
               {isUpgrading && <Spinner data-icon='inline-start' />}
@@ -330,7 +330,7 @@ function LaunchState({ projectId, projectName, status, onLaunch }: {
             <div key={row.domain} className='flex flex-col gap-2 rounded-xl border px-3 py-2 text-sm' data-domain={row.domain} data-active={row.active}>
               <div className='flex items-center justify-between gap-3'>
                 <span className='min-w-0 break-all'>{row.domain}</span>
-                {row.active && <span className='shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary'>{t('launch_domain_active')}</span>}
+                {row.active && <span className='shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-brand-strong'>{t('launch_domain_active')}</span>}
                 {!row.active && status.setting_up === row.domain && (
                   <span className='flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground'><Spinner className='size-3.5' />{t('launch_domain_setting_up')}</span>
                 )}
@@ -422,7 +422,7 @@ function OwnDomainRecords({ projectId, domain }: { projectId: number; domain: st
     <div className='flex flex-col gap-2' data-component='own-domain-records'>
       <p className='text-xs text-muted-foreground'>{t('launch_own_records_intro')}</p>
       <DnsRecordsTable records={check.records} />
-      <p className={cn('text-xs', check.verified ? 'text-primary' : 'text-muted-foreground')}>
+      <p className={cn('text-xs', check.verified ? 'text-brand-strong' : 'text-muted-foreground')}>
         {t(check.verified ? 'launch_own_ready' : 'launch_domain_records_pending_switch')}
       </p>
     </div>

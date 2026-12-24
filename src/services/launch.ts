@@ -1,7 +1,8 @@
 import _ from 'lodash';
 
+import { TERMS_VERSION } from 'src/utils/constants';
 import { callBe } from 'src/utils/request';
-import type { DeployedSite, DomainOffer, DomainSwitch, LaunchCheckout, LaunchStatus, OwnDomainCheck, PlanKey, Registrant } from 'src/types/launch';
+import type { Currency, DeployedSite, DomainOffer, DomainSwitch, LaunchCheckout, LaunchStatus, OwnDomainCheck, PlanKey, Registrant } from 'src/types/launch';
 
 // Intentions: the launch flow's calls (biveit-backend controllers/launch): where a project's launch stands, finding a
 // domain, paying (checkouts open at Polar, in a new tab).
@@ -29,13 +30,15 @@ async function checkOwnDomain(projectId: number, domain: string): Promise<OwnDom
   return callBe({ url: `/projects/${projectId}/launch/domains/check`, method: 'POST', data: { domain } });
 }
 
-// One thing per checkout: a plan, or (with a plan running) a domain to buy. Refusals come back as
+// One thing per checkout: the design, a plan (once the design's paid), or (with a plan running) a domain to buy.
+// Only after the buyer ticked that they agree to the Terms: which ones is kept with the purchase.
+// `currency`: what the prices were shown in. Only USD can be paid so far (VND: VND_NOT_AVAILABLE). Refusals come back as
 // { detail: CODE, ...extra } (e.g. PRICE_CHANGED with the new price_per_year).
-async function startLaunchCheckout(projectId: number, choice: { plan: PlanKey } | {
+async function startLaunchCheckout(projectId: number, currency: Currency, choice: { plan: PlanKey } | {
   domain: { name: string; price_per_year: number };
   registrant: Registrant;
 }): Promise<LaunchCheckout> {
-  return callBe({ url: `/projects/${projectId}/launch/checkout`, method: 'POST', data: choice });
+  return callBe({ url: `/projects/${projectId}/launch/checkout`, method: 'POST', data: { ...choice, currency, terms_version: TERMS_VERSION } });
 }
 
 // Add the user's own domain to the project -- no plan needed, nothing to pay. Answers like checkOwnDomain.

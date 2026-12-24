@@ -14,9 +14,9 @@ function _getLineIndex(kind: keyof typeof _WAIT_LINE_COUNTS) {
   return Math.floor(Date.now() / 1000 / _WAIT_LINE_SECONDS) % _WAIT_LINE_COUNTS[kind];
 }
 
-// Intentions: the "thinking" mark beside the short lines — a lavender spark that twinkles and slowly turns, with
-// two lime dots orbiting it (one each way), like an idea being turned over. Sized like an icon. The lime is
-// deepened toward the brand's strong green, since pure lime vanishes on the light page.
+// Intentions: the "thinking" mark beside the short lines — a mauve spark that twinkles and slowly turns, with
+// two orange dots orbiting it (one each way), like an idea being turned over. Sized like an icon. The orange is
+// deepened toward the brand's strong pink, so it doesn't look washed out on the light page.
 // With reduced motion it's a still spark.
 function ThinkingSpark() {
   return (
@@ -45,7 +45,7 @@ const _STEAM_WISPS = [{ x: 6, delay: '0s' }, { x: 10, delay: '-0.9s' }, { x: 14,
 // wisps stand still.
 function SteamingCoffee() {
   return (
-    <svg viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' className='size-5 shrink-0 overflow-visible text-primary'>
+    <svg viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' className='size-5 shrink-0 overflow-visible text-brand-strong'>
       {_STEAM_WISPS.map(wisp => (
         <path
           key={wisp.x}

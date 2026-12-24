@@ -7,7 +7,7 @@ import { APP_NAME } from 'src/utils/constants';
 import { useElementSize, useInterval, useMediaQuery } from 'src/utils/hooks';
 
 // Intentions: the first-time welcome "video" — a canvas that builds itself, the way a project goes in Biveit.
-// Two cursors share it: the user's (lavender) drops in their idea and steers, the agent's (lime) does the work —
+// Two cursors share it: the user's (mauve) drops in their idea and steers, the agent's (orange) does the work —
 // a plan, the pages, a brand style, the build — wired left to right, ending on the live site. Drawn in code
 // rather than shipped as a video file: it's crisp at any size, follows the user's language, and weighs nothing.
 // It plays once (TOTAL_MS) and then rests on the finished canvas, with the live site flipping through its pages.
@@ -22,7 +22,7 @@ export const WELCOME_VIDEO_TOTAL_MS = 14500 / _SPEED;
 // How often the clock ticks. Movement between ticks is CSS transitions, so this only has to be fine enough
 // for things to show up on time.
 const _TICK_MS = 100;
-// The wires and their ports: the brand lime deepened toward its strong green, since pure lime vanishes on a light stage.
+// The wires and their ports: the logo's orange deepened toward its strong pink, since pure orange is weak on a light stage.
 const _WIRE_COLOR = 'color-mix(in oklab, var(--brand-light) 55%, var(--brand-strong))';
 // How long the finished live site shows each page before flipping to the next.
 const _LIVE_PAGE_MS = 2600;
@@ -135,7 +135,7 @@ export default function WelcomeVideo({ className }: { className?: string }) {
               <span
                 key={kindKey}
                 className={cn('rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-500', index === 0
-                  ? 'bg-brand-lavender/25 text-[#5B3FB0] ring-1 ring-brand-lavender/60 dark:text-brand-lavender'
+                  ? 'bg-brand-lavender/25 text-[#8A3FA0] ring-1 ring-brand-lavender/60 dark:text-brand-lavender'
                   : 'bg-brand-ink/5 text-brand-ink/60')}
               >
                 {t(kindKey)}
@@ -163,7 +163,7 @@ export default function WelcomeVideo({ className }: { className?: string }) {
         </CanvasNode>
         <CanvasNode kind='brand' label={t('welcome_video_brand_label')} isShown={isShown('brand')}>
           <div className='flex items-center gap-2'>
-            {_.map(['#C9F56A', '#B29BE5', '#0F1E2A', '#EEF2F5'], (swatch, index) => (
+            {_.map(['#FF9A3D', '#B266C7', '#0B1433', '#F5F7FF'], (swatch, index) => (
               <span
                 key={swatch}
                 className='size-6 rounded-full ring-1 ring-brand-ink/15 transition-all duration-500'
@@ -197,10 +197,10 @@ export default function WelcomeVideo({ className }: { className?: string }) {
   );
 }
 
-// Intentions: one card on the canvas — a label chip (with a lime dot, like the wires' ends), its content, and
+// Intentions: one card on the canvas — a label chip (with an orange dot, like the wires' ends), its content, and
 // the little ports the wires plug into. Pops in at its time. `isStep` = a step the agent runs (plan, build: a
 // solid card with a description), `isPicture` = a card that's mostly a picture, `isPicked` = the user's
-// current pick (lavender ring), `isFinal` = the finished site (a lime glow).
+// current pick (mauve ring), `isFinal` = the finished site (an orange glow).
 function CanvasNode({ kind, label, isShown, isStep, isPicture, isPicked, isFinal, children }: {
   kind: NodeKind;
   label: string;
@@ -228,12 +228,12 @@ function CanvasNode({ kind, label, isShown, isStep, isPicture, isPicked, isFinal
       <span
         className={cn(
           // The ink named outright: a dark chip in both themes (the stage turns --brand-ink light when dark).
-          'z-10 inline-flex w-fit items-center gap-1.5 rounded-md bg-[#0F1E2A] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-brand-light uppercase',
+          'z-10 inline-flex w-fit items-center gap-1.5 rounded-md bg-[#0B1433] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-brand-light uppercase',
           isPicture && 'absolute top-2.5 left-2.5',
           isStep && 'self-center bg-transparent text-brand-ink',
         )}
       >
-        {/* On the white step cards pale lime vanishes: those take the wires' deeper lime. */}
+        {/* On the white step cards pale orange vanishes: those take the wires' deeper one. */}
         <span className='size-1.5 rounded-full bg-brand-light' style={isStep ? { backgroundColor: _WIRE_COLOR } : undefined} />
         {label}
       </span>
@@ -285,7 +285,7 @@ function Cursor({ stop, label, tone }: { stop: CursorStop | null; label: string;
         <path d='M1 1 L17 8 L9.5 10.5 L6.5 18.5 Z' fill={toneColor} stroke='var(--brand-ink)' strokeWidth='1.2' strokeLinejoin='round' />
       </svg>
       <span
-        className='mt-0.5 ml-3 inline-block rounded-md px-2 py-0.5 text-[11px] font-bold text-[#0F1E2A] shadow-md'
+        className='mt-0.5 ml-3 inline-block rounded-md px-2 py-0.5 text-[11px] font-bold text-[#0B1433] shadow-md'
         style={{ backgroundColor: toneColor }}
       >
         {label}
@@ -297,10 +297,10 @@ function Cursor({ stop, label, tone }: { stop: CursorStop | null; label: string;
 // The pages the agent "designs": little wireframes of a PC parts shop, in the brand's colours.
 function HomeMock() {
   return (
-    <div className='flex size-full flex-col gap-1 bg-gradient-to-br from-[#e9f9cf] to-[#efe8ff] p-2 pt-7'>
-      <div className='h-2 w-3/5 rounded-full bg-[#0F1E2A]/80' />
-      <div className='h-1.5 w-2/5 rounded-full bg-[#0F1E2A]/30' />
-      <div className='mt-1 h-3 w-12 rounded-full bg-[#4A7012]' />
+    <div className='flex size-full flex-col gap-1 bg-gradient-to-br from-[#ffe9d9] to-[#efe8ff] p-2 pt-7'>
+      <div className='h-2 w-3/5 rounded-full bg-[#0B1433]/80' />
+      <div className='h-1.5 w-2/5 rounded-full bg-[#0B1433]/30' />
+      <div className='mt-1 h-3 w-12 rounded-full bg-[#B02A5E]' />
       <div className='mt-auto grid grid-cols-3 gap-1'>
         {_.times(3, index => <div key={index} className='h-5 rounded bg-white/80 shadow-sm' />)}
       </div>
@@ -313,8 +313,8 @@ function ProductsMock() {
     <div className='grid size-full grid-cols-3 gap-1 bg-[#f5f3fb] p-2 pt-7'>
       {_.times(6, index => (
         <div key={index} className='flex flex-col gap-0.5 rounded bg-white p-0.5 shadow-sm'>
-          <div className={cn('flex-1 rounded-sm', index % 2 ? 'bg-[#B29BE5]/50' : 'bg-[#C9F56A]/70')} />
-          <div className='h-1 w-3/4 rounded-full bg-[#0F1E2A]/40' />
+          <div className={cn('flex-1 rounded-sm', index % 2 ? 'bg-[#B266C7]/50' : 'bg-[#FF9A3D]/70')} />
+          <div className='h-1 w-3/4 rounded-full bg-[#0B1433]/40' />
         </div>
       ))}
     </div>
@@ -323,14 +323,14 @@ function ProductsMock() {
 
 function CheckoutMock() {
   return (
-    <div className='flex size-full gap-1.5 bg-[#f3f7ee] p-2 pt-7'>
+    <div className='flex size-full gap-1.5 bg-[#f5f7ff] p-2 pt-7'>
       <div className='flex flex-1 flex-col gap-1'>
-        {_.times(3, index => <div key={index} className='h-2.5 rounded border border-[#0F1E2A]/15 bg-white' />)}
-        <div className='mt-auto h-3 rounded-full bg-[#4A7012]' />
+        {_.times(3, index => <div key={index} className='h-2.5 rounded border border-[#0B1433]/15 bg-white' />)}
+        <div className='mt-auto h-3 rounded-full bg-[#B02A5E]' />
       </div>
       <div className='flex w-2/5 flex-col gap-1 rounded bg-white p-1 shadow-sm'>
-        {_.times(3, index => <div key={index} className='h-1 rounded-full bg-[#0F1E2A]/25' />)}
-        <div className='mt-auto h-1.5 w-1/2 self-end rounded-full bg-[#0F1E2A]/70' />
+        {_.times(3, index => <div key={index} className='h-1 rounded-full bg-[#0B1433]/25' />)}
+        <div className='mt-auto h-1.5 w-1/2 self-end rounded-full bg-[#0B1433]/70' />
       </div>
     </div>
   );

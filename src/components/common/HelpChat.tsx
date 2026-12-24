@@ -9,7 +9,8 @@ import { Button } from 'src/components/shadui/button';
 import { Input } from 'src/components/shadui/input';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from 'src/components/shadui/sheet';
 import { HELP_TOPICS, findHelpTopic } from 'src/services/helpTopics';
-import { getPriceLabels } from 'src/services/pricing';
+import { getCurrency, getPriceLabels } from 'src/services/pricing';
+import { useShowPrices } from 'src/services/systemConfig';
 
 // What's been said in the help chat. Answers keep the topic id, not the text, so switching language
 // re-words the whole conversation.
@@ -24,6 +25,7 @@ const _BUBBLE_CLASS = 'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-rel
 // Original purpose: user feedback asked for a "chat button to ask how to use the website".
 export default function HelpChat({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t, i18n } = useTranslation();
+  const hasPrices = useShowPrices();
   const [entries, setEntries] = useState<HelpEntry[]>([]);
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
@@ -32,7 +34,8 @@ export default function HelpChat({ open, onOpenChange }: { open: boolean; onOpen
   const topics = HELP_TOPICS.map(topic => ({
     ...topic,
     question: t(`help_q_${topic.id}`),
-    answer: t(`help_a_${topic.id}`, getPriceLabels(i18n.language)),
+    // What it costs, without the amounts while prices are hidden.
+    answer: t(topic.id === 'cost' && !hasPrices ? 'help_a_cost_neutral' : `help_a_${topic.id}`, getPriceLabels(getCurrency(), i18n.language)),
   }));
 
   useEffect(() => {

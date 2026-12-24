@@ -36,7 +36,7 @@ export default function StatusSections({ sections }: { sections: StatusSection[]
                     className={cn(
                       'min-w-0 font-mono text-xs leading-5 break-words',
                       getValueTone(row.value) === 'alarming' && 'text-destructive',
-                      getValueTone(row.value) === 'active' && 'text-primary font-semibold',
+                      getValueTone(row.value) === 'active' && 'text-brand-strong font-semibold',
                     )}
                   >
                     {row.value}

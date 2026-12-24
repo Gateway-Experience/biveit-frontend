@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { cn } from 'cn';
 
+import MutaCredit from 'src/components/common/MutaCredit';
 import { APP_NAME, MAIN_CONTENT_WIDTH_CLASS, PATHS } from 'src/utils/constants';
 
 const FOOTER_LINKS = [
@@ -20,8 +21,11 @@ export default function AppFooter() {
   return (
     <footer className='border-t'>
       <div className={cn('mx-auto flex flex-col items-center justify-between gap-2 p-6 text-sm text-muted-foreground sm:flex-row', MAIN_CONTENT_WIDTH_CLASS)}>
-        <span>© {new Date().getFullYear()} {APP_NAME}</span>
-        <nav className='flex flex-wrap justify-center gap-x-5 gap-y-1'>
+        <div className='flex shrink-0 items-center gap-x-4 gap-y-1 whitespace-nowrap sm:flex-col sm:items-start'>
+          <span>© {new Date().getFullYear()} {APP_NAME}</span>
+          <MutaCredit />
+        </div>
+        <nav className='flex flex-wrap justify-center gap-x-5 gap-y-1 sm:justify-end'>
           {FOOTER_LINKS.map(link => (
             <Link key={link.labelKey} to={link.path} className='hover:text-foreground'>{t(link.labelKey)}</Link>
           ))}

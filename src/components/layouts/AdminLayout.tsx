@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { Link, Outlet, useLocation } from 'react-router';
-import { ChartColumnIcon, GaugeIcon, GlobeIcon, HouseIcon, MailIcon, UsersIcon } from 'lucide-react';
+import { ChartColumnIcon, GaugeIcon, GlobeIcon, HouseIcon, MailIcon, ToggleRightIcon, UsersIcon } from 'lucide-react';
 
 import BrandLogo from 'src/components/common/BrandLogo';
 import {
@@ -26,6 +26,7 @@ const _ADMIN_PAGES = [
   { path: PATHS.adminUsers, label: 'Users', icon: UsersIcon, isActive: (pathname: string) => pathname === PATHS.adminUsers },
   { path: PATHS.adminAiUsage, label: 'AI usage', icon: ChartColumnIcon, isActive: (pathname: string) => pathname === PATHS.adminAiUsage },
   { path: PATHS.adminSupport, label: 'Contact us', icon: MailIcon, isActive: (pathname: string) => pathname === PATHS.adminSupport },
+  { path: PATHS.adminFeatures, label: 'Features', icon: ToggleRightIcon, isActive: (pathname: string) => pathname === PATHS.adminFeatures },
   { path: PATHS.adminDomainTest, label: 'Domain test bench', icon: GlobeIcon, isActive: (pathname: string) => pathname === PATHS.adminDomainTest },
 ];
 

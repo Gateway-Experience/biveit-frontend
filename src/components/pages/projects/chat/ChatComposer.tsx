@@ -203,7 +203,7 @@ export default function ChatComposer({
       {spotlightRect && <HandOverSpotlight rect={spotlightRect} />}
       <div ref={handOverAreaRef}>
         {isHandOverCueOn && (
-          <p data-component='chat-handover-hint' className='mb-2 flex items-center gap-1.5 px-1 text-sm font-medium text-[color-mix(in_oklab,var(--primary)_55%,var(--brand-ink))] animate-in fade-in-0 slide-in-from-bottom-1 duration-300 dark:text-primary'>
+          <p data-component='chat-handover-hint' className='mb-2 flex items-center gap-1.5 px-1 text-sm font-medium text-brand-strong animate-in fade-in-0 slide-in-from-bottom-1 duration-300 '>
             <SparklesIcon className='size-3.5 shrink-0' />
             {t('chat_handover_hint')}
           </p>

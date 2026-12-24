@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import { ZapIcon } from 'lucide-react';
 
-// Intentions: a little flag shaped like a real price tag (pointed end, a punched hole) in the brand lime, tilted a
+// Intentions: a little flag shaped like a real price tag (pointed end, a punched hole) in the brand orange, tilted a
 // touch so it reads as stuck on -- for pointing out an offer, e.g. the Pricing page's "Best value".
 // Brought back from the old launch-sale tag, which is where the look was settled.
 // Always one line: where it doesn't fit beside a name, the row it sits in should wrap it onto a line of its own.

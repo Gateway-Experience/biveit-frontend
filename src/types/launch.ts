@@ -1,18 +1,25 @@
 // Shapes of the launch flow's API (biveit-backend controllers/launch, services/launch). snake_case to match the API.
 
-export type PlanKey = 'monthly' | 'yearly' | 'one_time';
+// What's paid for: the design, once, and a plan on top of it to have us host the site.
+export type DesignKey = 'ai_design' | 'specialist';
+export type HostingKey = 'monthly' | 'yearly';
+export type PlanKey = DesignKey | HostingKey;
+
+// What a buyer pays in (services/pricing getCurrency).
+export type Currency = 'usd' | 'vnd';
+export type Prices = Record<Currency, number>;
 
 // Which button opened the launch dialog. Only for analytics, to see which entry points actually lead to a launch.
 export type LaunchSource = 'offer_tab' | 'offer_celebration' | 'host_it' | 'choose_domain' | 'add_domain';
 
-// Opens the launch dialog: 'new' to buy a plan (`plan`: already picked, so the dialog starts past its plan step),
-// 'domain' to finish / choose a domain on a running plan.
-export type OpenLaunchDialog = (mode: 'new' | 'domain', options: { source: LaunchSource; plan?: PlanKey }) => void;
+// Opens the launch dialog: 'new' to buy the design and / or a plan, 'domain' to finish / choose a domain on a running plan.
+export type OpenLaunchDialog = (mode: 'new' | 'domain', options: { source: LaunchSource }) => void;
 
 export type LaunchPlan = {
   key: PlanKey;
   product: 'plan' | 'one_time';
-  price_usd: number;
+  // Before tax.
+  prices: Prices;
   interval: 'month' | 'year' | null;
   hosting: boolean;
   edit_days?: number;
@@ -43,7 +50,9 @@ export type DomainOffer = {
   domain: string;
   available: boolean;
   sold: boolean;
+  // What names the price (the USD one), and what it is in each currency; both null when it isn't sold.
   price_per_year: number | null;
+  prices: Prices | null;
   discountable: boolean;
 };
 
@@ -58,9 +67,12 @@ export type LaunchDeployment = {
 export type LaunchStatus = {
   stage: LaunchStage;
   plans: LaunchPlan[];
+  // Whether anything can be bought right now (the backend refuses a checkout otherwise: PURCHASES_CLOSED).
+  purchases_open: boolean;
   access: { can_download: boolean; can_edit: boolean; can_host: boolean; has_had_plan: boolean; edit_until: string | null };
-  plan: { plan: 'monthly' | 'yearly'; status: string; renews_at: string | null; ends_at: string | null } | null;
-  one_time: { paid_at: string } | null;
+  plan: { plan: HostingKey; status: string; currency: Currency; renews_at: string | null; ends_at: string | null } | null;
+  // The design, once it's paid for ('one_time': the old "just the code").
+  one_time: { plan: DesignKey | 'one_time'; paid_at: string } | null;
   domain_subscription: { domain: string; status: string; renews_at: string | null; trial_ends_at: string | null } | null;
   // The active domain: set up and served. It stays active even if it stops being servable (stage not_servable).
   domain: { domain: string; kind: SiteDomainKind; servable: boolean; check: OwnDomainCheck | null } | null;
@@ -98,11 +110,10 @@ export type Registrant = {
 };
 
 // What the domain step chose. A user's own domain carries its DNS records as last checked (shown again at review).
-export type DomainChoice = { kind: 'buy'; name: string; price_per_year: number; discountable: boolean }
+export type DomainChoice = { kind: 'buy'; name: string; price_per_year: number; prices: Prices; discountable: boolean }
   | { kind: 'own'; name: string; records: DnsRecord[] }
   | { kind: 'subdomain'; name: string; slug: string };
 
-// One thing to pay for: the provider has no cart, so a plan and a domain are two checkouts, the plan first.
 // How a domain switch went (a long-running operation, polled by its id). Only to tell the user: nothing decides from it.
 export type DomainSwitch = {
   operation_id: string;
@@ -114,6 +125,8 @@ export type DomainSwitch = {
   finished_at: string | null;
 };
 
+// One thing to pay for: the provider has no cart, so the design, a plan and a domain are a checkout each, in that order.
+// product 'plan' covers the design too.
 export type LaunchCheckout = { product: 'plan' | 'domain'; url: string };
 
 // One of the user's live sites, for the profile page (services/launch/status.to_deployed_site on the backend).
@@ -127,7 +140,8 @@ export type DeployedSite = {
   plan: {
     plan: 'monthly' | 'yearly';
     status: string;
-    price_usd: number;
+    price: number;
+    currency: Currency;
     interval: 'month' | 'year';
     started_at: string;
     renews_at: string | null;

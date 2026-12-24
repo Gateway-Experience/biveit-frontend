@@ -2,10 +2,12 @@ import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { cn } from 'cn';
 
 import Modal from 'src/components/common/Modal';
 import { useNotification } from 'src/components/common/NotificationProvider';
 import { Spinner } from 'src/components/common/Spinner';
+import DesignStep from 'src/components/pages/projects/launch/DesignStep';
 import DomainStep from 'src/components/pages/projects/launch/DomainStep';
 import LaunchProgress from 'src/components/pages/projects/launch/LaunchProgress';
 import PlanStep from 'src/components/pages/projects/launch/PlanStep';
@@ -13,26 +15,31 @@ import ReviewStep from 'src/components/pages/projects/launch/ReviewStep';
 import { Badge } from 'src/components/shadui/badge';
 import { Button } from 'src/components/shadui/button';
 import { trackEvent } from 'src/services/analytics';
+import { getCurrency } from 'src/services/pricing';
 import { LAUNCH_QUERY_KEY, addOwnDomain, chooseSubdomain, downloadCode, getLaunchStatus, startLaunchCheckout } from 'src/services/launch';
 import { useStore } from 'src/state-store';
-import type { DomainChoice, LaunchStatus, PlanKey, Registrant } from 'src/types/launch';
+import type { DesignKey, DomainChoice, HostingKey, LaunchStatus, Registrant } from 'src/types/launch';
 
-// Intentions: taking a site live, in one dialog (docs/plans/launch-flow.md in the backend repo): the plan, the
-// domain (plans only), review, paying, then watching it go live. `mode`:
-//   'new'     a first purchase (or coming back for a plan): plan -> domain -> review. The domain step only when the
-//             site has no active or servable domain (one it already has gets used; the user switches later)
-//             `initialPlan`, when the plan was picked before opening (the Deploy tab's choice), skips the plan step;
-//             going back from the domain still shows it, to change.
+// Intentions: taking a site live, in one dialog (docs/launchflow.txt in the backend repo): the design, a plan to host
+// it, the domain (plans only), review, paying, then watching it go live. `mode`:
+//   'new'     a first purchase (or coming back for a plan): design -> plan -> domain -> review. The design step only
+//             until it's paid for; the domain step only when the site has no active or servable domain (one it already
+//             has gets used; the user switches later).
 //   'domain'  a domain for a running plan (none yet, a failed one replaced, or another one): domain -> review.
 //             For a site that's live already, the new domain is only ADDED (the site stays where it is until the user
 //             switches in the Deploy tab's Your domains), so instead of the go-live progress the dialog closes there.
-// Plan and domain are separate purchases on the backend; this dialog just asks for both in one go. Paying opens the
-// provider's checkout for the plan in a new tab, and the dialog follows along by polling the launch status. The
-// user's own domain, or a free subdomain of ours, is added right away (nothing to pay). A domain to buy gets its checkout once the plan is paid --
-// that's when its free year (yearly) is real -- so it's "step 2 of 2". The choices live here only until then:
-// closing the dialog loses the domain choice, and the status then asks for a domain again.
+// The design, the plan and a domain to buy are separate purchases on the backend (the provider has no cart); this dialog
+// just asks for all of them in one go, then goes through their payments in that order (`payments`). Each opens the
+// provider's checkout in a new tab, and the dialog follows along by polling the launch status; the next one's checkout
+// is only made once the one before is paid -- the backend refuses it earlier, and a domain's free year (yearly) is only
+// real then. From the second on, the user presses a button for it: a tab opened out of nowhere gets blocked. The
+// user's own domain, or a free subdomain of ours, is added right away (nothing to pay). The choices live here only until
+// paid: closing the dialog loses the rest, and the status says what's missing.
 
-type Step = 'plan' | 'domain' | 'review' | 'paying' | 'progress';
+type Step = 'design' | 'plan' | 'domain' | 'review' | 'paying' | 'progress';
+
+// One payment to go through, and whether it's been made.
+type Payment = { key: 'design' | 'plan' | 'domain'; label: string; isPaid: boolean };
 
 // Quick while paying and building (the user watches); slower while waiting on the user's DNS.
 const _STATUS_POLL_MS = 3000;
@@ -44,26 +51,19 @@ function _needsDomain(status: LaunchStatus): boolean {
   return !status.domain && !_.some(status.site_domains, 'servable');
 }
 
-// [Pure] The step after the plan: the code goes straight to review (no domain), the hosted plans to the domain when
-// one's needed.
-function _getStepAfterPlan(plan: PlanKey, needsDomain: boolean): Step {
-  return plan !== 'one_time' && needsDomain ? 'domain' : 'review';
-}
-
-// [Pure] Where the dialog opens: past the plan when one's picked already.
-function _getFirstStep(mode: 'new' | 'domain', pickedPlan: PlanKey | null, needsDomain: boolean): Step {
+// [Pure] Where the dialog opens: past the design once that's paid for.
+function _getFirstStep(mode: 'new' | 'domain', needsDesign: boolean): Step {
   if (mode === 'domain') {
     return 'domain';
   }
-  return pickedPlan ? _getStepAfterPlan(pickedPlan, needsDomain) : 'plan';
+  return needsDesign ? 'design' : 'plan';
 }
 
-export default function LaunchDialog({ projectId, projectName, open, mode, initialPlan = null, status, onClose, onUnderWay }: {
+export default function LaunchDialog({ projectId, projectName, open, mode, status, onClose, onUnderWay }: {
   projectId: number;
   projectName: string;
   open: boolean;
   mode: 'new' | 'domain';
-  initialPlan?: PlanKey | null;
   status: LaunchStatus;
   onClose: () => void;
   // The launch is under way: paid for (or nothing to pay), and the dialog moved on to watching it go live. The page
@@ -74,32 +74,36 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
   const notify = useNotification();
   const setStore = useStore(state => state.set);
   const user = useStore(state => state.user);
-  // The code can't be bought twice: a picked one-time plan then counts as not picked.
-  const startPlan = mode === 'new' && !(initialPlan === 'one_time' && status.access.can_download) ? initialPlan : null;
   // Read when the dialog opens, not live: a status refresh mid-way (a domain turning servable) mustn't restart it.
   const [needsDomain, setNeedsDomain] = useState(() => _needsDomain(status));
+  // Read on opening too: whether the design is still to be paid for (paying for it here mustn't drop it from the steps).
+  const [needsDesign, setNeedsDesign] = useState(() => mode === 'new' && !status.access.can_download);
   // Read on opening too: whether this is adding a domain to a live site (see 'domain' above).
   const [isAddingToLiveSite, setIsAddingToLiveSite] = useState(() => mode === 'domain' && !!status.domain);
-  const [step, setStep] = useState<Step>(_getFirstStep(mode, startPlan, needsDomain));
-  const [plan, setPlan] = useState<PlanKey | null>(startPlan);
+  const [step, setStep] = useState<Step>(_getFirstStep(mode, needsDesign));
+  const [design, setDesign] = useState<DesignKey | null>(null);
+  // null: not picked yet, or they host the site themselves (just the code).
+  const [plan, setPlan] = useState<HostingKey | null>(null);
   const [domain, setDomain] = useState<DomainChoice | null>(null);
-  // The checkouts opened so far, to open again (the plan's, then the domain's).
-  const [checkoutUrls, setCheckoutUrls] = useState<{ plan?: string; domain?: string }>({});
+  // The checkouts opened so far, to open again.
+  const [checkoutUrls, setCheckoutUrls] = useState<Partial<Record<Payment['key'], string>>>({});
 
   // A fresh start each time it opens (in the mode it's opened with).
   useEffect(() => {
     if (open) {
-      const needsDomainNow = _needsDomain(status);
-      setNeedsDomain(needsDomainNow);
+      const needsDesignNow = mode === 'new' && !status.access.can_download;
+      setNeedsDomain(_needsDomain(status));
+      setNeedsDesign(needsDesignNow);
       setIsAddingToLiveSite(mode === 'domain' && !!status.domain);
-      setStep(_getFirstStep(mode, startPlan, needsDomainNow));
-      setPlan(startPlan);
+      setStep(_getFirstStep(mode, needsDesignNow));
+      setDesign(null);
+      setPlan(null);
       setDomain(null);
       setCheckoutUrls({});
     }
     // Only on opening: `status` is read then, not followed (see needsDomain).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, mode, startPlan]);
+  }, [open, mode]);
 
   // While paying and going live, follow the status (it also moves the launch along on the server).
   const isFollowing = open && (step === 'paying' || step === 'progress');
@@ -112,27 +116,37 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
   const currentStatus = liveStatus || status;
 
   // In 'domain' mode the plan was paid before.
-  const hasPaidPlan = mode === 'domain' || (plan === 'one_time' ? !!currentStatus.one_time : !!currentStatus.plan);
+  const hasPaidPlan = mode === 'domain' || !!currentStatus.plan;
   // A yearly plan's first domain is free; with the plan running, the backend says whether one still is.
   const hasDomainDiscount = hasPaidPlan ? currentStatus.has_domain_discount : plan === 'yearly';
   const isDiscounted = hasDomainDiscount && domain?.kind === 'buy' && domain.discountable;
-  const isDomainToPay = domain?.kind === 'buy' && !currentStatus.domain_subscription;
+  const payments: Payment[] = _.compact([
+    needsDesign && design && { key: 'design' as const, label: t(`launch_plan_${design}`), isPaid: currentStatus.access.can_download },
+    mode === 'new' && plan && { key: 'plan' as const, label: t('launch_review_plan_line', { plan: t(`launch_plan_${plan}`) }), isPaid: hasPaidPlan },
+    domain?.kind === 'buy' && { key: 'domain' as const, label: t('launch_review_domain_line', { domain: domain.name }), isPaid: !!currentStatus.domain_subscription },
+  ]);
+  const nextPayment = _.find(payments, { isPaid: false });
 
-  // Paying for what's next: the plan if it isn't paid yet (adding the user's own domain or free subdomain on the way),
-  // else the domain to buy. Resolves to the checkout opened, or null when there was nothing to pay (just adding one).
+  // Paying for what's next (nextPayment), adding the user's own domain or free subdomain before the first one. Resolves
+  // to the checkout opened, or null when there was nothing to pay (just adding a domain).
   const { mutate: pay, isPending: isStartingCheckout, variables: registrant } = useMutation({
     mutationFn: async (chosenRegistrant: Registrant | null) => {
-      if (domain?.kind === 'own') {
+      const isFirstPayment = !_.some(payments, 'isPaid');
+      if (domain?.kind === 'own' && isFirstPayment) {
         await addOwnDomain(projectId, domain.name);
       }
-      if (domain?.kind === 'subdomain') {
+      if (domain?.kind === 'subdomain' && isFirstPayment) {
         await chooseSubdomain(projectId, domain.slug);
       }
-      if (!hasPaidPlan && plan) {
-        return startLaunchCheckout(projectId, { plan });
+      if (!nextPayment) {
+        return null;
+      }
+      const planToPay = nextPayment.key === 'design' ? design : nextPayment.key === 'plan' ? plan : null;
+      if (planToPay) {
+        return { ...await startLaunchCheckout(projectId, getCurrency(), { plan: planToPay }), key: nextPayment.key };
       }
       if (domain?.kind === 'buy' && chosenRegistrant) {
-        return startLaunchCheckout(projectId, { domain: { name: domain.name, price_per_year: domain.price_per_year }, registrant: chosenRegistrant });
+        return { ...await startLaunchCheckout(projectId, getCurrency(), { domain: { name: domain.name, price_per_year: domain.price_per_year }, registrant: chosenRegistrant }), key: nextPayment.key };
       }
       return null;
     },
@@ -144,10 +158,10 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
       trackEvent('checkout_started', {
         project_id: projectId,
         product: checkout.product,
-        ...(plan ? { plan } : {}),
+        ..._.omitBy({ plan: checkout.key === 'design' ? design : checkout.key === 'plan' ? plan : null }, _.isNull),
         ...(domain ? { domain_kind: domain.kind } : {}),
       });
-      setCheckoutUrls(urls => ({ ...urls, [checkout.product]: checkout.url }));
+      setCheckoutUrls(urls => ({ ...urls, [checkout.key]: checkout.url }));
       window.open(checkout.url, '_blank');
       setStep('paying');
     },
@@ -156,13 +170,14 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
       trackEvent('launch_error_shown', { project_id: projectId, code: code || 'UNKNOWN' });
       const pricePerYear = _.get(error, 'data.price_per_year');
       if (code === 'PRICE_CHANGED' && domain?.kind === 'buy' && pricePerYear) {
-        setDomain({ ...domain, price_per_year: pricePerYear });
+        // Its price in the other currency isn't in the answer: have them pick it again, from fresh prices.
+        setStep('domain');
       }
       if (_.includes(['DOMAIN_UNAVAILABLE', 'DOMAIN_TAKEN', 'DOMAIN_NOT_SOLD', 'DOMAIN_OURS', 'DOMAIN_INVALID'], code) || _.startsWith(code, 'SUBDOMAIN_')) {
         setStep('domain');
       }
       // A refusal with its own message, else the generic one.
-      notify('error', t(`launch_error_${code}`, { price: pricePerYear, defaultValue: t('launch_error_generic') }));
+      notify('error', t(`launch_error_${code}`, { defaultValue: t('launch_error_generic') }));
     },
   });
 
@@ -181,10 +196,10 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
 
   // Everything's paid for: on to watching it go live.
   useEffect(() => {
-    if (step === 'paying' && hasPaidPlan && !isDomainToPay) {
+    if (step === 'paying' && !nextPayment) {
       setStep('progress');
     }
-  }, [step, hasPaidPlan, isDomainToPay]);
+  }, [step, nextPayment]);
 
   const askAgent = () => {
     setStore({ chatPrefill: t('launch_domain_agent_prompt') });
@@ -197,6 +212,7 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
   };
 
   const title = {
+    design: t('launch_design_title'),
     plan: t('launch_plan_title'),
     domain: t('launch_domain_title'),
     review: t('launch_review_title'),
@@ -209,22 +225,35 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
       <div data-component='launch-dialog' data-step={step} data-projectid={projectId}>
         {/* Intentions: a test purchase must never pass for a real one (or the other way round). */}
         {currentStatus.payment_provider === 'polar_sandbox' && (
-          <Badge variant='outline' className='mb-3' data-badge='sandbox-payments'>{t('launch_sandbox_payments')}</Badge>
+          <Badge variant='outline' className='mb-3 h-auto max-w-full whitespace-normal' data-badge='sandbox-payments'>{t('launch_sandbox_payments')}</Badge>
+        )}
+        {step === 'design' && (
+          <DesignStep
+            plans={currentStatus.plans}
+            onChoose={chosen => {
+              trackEvent('launch_option_selected', { project_id: projectId, step: 'design', plan: chosen, is_preselected: false });
+              setDesign(chosen);
+              setStep('plan');
+            }}
+          />
         )}
         {step === 'plan' && (
           <PlanStep
             plans={currentStatus.plans}
-            hideOneTime={currentStatus.access.can_download}
+            hideCodeOnly={!needsDesign}
+            onBack={needsDesign ? () => setStep('design') : undefined}
             onChoose={chosen => {
               trackEvent('launch_option_selected', { project_id: projectId, step: 'plan', plan: chosen, is_preselected: false });
-              setPlan(chosen);
-              setStep(_getStepAfterPlan(chosen, needsDomain));
+              setPlan(chosen === 'code_only' ? null : chosen);
+              setDomain(null);
+              setStep(chosen !== 'code_only' && needsDomain ? 'domain' : 'review');
             }}
           />
         )}
         {step === 'domain' && (
           <DomainStep
             projectId={projectId}
+            canBuy={currentStatus.purchases_open}
             hasDiscount={hasDomainDiscount}
             subdomainParent={currentStatus.subdomain_parent}
             onSwitchToYearly={mode === 'new' && plan === 'monthly'
@@ -242,6 +271,7 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
           <ReviewStep
             projectId={projectId}
             projectName={projectName}
+            design={needsDesign ? design : null}
             plan={mode === 'domain' ? null : plan}
             plans={currentStatus.plans}
             domain={domain}
@@ -255,36 +285,32 @@ export default function LaunchDialog({ projectId, projectName, open, mode, initi
         )}
         {step === 'paying' && (
           <div className='flex flex-col gap-4 text-sm'>
-            {!hasPaidPlan && (
-              <>
-                <p>{t('launch_paying_body')}</p>
-                <div className='flex items-center gap-2 text-muted-foreground'><Spinner className='size-4' />{t('launch_confirming_payment')}</div>
-                <Button variant='outline' className='self-start' onClick={() => window.open(checkoutUrls.plan, '_blank')}>
-                  {t('launch_pay_open_again')}
+            {payments.length > 1 && (
+              <ol className='flex flex-col gap-1.5' data-component='payment-steps'>
+                {_.map(payments, (payment, index) => (
+                  <li key={payment.key} data-payment={payment.key} data-paid={payment.isPaid} className={cn(payment === nextPayment ? 'font-heading font-bold' : 'text-muted-foreground')}>
+                    {t('launch_pay_step', { step: index + 1, total: payments.length, item: payment.label, interpolation: { escapeValue: false } })}
+                    {payment.isPaid && ' ✓'}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {nextPayment && (checkoutUrls[nextPayment.key]
+              ? (
+                <>
+                  <p>{t('launch_paying_body')}</p>
+                  <div className='flex items-center gap-2 text-muted-foreground'><Spinner className='size-4' />{t('launch_confirming_payment')}</div>
+                  <Button variant='outline' className='self-start' onClick={() => window.open(checkoutUrls[nextPayment.key], '_blank')}>
+                    {t('launch_pay_open_again')}
+                  </Button>
+                </>
+              )
+              : (
+                <Button className='self-start' disabled={isStartingCheckout} onClick={() => pay(registrant ?? null)} data-action='pay-next'>
+                  {isStartingCheckout && <Spinner data-icon='inline-start' />}
+                  {t('launch_pay_next')}
                 </Button>
-              </>
-            )}
-            {hasPaidPlan && isDomainToPay && (
-              <>
-                {mode === 'new' && <p className='font-medium'>{t('launch_step_payment')} ✓</p>}
-                <p className='font-heading font-bold'>{t('launch_pay_domain_step')}</p>
-                {checkoutUrls.domain
-                  ? (
-                    <>
-                      <div className='flex items-center gap-2 text-muted-foreground'><Spinner className='size-4' />{t('launch_confirming_payment')}</div>
-                      <Button variant='outline' className='self-start' onClick={() => window.open(checkoutUrls.domain, '_blank')}>
-                        {t('launch_pay_open_again')}
-                      </Button>
-                    </>
-                  )
-                  : (
-                    <Button className='self-start' disabled={isStartingCheckout} onClick={() => pay(registrant ?? null)} data-action='pay-domain'>
-                      {isStartingCheckout && <Spinner data-icon='inline-start' />}
-                      {t('launch_pay_domain_cta')}
-                    </Button>
-                  )}
-              </>
-            )}
+              ))}
           </div>
         )}
         {step === 'progress' && (

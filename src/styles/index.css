@@ -1,14 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/commissioner";
-@import "@fontsource-variable/epilogue";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
 @import "@fontsource-variable/manrope";
 @plugin "@tailwindcss/typography";
 
-/* `.force-light` pins a subtree to the light theme even when the app is in dark mode (e.g. PublicLayout,
-   which matches the always-light landing site): it re-declares the light tokens below, and this variant stops `dark:` utilities inside it. */
-@custom-variant dark (&:is(.dark *):not(.force-light, .force-light *));
+@custom-variant dark (&:is(.dark *));
 /* Phones, and any touch device whatever its width (a phone on its side is as wide as a small laptop): where the backdrop
    stands still to save battery and heat (WorkspaceBackdrop). 767px is useIsMobile's cutoff. */
 @custom-variant still-backdrop {
@@ -28,6 +28,8 @@
   --color-scrim-strong: var(--scrim-strong);
   --color-scrim-foreground: var(--scrim-foreground);
   --color-highlight: var(--highlight);
+  --color-violet: var(--violet);
+  --color-heading: var(--heading);
   --color-brand-light: var(--brand-light);
   --color-selection: var(--selection);
   --color-selection-foreground: var(--selection-foreground);
@@ -38,14 +40,10 @@
   --color-brand-lavender: var(--brand-lavender);
   --color-backdrop-top: var(--backdrop-top);
   --color-backdrop-bottom: var(--backdrop-bottom);
-  /* One font for everything: Commissioner (on Vietnamese pages Epilogue, with Manrope headings: see --brand-font), a Myriad-like humanist sans, for headings and body alike (the
-     heading token stays so headings can move to their own font again with a one-line change). It covers
-     Latin, Vietnamese and Cyrillic. Pick fonts that ship a Vietnamese subset, otherwise accented letters get
-     patched in from a fallback font and look mismatched. Chinese, Japanese and Korean fall through to the
-     system UI font, which looks native on each OS. */
-  /* They read --brand-heading-font and --brand-font (below): Commissioner for both, or on a Vietnamese page
-     Manrope for headings and Epilogue for the rest. */
-  --font-heading: var(--brand-heading-font);
+  /* One font for headings and body alike (see --brand-font below). Pick fonts that ship a Vietnamese subset, otherwise
+     accented letters get patched in from a fallback font and look mismatched. Chinese, Japanese and Korean fall through
+     to the system UI font, which looks native on each OS. */
+  --font-heading: var(--brand-font);
   --font-sans: var(--brand-font);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -87,39 +85,55 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root, .force-light {
-  /* Palette: lime #C9F56A (the brand), lavender #B8A4E8 (buttons) and navy #172B3A (text). The neutrals
-     (page, cards, borders, greys) are a touch lime-tinted off-whites and navy-tinted greys, so they sit
-     with the three instead of fighting them. */
-  --background: #F9FBF5;
-  --foreground: #172B3A;
+:root {
+  color-scheme: light;
+  --logo-orange: #FF9A3D;
+  --logo-coral: #F47D6D;
+  --logo-pink: #E85C8A;
+  --logo-mauve: #B266C7;
+  --logo-violet: #7C5CFF;
+  --grad-brand: linear-gradient(120deg, #D9621A, #C93D72 50%, #5D3FE6);
+  --grad-warm: linear-gradient(120deg, var(--logo-orange), var(--logo-coral) 60%, #F0708A);
+  --border-strong: rgb(40 60 130 / 0.26);
+  --violet: #5D3FE6;
+  --heading: #0B1433;
+  --glass: linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.62));
+  --glass-fill: transparent;
+  --glass-shadow: 0 24px 50px -32px rgb(30 45 110 / 0.4);
+  --ghost-bg: rgb(255 255 255 / 0.6);
+  --footer-end: #DFE6FC;
+  /* Palette: Muta's, our sister brand (muta/frontend src/styles/global.css), the same as the landing site's
+     (biveit-landing src/styles/global.css): change them in both. A pale blue-white page with navy text here, a dark navy
+     page in the dark theme, and accents from one orange-pink-violet gradient. */
+  --background: #F5F7FF;
+  --foreground: #101A3C;
   --card: #FFFFFF;
-  --card-foreground: #172B3A;
+  --card-foreground: #101A3C;
   --popover: #FFFFFF;
-  --popover-foreground: #172B3A;
-  /* Buttons: lavender with navy labels (6.5:1). */
-  --primary: #B8A4E8;
-  --primary-foreground: #172B3A;
-  /* Secondary surfaces like the user's chat bubbles: pale lime with navy text. */
-  --secondary: #E7F8BF;
-  --secondary-foreground: #172B3A;
-  --muted: #F0F3EA;
-  --muted-foreground: #56636E;
-  --accent: #EEF8D9;
-  --accent-foreground: #3B5A0C;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #E0E6D8;
-  --input: #E0E6D8;
-  --ring: #8C73D6;
-  --chart-1: #93CC2E;
-  --chart-2: #D6F290;
-  --chart-3: #DDD3F6;
-  --chart-4: #8C73D6;
-  --chart-5: #E7F8BF;
-  --radius: 0.625rem;
+  --popover-foreground: #101A3C;
+  /* Coral with near-black labels; the main buttons use its gradient, --grad-warm. */
+  --primary: #F47D6D;
+  --primary-foreground: #1A0D05;
+  /* Secondary surfaces: a pale pink. */
+  --secondary: #FBE3EC;
+  --secondary-foreground: #101A3C;
+  --muted: #E9EDFB;
+  --muted-foreground: #4B5778;
+  --accent: rgb(200 60 110 / 0.1);
+  --accent-foreground: #A02353;
+  --destructive: #D92D2D;
+  --border: rgb(40 60 130 / 0.14);
+  --input: rgb(40 60 130 / 0.2);
+  --ring: #B02A5E;
+  --chart-1: #FF9A3D;
+  --chart-2: #B266C7;
+  --chart-3: #E85C8A;
+  --chart-4: #7C5CFF;
+  --chart-5: #F47D6D;
+  --radius: 0.75rem;
   /* Status colours for notifications and inline feedback. `--destructive` already
      covers errors, so error maps to it rather than duplicating a red. */
-  --success: oklch(0.55 0.15 150);
+  --success: oklch(0.52 0.13 155);
   --success-foreground: oklch(0.985 0 0);
   --warning: oklch(0.57 0.16 75);
   --warning-foreground: oklch(0.205 0 0);
@@ -131,39 +145,37 @@
   --scrim: oklch(0 0 0 / 40%);
   --scrim-strong: oklch(0 0 0 / 80%);
   --scrim-foreground: oklch(1 0 0);
-  /* The guided tour's dim around its spotlight (SpotlightTour): the brand's navy, see-through. */
-  --spotlight-scrim: oklch(0.2 0.03 245 / 62%);
-  /* Soft tint behind emphasised words and other light brand washes: pale lime. */
-  --highlight: #E7F8BF;
-  /* The brand lime and a deeper lime: the two ends of the brand gradient (logo tile, progress bars, glows,
-     the highlighter behind "We build."). Both are surfaces, never text: lime on white is unreadable. */
-  --brand-light: #C9F56A;
-  --brand-deep: #93CC2E;
-  /* A near-black navy for big dark brand surfaces (the auth pages' showcase panel), same in both themes. */
-  --brand-ink: #0F1E2A;
+  /* The guided tour's dim around its spotlight (SpotlightTour): the dark page's navy, see-through. */
+  --spotlight-scrim: rgb(5 8 22 / 62%);
+  /* Soft tint behind emphasised words and other light brand washes. */
+  --highlight: #FBDCE7;
+  /* The logo's orange (offers and other small bright tags, glows) and pink (glows). Surfaces, never text. */
+  --brand-light: #FF9A3D;
+  --brand-deep: #E85C8A;
+  /* A deep navy, same in both themes: big dark brand surfaces (the auth pages' showcase panel), and text on
+     --brand-light. */
+  --brand-ink: #0B1433;
   /* Light text on --brand-ink (e.g. the build console). */
-  --brand-ink-foreground: #EEF2F5;
-  /* A picked or pointed-at item, flat (no shadow): the sidebar's current page, a menu's highlighted item. Lavender
-     here; the dark theme's is lime, toned down to the lavender's saturation so neither shouts louder. */
-  --selection: color-mix(in oklab, var(--primary) 40%, transparent);
+  --brand-ink-foreground: #E8EDFF;
+  /* A picked or pointed-at item, flat (no shadow): the sidebar's current page, a menu's highlighted item, the user's own
+     chat bubbles. See-through pink, stronger in the dark theme. */
+  --selection: color-mix(in oklab, var(--brand-deep) 20%, transparent);
   --selection-foreground: var(--foreground);
-  /* The brand colour for things read on the page: links, icons, labels, the wordmark's capitals. The lime
-     itself is too pale to read on white, so here it's a deep lime-green from the same hue (5.6:1 on the
-     page). Dark theme: the lavender (the brand's colours flip there), which reads fine on navy. */
-  --brand-strong: #4A7012;
-  /* The lavender of the logo's "it" (sampled from the wordmark): a touch deeper than --primary. Lime in the dark
-     theme, where the brand's colours flip. */
-  --brand-lavender: #B29BE5;
-  /* The project workspace's backdrop under its picture (WorkspaceBackdrop): lavender mist at the top fading to a
-     pale lime haze. Only seen in the dark theme (its night sky, below) or before the picture has loaded. */
-  --backdrop-top: #E5DEF5;
-  --backdrop-bottom: #EDF4DD;
-  /* The project page's daytime sky (the `daydream-backdrop`): pale blue up top, through a misty green to warm
-     cream at the horizon. Light theme only: the dark one keeps its night sky (--backdrop-top/bottom). */
-  --daydream-sky-top: #DCECF1;
-  --daydream-sky-middle: #EFF4ED;
-  --daydream-sky-bottom: #F7F5E5;
-  /* The sidebar is a plain surface with a hairline border, so the lime logo and buttons carry
+  /* The brand colour for things read on the page (links, icons, labels): the logo's pink, deepened here and lifted in
+     the dark theme, so it reads on both. */
+  --brand-strong: #B02A5E;
+  /* The logo's mauve: the second colour in the welcome show. */
+  --brand-lavender: #B266C7;
+  /* The project workspace's backdrop under its picture (WorkspaceBackdrop): violet fading to a peach haze. Only seen in the
+     dark theme (its night sky, below) or before the picture has loaded. */
+  --backdrop-top: #E9E4FF;
+  --backdrop-bottom: #FDEBE6;
+  /* The project page's daytime sky (the `daydream-backdrop`): an early morning, violet up top through pale lilac to
+     peach at the horizon. Light theme only: the dark one keeps its night sky (--backdrop-top/bottom). */
+  --daydream-sky-top: #E4E2FF;
+  --daydream-sky-middle: #F4EEFF;
+  --daydream-sky-bottom: #FFEEE2;
+  /* The sidebar is a plain surface with a hairline border, so the logo and buttons carry
      the brand. These only reference other tokens, so they follow .dark without being redeclared. */
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
@@ -175,52 +187,48 @@
   --sidebar-ring: var(--ring);
 }
 
-/* The dark theme flips the brand's two colours: what's lavender in the light theme (buttons, rings, the selection,
-   the glass glow) is lime here, and what's lime there (glows, badges, washes, the brand text) is lavender. The
-   tokens keep their light-theme names (--brand-light is lavender here, --brand-lavender lime), so every component
-   follows without its own `dark:` colours. Logos and wordmarks are pictures and don't swap. */
+/* The dark theme: Muta's dark navy page, with the same accents lifted so they read on it. */
 .dark {
-  --background: #0E1A23;
-  --foreground: #EEF2F5;
-  --card: #15232E;
-  --card-foreground: #EEF2F5;
-  --popover: #15232E;
-  --popover-foreground: #EEF2F5;
-  --primary: #C9F56A;
-  --primary-foreground: #172B3A;
-  --secondary: #2E2748;
-  --secondary-foreground: #EEF2F5;
-  --muted: #1C2B37;
-  --muted-foreground: #9AA8B3;
-  --accent: #2A2442;
-  --accent-foreground: #DDD3F6;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: #C9F56A;
-  --chart-1: #B8A4E8;
-  --chart-2: #7C64C4;
-  --chart-3: #C9F56A;
-  --chart-4: #6E9A26;
-  --chart-5: #3A2D66;
-  --success: oklch(0.70 0.14 150);
+  color-scheme: dark;
+  --grad-brand: linear-gradient(120deg, var(--logo-orange), var(--logo-pink) 50%, var(--logo-violet));
+  --border-strong: rgb(140 170 255 / 0.28);
+  --violet: #9B85FF;
+  --heading: #FFFFFF;
+  --glass: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+  --glass-fill: rgb(5 8 22 / 0.5);
+  --glass-shadow: none;
+  --ghost-bg: rgb(255 255 255 / 0.03);
+  --footer-end: #0A1030;
+  --background: #050816;
+  --foreground: #E8EDFF;
+  --card: #0D1126;
+  --card-foreground: #E8EDFF;
+  --popover: #0D1126;
+  --popover-foreground: #E8EDFF;
+  --secondary: #2A1734;
+  --secondary-foreground: #E8EDFF;
+  --muted: #171C36;
+  --muted-foreground: #9AA6C9;
+  --accent: rgb(232 92 138 / 0.14);
+  --accent-foreground: #FF9DBD;
+  --destructive: #FF6B6B;
+  --border: rgb(140 170 255 / 0.14);
+  --input: rgb(140 170 255 / 0.2);
+  --ring: #FF7AA6;
+  --success: oklch(0.75 0.14 160);
   --success-foreground: oklch(0.205 0 0);
   --warning: oklch(0.80 0.15 75);
   --warning-foreground: oklch(0.205 0 0);
   --info: oklch(0.70 0.14 250);
   --info-foreground: oklch(0.205 0 0);
-  --highlight: rgb(184 164 232 / 18%);
-  --brand-light: #B8A4E8;
-  --brand-deep: #7C64C4;
-  --brand-ink: #0F1E2A;
-  --brand-ink-foreground: #EEF2F5;
-  --selection: #D3EEA5;
-  --selection-foreground: var(--brand-ink);
-  --brand-strong: #B8A4E8;
-  --brand-lavender: #C9F56A;
-  /* A night sky: deep indigo fading to the darkest navy, below the panels' own navy. */
-  --backdrop-top: #1A1C38;
-  --backdrop-bottom: #09131A;
+  --highlight: #3A1D3F;
+  --selection: color-mix(in oklab, var(--brand-deep) 34%, transparent);
+  --selection-foreground: #FFFFFF;
+  --brand-strong: #FF7AA6;
+  --brand-lavender: #C98ADB;
+  /* A night sky: deep indigo fading into the page. */
+  --backdrop-top: #141033;
+  --backdrop-bottom: #050816;
 }
 
 /* Rendered markdown (`prose`, from @tailwindcss/typography) takes its colours from the theme instead of
@@ -300,30 +308,35 @@
 
 /* Intentions: one look for every frame that floats over the page -- the sidebar, dialogs, menus and popovers, cards,
    the project page's chat and preview frames: the same rounding (rounded-surface) and the same frosted glass
-   (glass-surface): 60% see-through (40% solid, both themes), so what's behind shows through, blurred, with a hairline of light on its edge
-   and a soft lavender glow under it. Change the look here and every frame follows. Boxes inside a frame keep their
+   (glass-surface): 45% see-through (55% solid), so what's behind shows through, blurred, with a thin blue-grey edge. Change the look here and every frame follows. Boxes inside a frame keep their
    own smaller corners and solid fills. */
 :root {
-  --surface-radius: 1.75rem;
+  --surface-radius: 1.5rem;
 }
 @utility rounded-surface {
   border-radius: var(--surface-radius);
 }
 @utility glass-surface {
-  background-color: color-mix(in oklab, var(--card) 40%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
+  background-color: color-mix(in oklab, var(--card) 55%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
   box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, white 65%, transparent),
-    0 24px 60px -24px color-mix(in oklab, var(--primary) 45%, transparent),
-    0 2px 8px rgb(15 30 42 / 0.05);
+    inset 0 0 0 1px var(--border),
+    0 24px 50px -32px rgb(30 45 110 / 0.4);
   @variant dark {
-    background-color: color-mix(in oklab, var(--card) 40%, transparent);
+    background-image: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015));
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.09),
-      0 24px 60px -24px color-mix(in oklab, var(--primary) 30%, transparent),
-      0 2px 8px rgb(0 0 0 / 0.3);
+      inset 0 0 0 1px var(--border),
+      0 24px 60px -30px rgb(0 0 0 / 0.8);
   }
+}
+
+/* The gradient as text. */
+@utility text-gradient {
+  background: var(--grad-brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 /* The search window (ProjectSearchDialog) is glass too, but more solid than the other frames: 30% see-through
@@ -333,19 +346,19 @@
   background-color: color-mix(in oklab, var(--card) 70%, transparent);
 }
 
-/* Dialogs and the small things that pop up over the page are nearly solid: 12% see-through (88% solid). They're
-   forms, menu items and small print to read, and at the usual 60% whatever's behind (a project's preview, a card's
+/* Dialogs and the small things that pop up over the page are nearly solid: 8% see-through (92% solid). They're
+   forms, menu items and small print to read, and at the usual 45% whatever's behind (a project's preview, a card's
    text) shows through and muddles their text. Same blur and edge as the other glass.
    Covers the shared DialogContent (so Modal and everything built on it), menus and their submenus, popovers,
    select lists, the site-ready popup (SiteReadyModal) and the cookie banner (CookieConsent). */
 :is([data-slot='dialog-content'], [data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'],
     [data-slot='popover-content'], [data-slot='select-content'], [data-component='site-ready-modal'],
     [data-component='cookie-banner']) {
-  background-color: color-mix(in oklab, var(--card) 88%, transparent);
+  background-color: color-mix(in oklab, var(--card) 92%, transparent);
 }
 
 /* The selected pill tab (PillTabsList) in the selection colour, like the sidebar's current page. Laid over the card's
-   solid colour, since the light theme's selection is see-through and the pills overlap: this way the pill tucked
+   solid colour, since the selection is see-through and the pills overlap: this way the pill tucked
    underneath doesn't show through. Plain CSS, outside the layers, so it wins over the tab's own active fill. */
 [data-component='pill-tabs'] [data-slot='tabs-trigger'][data-active] {
   background: linear-gradient(var(--selection), var(--selection)), var(--card);
@@ -366,7 +379,7 @@
 }
 
 /* Intentions: the highlight on a menu's or a select's item (hovered, or reached with the keyboard): the selection
-   colour (lavender, or a soft lime with dark text in the dark theme), rather than the theme's neutral accent. Destructive items
+   colour, rather than the theme's neutral accent. Destructive items
    ("Delete") keep their own red. Plain CSS, outside the layers, so it wins over the items' own focus classes; their
    contents (icons, the tick) take the item's colour. */
 :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'],
@@ -395,7 +408,7 @@
   border-radius: 9999px;
 }
 /* The selected row's "⋯" sits on the selection colour too, so it takes the selection's text colour (in the dark
-   theme the sidebar's own light grey would vanish on the lime). It's a menu trigger, which takes over the slot name. */
+   theme the sidebar's own grey is dim on it). It's a menu trigger, which takes over the slot name. */
 [data-sidebar='sidebar'] [data-slot='sidebar-menu-button'][data-active] ~ :is([data-slot='sidebar-menu-action'], [data-slot='dropdown-menu-trigger']) {
   color: var(--selection-foreground);
 }
@@ -409,12 +422,12 @@
   color: var(--selection-foreground);
   font-weight: 600;
 }
-/* Behind the sidebar on pages without artwork: a lavender glow up top and a lime one lower down, so the glass has
+/* Behind the sidebar on pages without artwork: a violet glow up top and a pink one lower down, so the glass has
    something to show. Only seen there -- the page area covers the rest. */
 @utility app-sidebar-wash {
   background-image:
-    radial-gradient(340px 420px at 0 12%, color-mix(in oklab, var(--primary) 30%, transparent), transparent),
-    radial-gradient(320px 380px at 30px 88%, color-mix(in oklab, var(--brand-light) 30%, transparent), transparent);
+    radial-gradient(340px 420px at 0 12%, color-mix(in oklab, var(--logo-violet) 26%, transparent), transparent),
+    radial-gradient(320px 380px at 30px 88%, color-mix(in oklab, var(--logo-pink) 24%, transparent), transparent);
   background-attachment: fixed;
 }
 
@@ -431,13 +444,13 @@
    cloud pinned to the top-left corner, since they hang off the picture's edge), over the sky. */
 @utility daydream-backdrop {
   background-image:
-    url(/daydream-grass-left.svg?v=2),
-    url(/daydream-grass-right.svg?v=2),
-    url(/daydream-meadow-front.svg?v=2),
-    url(/daydream-tree.svg?v=2),
-    url(/daydream-meadow-back.svg?v=2),
-    url(/daydream-sky.svg?v=2),
-    url(/daydream-sky-left.svg?v=2),
+    url(/daydream-grass-left.svg?v=3),
+    url(/daydream-grass-right.svg?v=3),
+    url(/daydream-meadow-front.svg?v=3),
+    url(/daydream-tree.svg?v=3),
+    url(/daydream-meadow-back.svg?v=3),
+    url(/daydream-sky.svg?v=3),
+    url(/daydream-sky-left.svg?v=3),
     linear-gradient(var(--daydream-sky-top), var(--daydream-sky-middle) 65%, var(--daydream-sky-bottom));
   background-position: 40px bottom, right bottom, left bottom, right bottom, left bottom, center top, left top, 0 0;
   background-size: auto, auto, 100% 100px, auto, 100% 300px, auto, auto, 100% 100%;
@@ -445,13 +458,13 @@
   /* The `-still` copies come from scripts/make-still-backdrop.mjs. */
   @variant still-backdrop {
     background-image:
-      url(/daydream-grass-left-still.svg?v=1),
-      url(/daydream-grass-right-still.svg?v=1),
-      url(/daydream-meadow-front-still.svg?v=1),
-      url(/daydream-tree-still.svg?v=1),
-      url(/daydream-meadow-back-still.svg?v=1),
-      url(/daydream-sky-still.svg?v=1),
-      url(/daydream-sky-left-still.svg?v=1),
+      url(/daydream-grass-left-still.svg?v=2),
+      url(/daydream-grass-right-still.svg?v=2),
+      url(/daydream-meadow-front-still.svg?v=2),
+      url(/daydream-tree-still.svg?v=2),
+      url(/daydream-meadow-back-still.svg?v=2),
+      url(/daydream-sky-still.svg?v=2),
+      url(/daydream-sky-left-still.svg?v=2),
       linear-gradient(var(--daydream-sky-top), var(--daydream-sky-middle) 65%, var(--daydream-sky-bottom));
   }
 }
@@ -460,24 +473,24 @@
    sky gradient's colours are the script's night sky. */
 @utility daydream-backdrop-night {
   background-image:
-    url(/daydream-grass-left-night.svg?v=1),
-    url(/daydream-grass-right-night.svg?v=1),
-    url(/daydream-meadow-front-night.svg?v=1),
-    url(/daydream-tree-night.svg?v=1),
-    url(/daydream-meadow-back-night.svg?v=1),
-    url(/daydream-sky-night.svg?v=1),
-    url(/daydream-sky-left-night.svg?v=1),
-    linear-gradient(#121A36, #18213F 65%, #212C48);
+    url(/daydream-grass-left-night.svg?v=2),
+    url(/daydream-grass-right-night.svg?v=2),
+    url(/daydream-meadow-front-night.svg?v=2),
+    url(/daydream-tree-night.svg?v=2),
+    url(/daydream-meadow-back-night.svg?v=2),
+    url(/daydream-sky-night.svg?v=2),
+    url(/daydream-sky-left-night.svg?v=2),
+    linear-gradient(#0B0A24, #151138 65%, #2A1845);
   @variant still-backdrop {
     background-image:
-      url(/daydream-grass-left-night-still.svg?v=1),
-      url(/daydream-grass-right-night-still.svg?v=1),
-      url(/daydream-meadow-front-night-still.svg?v=1),
-      url(/daydream-tree-night-still.svg?v=1),
-      url(/daydream-meadow-back-night-still.svg?v=1),
-      url(/daydream-sky-night-still.svg?v=1),
-      url(/daydream-sky-left-night-still.svg?v=1),
-      linear-gradient(#121A36, #18213F 65%, #212C48);
+      url(/daydream-grass-left-night-still.svg?v=2),
+      url(/daydream-grass-right-night-still.svg?v=2),
+      url(/daydream-meadow-front-night-still.svg?v=2),
+      url(/daydream-tree-night-still.svg?v=2),
+      url(/daydream-meadow-back-night-still.svg?v=2),
+      url(/daydream-sky-night-still.svg?v=2),
+      url(/daydream-sky-left-night-still.svg?v=2),
+      linear-gradient(#0B0A24, #151138 65%, #2A1845);
   }
 }
 
@@ -509,12 +522,12 @@
 }
 /* Flat white, no outline or shadow: a plain 2D shape on the grass. */
 @utility daydream-rabbit {
-  background: url(/daydream-rabbit.svg?v=3) center / contain no-repeat;
+  background: url(/daydream-rabbit.svg?v=4) center / contain no-repeat;
   transform-origin: bottom center;
 }
 /* Pale and moonlit at night. */
 @utility daydream-rabbit-night {
-  background-image: url(/daydream-rabbit-night.svg?v=1);
+  background-image: url(/daydream-rabbit-night.svg?v=2);
 }
 
 /* Intentions: the first-time welcome show (WelcomeShow). Each line comes out of the dark like it's being lit:
@@ -571,8 +584,8 @@
   .segmented-tabs-dot { transition: none; }
 }
 
-/* The chat box, just after text was handed to it from elsewhere (ChatComposer's hand-over cue): three lavender rings
-   rippling out of it, so the eye lands there. People who prefer less motion get the lavender border and the hint
+/* The chat box, just after text was handed to it from elsewhere (ChatComposer's hand-over cue): three coral rings
+   rippling out of it, so the eye lands there. People who prefer less motion get the coral border and the hint
    line without the ripples. */
 .chat-composer-cue {
   animation: chat-composer-cue 1.1s ease-out 3;
@@ -596,22 +609,19 @@
   100% { opacity: 0; }
 }
 
-/* The fonts everything's set in (the theme's --font-sans reads --brand-font, --font-heading reads
-   --brand-heading-font): Commissioner for both, except on a Vietnamese page (<html lang="vi">), which has Epilogue for
-   text and Manrope for headings and titles: their Vietnamese reads more naturally, with the accents sitting the way
-   people are used to. The browser only downloads those two when a Vietnamese page uses them. */
+/* The font everything's set in (the theme's --font-sans and --font-heading read it): Be Vietnam Pro, whose Vietnamese
+   accents sit the way people are used to. It has no Cyrillic, so the Russian page is set in Manrope, which looks close.
+   The browser only downloads Manrope there. */
 :root {
-  --brand-font: 'Commissioner Variable', system-ui, sans-serif;
-  --brand-heading-font: var(--brand-font);
+  --brand-font: 'Be Vietnam Pro', system-ui, sans-serif;
 }
-:root:lang(vi) {
-  --brand-font: 'Epilogue Variable', system-ui, sans-serif;
-  --brand-heading-font: 'Manrope Variable', system-ui, sans-serif;
+:root:lang(ru) {
+  --brand-font: 'Manrope Variable', system-ui, sans-serif;
 }
 
 /* On a Vietnamese page, a line of text trimmed to its capital letters' height (from the top of the caps to the
-   baseline), so centring it beside something (a logo, an icon) lines up the letters themselves. Epilogue, the
-   Vietnamese pages' font, keeps extra room under its letters, which sits them about 1.5px high when centred on
+   baseline), so centring it beside something (a logo, an icon) lines up the letters themselves. The
+   font keeps extra room under its letters, which sits them about 1.5px high when centred on
    their line; the other languages' fonts already centre right, and trimming them would put them off instead.
    Browsers without text-box just ignore it. */
 @utility text-box-cap-vi {

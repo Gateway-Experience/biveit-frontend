@@ -26,6 +26,10 @@ type AuthPageLayoutProps = {
   // The "Continue with Google" button and the "or" under it. Off for pages that aren't a way to sign in
   // (forgot / reset password).
   hasGoogleSignIn?: boolean;
+  // The sign-up page's "I agree" box, above both ways in, and what the Google button needs from it. With it, the
+  // policies line at the bottom isn't needed.
+  agreement?: React.ReactNode;
+  googleOptions?: Pick<React.ComponentProps<typeof GoogleSignInButton>, 'termsVersion' | 'canStart'>;
   // The "Don't have an account? Create one" line that links to the sibling auth page.
   switchPrompt: string;
   switchLinkLabel: string;
@@ -39,7 +43,7 @@ type AuthPageLayoutProps = {
 // auth page and the policies line. On the right (wide screens only), a showcase panel that reminds people
 // what they're signing in for: a prompt box asking biveit to build something.
 export default function AuthPageLayout({
-  pageName, title, eyebrow, subtitle, nextPath, hasGoogleSignIn = true, switchPrompt, switchLinkLabel, switchLinkTo, children,
+  pageName, title, eyebrow, subtitle, nextPath, hasGoogleSignIn = true, agreement, googleOptions, switchPrompt, switchLinkLabel, switchLinkTo, children,
 }: AuthPageLayoutProps) {
   const { t } = useTranslation();
   const user = useStore(state => state.user);
@@ -70,13 +74,15 @@ export default function AuthPageLayout({
             {eyebrow && (
               <span className='block text-[0.625rem] font-bold tracking-[0.18em] text-muted-foreground uppercase'>{eyebrow}</span>
             )}
-            <h1 className={cn('font-heading text-[1.75rem] font-bold tracking-[-0.03em]', eyebrow && 'mt-2')}>{_renderWithWordmark(title)}</h1>
+            <h1 className={cn('font-heading text-[1.75rem] font-bold tracking-[-0.01em]', eyebrow && 'mt-2')}>{_renderWithWordmark(title)}</h1>
             {subtitle && <p className='mt-2 text-muted-foreground'>{subtitle}</p>}
+
+            {agreement && <div className='mt-6'>{agreement}</div>}
 
             {hasGoogleSignIn
               ? (
                 <>
-                  <GoogleSignInButton nextPath={nextPath} className='mt-8 h-11 rounded-full' />
+                  <GoogleSignInButton nextPath={nextPath} {...googleOptions} className={cn('h-11 rounded-full', agreement ? 'mt-5' : 'mt-8')} />
                   <div className='my-5 flex items-center gap-3 text-[0.6875rem] font-medium text-muted-foreground uppercase'>
                     <span className='h-px flex-1 bg-linear-to-r from-transparent to-border' />
                     {t('auth_or')}
@@ -94,15 +100,17 @@ export default function AuthPageLayout({
               {' '}<Link to={switchLinkTo} replace className='font-semibold text-foreground underline underline-offset-3'>{switchLinkLabel}</Link>
             </p>
 
-            <p className='mt-5 flex items-center justify-center gap-1.5 border-t pt-5 text-center text-xs text-muted-foreground'>
-              <LockIcon className='size-3.5 shrink-0' />
-              <span>
-                {t('auth_agree_policies_prefix')}
-                {' '}<Link to={PATHS.termsOfService} className='font-medium text-foreground hover:underline'>{t('terms_title')}</Link>
-                {' '}{t('auth_and')}
-                {' '}<Link to={PATHS.privacyPolicy} className='font-medium text-foreground hover:underline'>{t('privacy_policy_title')}</Link>
-              </span>
-            </p>
+            {!agreement && (
+              <p className='mt-5 flex items-center justify-center gap-1.5 border-t pt-5 text-center text-xs text-muted-foreground'>
+                <LockIcon className='size-3.5 shrink-0' />
+                <span>
+                  {t('auth_agree_policies_prefix')}
+                  {' '}<Link to={PATHS.termsOfService} className='font-medium text-foreground hover:underline'>{t('terms_title')}</Link>
+                  {' '}{t('auth_and')}
+                  {' '}<Link to={PATHS.privacyPolicy} className='font-medium text-foreground hover:underline'>{t('privacy_policy_title')}</Link>
+                </span>
+              </p>
+            )}
           </div>
         </main>
       </div>
@@ -140,9 +148,9 @@ function AuthShowcasePanel() {
         className='relative grid size-full place-items-center overflow-hidden rounded-3xl bg-brand-ink'
         style={{
           backgroundImage: [
-            'radial-gradient(85% 50% at 50% 105%, var(--brand-light) 0%, transparent 70%)',
-            'radial-gradient(130% 85% at 50% 100%, var(--brand-deep) 0%, transparent 72%)',
-            'radial-gradient(170% 115% at 50% 100%, var(--brand-deep) 0%, transparent 78%)',
+            'radial-gradient(80% 42% at 50% 106%, var(--logo-orange) 0%, transparent 70%)',
+            'radial-gradient(120% 72% at 50% 104%, var(--logo-pink) 0%, transparent 72%)',
+            'radial-gradient(170% 115% at 50% 100%, var(--logo-violet) 0%, transparent 78%)',
           ].join(', '),
         }}
       >
@@ -152,7 +160,7 @@ function AuthShowcasePanel() {
             {/* Solid while typing, blinking while it waits, like a real text cursor. */}
             <span className={cn('ml-0.5 inline-block h-4.5 w-0.5 translate-y-0.5 bg-primary', typed.isIdle && 'animate-caret-blink')} />
           </p>
-          <span className='grid size-10 shrink-0 place-items-center rounded-full bg-foreground text-background'>
+          <span className='grid size-10 shrink-0 place-items-center rounded-full bg-(image:--grad-warm) text-primary-foreground'>
             <ArrowUpIcon className='size-4.5' />
           </span>
         </div>

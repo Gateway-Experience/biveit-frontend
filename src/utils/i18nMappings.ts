@@ -1,7 +1,7 @@
 export default {
   login_user_not_found: {
     en: 'User not found',
-    vi: 'Không tìm thấy người dùng',
+    vi: 'Không tìm thấy tài khoản',
     zh: '找不到该用户',
     ja: 'ユーザーが見つかりません',
     ru: 'Пользователь не найден',
@@ -17,7 +17,7 @@ export default {
   },
   register_username_exists: {
     en: 'Username already exists',
-    vi: 'Tên đăng nhập đã tồn tại',
+    vi: 'Tên đăng nhập này đã có người sử dụng',
     zh: '用户名已存在',
     ja: 'このユーザー名はすでに使われています',
     ru: 'Такое имя пользователя уже занято',
@@ -41,7 +41,7 @@ export default {
   },
   password_dont_match: {
     en: 'Passwords don\'t match',
-    vi: 'Mật khẩu không khớp',
+    vi: 'Mật khẩu nhập lại không khớp',
     zh: '两次输入的密码不一致',
     ja: 'パスワードが一致しません',
     ru: 'Пароли не совпадают',
@@ -81,7 +81,7 @@ export default {
   },
   auth_email_required: {
     en: 'Please enter your email address.',
-    vi: 'Vui lòng nhập email.',
+    vi: 'Vui lòng nhập địa chỉ email.',
     zh: '请输入你的邮箱地址。',
     ja: 'メールアドレスを入力してください。',
     ru: 'Введите адрес электронной почты.',
@@ -89,7 +89,7 @@ export default {
   },
   auth_email_invalid: {
     en: 'That doesn\'t look like a valid email address.',
-    vi: 'Email không hợp lệ.',
+    vi: 'Địa chỉ email không hợp lệ.',
     zh: '这个邮箱地址好像不太对。',
     ja: 'メールアドレスの形式が正しくないようです。',
     ru: 'Похоже, это не адрес электронной почты.',
@@ -113,7 +113,7 @@ export default {
   },
   auth_password_min_length: {
     en: 'Use at least {{count}} characters.',
-    vi: 'Mật khẩu cần ít nhất {{count}} ký tự.',
+    vi: 'Mật khẩu phải có ít nhất {{count}} ký tự.',
     zh: '至少需要 {{count}} 个字符。',
     ja: '{{count}} 文字以上で入力してください。',
     ru: 'Минимум {{count}} символов.',
@@ -129,7 +129,7 @@ export default {
   },
   auth_repeat_password_label: {
     en: 'Repeat password',
-    vi: 'Nhập lại mật khẩu',
+    vi: 'Xác nhận mật khẩu',
     zh: '确认密码',
     ja: 'パスワード（確認）',
     ru: 'Повторите пароль',
@@ -137,7 +137,7 @@ export default {
   },
   auth_repeat_password_placeholder: {
     en: 'Type your password again',
-    vi: 'Nhập lại mật khẩu của bạn',
+    vi: 'Nhập lại mật khẩu',
     zh: '再输入一次密码',
     ja: 'もう一度パスワードを入力',
     ru: 'Введите пароль ещё раз',
@@ -151,9 +151,353 @@ export default {
     ru: 'Повторите пароль.',
     ko: '비밀번호를 한 번 더 입력해 주세요.',
   },
+  auth_agree_label: {
+    en: 'I have read and agree to the',
+    vi: 'Tôi đã đọc và đồng ý với',
+    zh: '我已阅读并同意',
+    ja: '次の内容を読み、同意します：',
+    ru: 'Я прочитал(а) и принимаю:',
+    ko: '다음 내용을 읽었고 동의해요:',
+  },
+  auth_agree_required: {
+    en: 'Please tick this box to create your account.',
+    vi: 'Vui lòng chọn ô này để tạo tài khoản.',
+    zh: '请勾选此项以创建账户。',
+    ja: 'アカウントを作成するには、ここにチェックを入れてください。',
+    ru: 'Отметьте этот пункт, чтобы создать аккаунт.',
+    ko: '계정을 만들려면 이 항목을 체크해 주세요.',
+  },
+  google_error_terms_not_accepted: {
+    en: 'You don\'t have an account with that Google address yet. Tick the box, then continue with Google to create one.',
+    vi: 'Bạn chưa có tài khoản Biveit với địa chỉ email này. Hãy chọn ô đồng ý với điều khoản, rồi chọn “Tiếp tục với Google” để đăng ký.',
+    zh: '该 Google 账号还没有注册。请先勾选同意，再用 Google 继续以创建账户。',
+    ja: 'この Google アカウントはまだ登録されていません。同意にチェックを入れてから、Google で続行して作成してください。',
+    ru: 'С этим адресом Google аккаунта ещё нет. Отметьте согласие и продолжите через Google, чтобы создать его.',
+    ko: '이 Google 주소로 만든 계정이 아직 없어요. 동의에 체크한 뒤 Google로 계속해서 계정을 만들어 주세요.',
+  },
+  launch_review_quantity: {
+    en: '{{item}} × 1',
+    vi: '{{item}} × 1',
+    zh: '{{item}} × 1',
+    ja: '{{item}} × 1',
+    ru: '{{item}} × 1',
+    ko: '{{item}} × 1',
+  },
+  launch_review_tax: {
+    en: 'Tax',
+    vi: 'Thuế',
+    zh: '税费',
+    ja: '税金',
+    ru: 'Налог',
+    ko: '세금',
+  },
+  launch_review_tax_later: {
+    en: 'Added on the payment page',
+    vi: 'Tính thêm khi thanh toán',
+    zh: '在付款页面另计',
+    ja: 'お支払いページで加算',
+    ru: 'Добавится на странице оплаты',
+    ko: '결제 페이지에서 추가',
+  },
+  launch_policies_agree: {
+    en: 'I have also read and agree to the',
+    vi: 'Tôi cũng đã đọc và đồng ý với',
+    zh: '我也已阅读并同意',
+    ja: '次の内容も読み、同意します：',
+    ru: 'Я также прочитал(а) и принимаю:',
+    ko: '다음 내용도 읽었고 동의해요:',
+  },
+  orders_title: {
+    en: 'Your orders',
+    vi: 'Đơn hàng của bạn',
+    zh: '你的订单',
+    ja: 'ご注文',
+    ru: 'Ваши заказы',
+    ko: '내 주문',
+  },
+  orders_subtitle: {
+    en: 'Everything you\'ve bought from us, and what you agreed to.',
+    vi: 'Xem các dịch vụ bạn đã mua và những điều khoản bạn đã đồng ý khi đặt hàng.',
+    zh: '你购买过的所有服务，以及你同意的条件。',
+    ja: 'これまでのご購入内容と、同意された条件です。',
+    ru: 'Всё, что вы у нас купили, и условия, с которыми вы согласились.',
+    ko: '지금까지 구매한 내역과 동의한 조건이에요.',
+  },
+  orders_manage: {
+    en: 'Manage or cancel',
+    vi: 'Quản lý hoặc hủy',
+    zh: '管理或取消',
+    ja: '管理・解約',
+    ru: 'Управлять или отменить',
+    ko: '관리 또는 해지',
+  },
+  orders_empty: {
+    en: 'You haven\'t bought anything yet.',
+    vi: 'Bạn chưa mua dịch vụ nào.',
+    zh: '你还没有购买过任何服务。',
+    ja: 'まだ購入はありません。',
+    ru: 'Вы ещё ничего не покупали.',
+    ko: '아직 구매한 내역이 없어요.',
+  },
+  orders_load_failed: {
+    en: 'We couldn\'t load your orders. Please try again in a moment.',
+    vi: 'Không tải được danh sách đơn hàng. Vui lòng thử lại sau ít phút.',
+    zh: '无法加载订单，请稍后再试。',
+    ja: '注文を読み込めませんでした。しばらくしてからもう一度お試しください。',
+    ru: 'Не удалось загрузить заказы. Попробуйте чуть позже.',
+    ko: '주문을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
+  },
+  orders_project: {
+    en: 'For',
+    vi: 'Dự án',
+    zh: '项目：',
+    ja: 'プロジェクト：',
+    ru: 'Проект:',
+    ko: '프로젝트:',
+  },
+  orders_number: {
+    en: 'Order number',
+    vi: 'Mã đơn hàng',
+    zh: '订单号',
+    ja: '注文番号',
+    ru: 'Номер заказа',
+    ko: '주문 번호',
+  },
+  orders_date: {
+    en: 'Ordered on',
+    vi: 'Ngày đặt',
+    zh: '下单日期',
+    ja: '注文日',
+    ru: 'Дата заказа',
+    ko: '주문일',
+  },
+  orders_quantity: {
+    en: 'Quantity',
+    vi: 'Số lượng',
+    zh: '数量',
+    ja: '数量',
+    ru: 'Количество',
+    ko: '수량',
+  },
+  orders_price: {
+    en: 'Price, before tax',
+    vi: 'Giá chưa bao gồm thuế',
+    zh: '价格（不含税）',
+    ja: '価格（税抜）',
+    ru: 'Цена без налога',
+    ko: '가격(세금 별도)',
+  },
+  orders_promotion: {
+    en: 'Promotion',
+    vi: 'Khuyến mại',
+    zh: '优惠',
+    ja: '割引',
+    ru: 'Скидка',
+    ko: '할인',
+  },
+  orders_promotion_sale: {
+    en: '{{price}} instead of {{regular}}.',
+    vi: '{{price}} (giá gốc {{regular}})',
+    zh: '{{price}}（原价 {{regular}}）。',
+    ja: '{{price}}（通常 {{regular}}）。',
+    ru: '{{price}} вместо {{regular}}.',
+    ko: '{{price}} (정가 {{regular}}).',
+  },
+  orders_promotion_free_year: {
+    en: 'First year free, until {{date}}.',
+    vi: 'Miễn phí năm đầu (đến ngày {{date}}).',
+    zh: '首年免费，至 {{date}}。',
+    ja: '初年度無料（{{date}} まで）。',
+    ru: 'Первый год бесплатно, до {{date}}.',
+    ko: '첫해 무료, {{date}}까지.',
+  },
+  orders_payment_method: {
+    en: 'Payment method',
+    vi: 'Phương thức thanh toán',
+    zh: '付款方式',
+    ja: 'お支払い方法',
+    ru: 'Способ оплаты',
+    ko: '결제 수단',
+  },
+  orders_method_card: {
+    en: 'Card, on our payment provider Polar\'s page',
+    vi: 'Thanh toán bằng thẻ qua Polar',
+    zh: '银行卡（通过支付服务商 Polar 的页面）',
+    ja: 'カード（決済代行 Polar のページ）',
+    ru: 'Карта, на странице платёжного провайдера Polar',
+    ko: '카드(결제 대행사 Polar 페이지)',
+  },
+  orders_delivery: {
+    en: 'Delivery',
+    vi: 'Hình thức cung cấp dịch vụ',
+    zh: '交付',
+    ja: '提供時期',
+    ru: 'Предоставление',
+    ko: '제공',
+  },
+  orders_delivery_ai_design: {
+    en: 'The code is ready to download as soon as your payment is confirmed.',
+    vi: 'Bạn có thể tải mã nguồn ngay sau khi giao dịch được xác nhận.',
+    zh: '付款确认后即可下载代码。',
+    ja: 'お支払いの確認後すぐにコードをダウンロードできます。',
+    ru: 'Код можно скачать сразу после подтверждения оплаты.',
+    ko: '결제가 확인되는 즉시 코드를 내려받을 수 있어요.',
+  },
+  orders_delivery_specialist: {
+    en: 'By our design specialist, as our Service Delivery Policy explains.',
+    vi: 'Chuyên gia của Biveit sẽ thực hiện theo Chính sách cung cấp dịch vụ.',
+    zh: '由我们的设计专家按照服务提供政策完成。',
+    ja: 'サービス提供ポリシーに沿って、デザインの専門家が対応します。',
+    ru: 'Выполняет наш дизайнер, согласно порядку оказания услуг.',
+    ko: '서비스 제공 정책에 따라 디자인 전문가가 진행해요.',
+  },
+  orders_delivery_plan: {
+    en: 'Online within 24 hours of payment, once the site\'s domain is ready.',
+    vi: 'Website sẽ hoạt động trong vòng 24 giờ sau khi bạn thanh toán nếu tên miền đã sẵn sàng.',
+    zh: '域名就绪后，付款起 24 小时内上线。',
+    ja: 'ドメインの準備ができていれば、お支払いから 24 時間以内に公開します。',
+    ru: 'Сайт в сети в течение 24 часов после оплаты, когда домен готов.',
+    ko: '도메인이 준비되면 결제 후 24시간 이내에 온라인에 올라가요.',
+  },
+  orders_delivery_domain: {
+    en: 'Registered within 24 hours of payment.',
+    vi: 'Biveit sẽ đăng ký tên miền trong vòng 24 giờ sau khi bạn thanh toán.',
+    zh: '付款后 24 小时内完成注册。',
+    ja: 'お支払いから 24 時間以内に登録します。',
+    ru: 'Регистрируем в течение 24 часов после оплаты.',
+    ko: '결제 후 24시간 이내에 등록해요.',
+  },
+  orders_renews: {
+    en: 'Renews on',
+    vi: 'Ngày gia hạn',
+    zh: '续费日期',
+    ja: '更新日',
+    ru: 'Продлится',
+    ko: '갱신일',
+  },
+  orders_ends: {
+    en: 'Runs until',
+    vi: 'Có hiệu lực đến',
+    zh: '有效期至',
+    ja: '有効期限',
+    ru: 'Действует до',
+    ko: '이용 종료일',
+  },
+  orders_payments: {
+    en: 'Payments',
+    vi: 'Lịch sử thanh toán',
+    zh: '付款记录',
+    ja: 'お支払い履歴',
+    ru: 'Платежи',
+    ko: '결제 내역',
+  },
+  orders_payment_line: {
+    en: '{{price}} + {{tax}} tax = {{total}}',
+    vi: '{{price}} + thuế {{tax}} = {{total}}',
+    zh: '{{price}} + 税费 {{tax}} = {{total}}',
+    ja: '{{price}} + 税 {{tax}} = {{total}}',
+    ru: '{{price}} + налог {{tax}} = {{total}}',
+    ko: '{{price}} + 세금 {{tax}} = {{total}}',
+  },
+  orders_payment_refunded: {
+    en: '({{amount}} refunded)',
+    vi: '(đã hoàn {{amount}})',
+    zh: '（已退款 {{amount}}）',
+    ja: '（{{amount}} 返金済み）',
+    ru: '(возвращено {{amount}})',
+    ko: '({{amount}} 환불됨)',
+  },
+  orders_payments_failed: {
+    en: 'We can\'t load the payments right now. Your receipts are in Manage billing on your profile.',
+    vi: 'Chưa tải được lịch sử thanh toán. Bạn có thể xem biên nhận trong mục Quản lý thanh toán trên trang Hồ sơ.',
+    zh: '暂时无法加载付款记录。你可以在个人资料的“管理账单”中查看收据。',
+    ja: 'お支払い履歴を読み込めません。領収書はプロフィールの「お支払いを管理」で確認できます。',
+    ru: 'Сейчас не удаётся загрузить платежи. Чеки есть в профиле, в разделе «Управлять оплатой».',
+    ko: '지금은 결제 내역을 불러올 수 없어요. 영수증은 프로필의 결제 관리에서 볼 수 있어요.',
+  },
+  orders_payments_none: {
+    en: 'No payments yet.',
+    vi: 'Chưa có khoản thanh toán nào.',
+    zh: '暂无付款。',
+    ja: 'お支払いはまだありません。',
+    ru: 'Платежей пока нет.',
+    ko: '아직 결제 내역이 없어요.',
+  },
+  orders_agreed: {
+    en: 'You agreed to these on ordering (version of {{date}}):',
+    vi: 'Khi đặt hàng, bạn đã đồng ý với các điều khoản dưới đây (phiên bản ngày {{date}}).',
+    zh: '下单时你同意了以下内容（{{date}} 版本）：',
+    ja: 'ご注文時に同意された内容（{{date}} 版）：',
+    ru: 'При заказе вы приняли (редакция от {{date}}):',
+    ko: '주문할 때 동의한 내용({{date}} 버전):',
+  },
+  orders_policies: {
+    en: 'What applies to this order:',
+    vi: 'Các điều kiện áp dụng cho đơn hàng',
+    zh: '适用于此订单：',
+    ja: 'この注文に適用される条件：',
+    ru: 'К этому заказу применяются:',
+    ko: '이 주문에 적용되는 조건:',
+  },
+  orders_status_trialing: {
+    en: 'Active',
+    vi: 'Đang hoạt động',
+    zh: '有效',
+    ja: '有効',
+    ru: 'Активен',
+    ko: '이용 중',
+  },
+  orders_status_active: {
+    en: 'Active',
+    vi: 'Đang hoạt động',
+    zh: '有效',
+    ja: '有効',
+    ru: 'Активен',
+    ko: '이용 중',
+  },
+  orders_status_past_due: {
+    en: 'Payment failed',
+    vi: 'Thanh toán không thành công',
+    zh: '付款失败',
+    ja: 'お支払いに失敗',
+    ru: 'Платёж не прошёл',
+    ko: '결제 실패',
+  },
+  orders_status_cancelled: {
+    en: 'Cancelled',
+    vi: 'Đã hủy',
+    zh: '已取消',
+    ja: '解約済み',
+    ru: 'Отменён',
+    ko: '해지됨',
+  },
+  orders_status_pending: {
+    en: 'Processing',
+    vi: 'Đang xử lý',
+    zh: '处理中',
+    ja: '処理中',
+    ru: 'Обрабатывается',
+    ko: '처리 중',
+  },
+  orders_status_ended: {
+    en: 'Ended',
+    vi: 'Đã kết thúc',
+    zh: '已结束',
+    ja: '終了',
+    ru: 'Завершён',
+    ko: '종료됨',
+  },
+  orders_status_refunded: {
+    en: 'Refunded',
+    vi: 'Đã hoàn tiền',
+    zh: '已退款',
+    ja: '返金済み',
+    ru: 'Возвращён',
+    ko: '환불됨',
+  },
   auth_agree_policies_prefix: {
     en: 'By continuing, you agree to our',
-    vi: 'Bằng việc tiếp tục, bạn đồng ý với',
+    vi: 'Khi tiếp tục, bạn đồng ý với',
     zh: '继续即表示你同意我们的',
     ja: '続行すると、以下に同意したものとみなされます：',
     ru: 'Продолжая, вы соглашаетесь с нашими',
@@ -169,19 +513,19 @@ export default {
   },
   register_eyebrow: {
     en: 'Your next idea starts here',
-    vi: 'Ý tưởng tiếp theo của bạn bắt đầu từ đây',
+    vi: 'Bắt đầu tạo website',
     zh: '你的下一个好点子，从这里开始',
     ja: '次のアイデアは、ここから',
     ru: 'Здесь начинается ваша следующая идея',
     ko: '다음 아이디어가 여기서 시작돼요',
   },
   register_subtitle: {
-    en: 'A small game studio, at your fingertips.',
-    vi: 'Một studio game nhỏ, ngay trong tầm tay bạn.',
-    zh: '一个小小的游戏工作室，就在你指尖。',
-    ja: '小さなゲームスタジオを、あなたの手元に。',
-    ru: 'Маленькая игровая студия у вас под рукой.',
-    ko: '작은 게임 스튜디오를 손안에.',
+    en: 'Create and manage your website, all in one place.',
+    vi: 'Tạo và quản lý website của bạn ngay trên Biveit.',
+    zh: '创建和管理你的网站，一站搞定。',
+    ja: 'サイトの作成も管理も、これひとつで。',
+    ru: 'Создавайте свой сайт и управляйте им в одном месте.',
+    ko: '웹사이트 제작부터 관리까지 한곳에서.',
   },
   register_title: {
     en: 'Create your Biveit account',
@@ -201,7 +545,7 @@ export default {
   },
   register_email_exists: {
     en: 'An account with this email already exists. Try logging in instead.',
-    vi: 'Email này đã có tài khoản. Hãy thử đăng nhập.',
+    vi: 'Địa chỉ email này đã được đăng ký. Vui lòng đăng nhập.',
     zh: '这个邮箱已经注册过了，试试直接登录吧。',
     ja: 'このメールアドレスのアカウントはすでにあります。ログインをお試しください。',
     ru: 'Аккаунт с этой почтой уже есть. Попробуйте войти.',
@@ -217,7 +561,7 @@ export default {
   },
   register_have_account: {
     en: 'Already have an account?',
-    vi: 'Đã có tài khoản?',
+    vi: 'Bạn đã có tài khoản?',
     zh: '已有账号？',
     ja: 'すでにアカウントをお持ちですか？',
     ru: 'Уже есть аккаунт?',
@@ -233,7 +577,7 @@ export default {
   },
   google_error_access_denied: {
     en: 'Google sign-in was cancelled.',
-    vi: 'Đã huỷ đăng nhập bằng Google.',
+    vi: 'Bạn đã hủy đăng nhập bằng Google.',
     zh: '已取消 Google 登录。',
     ja: 'Google ログインがキャンセルされました。',
     ru: 'Вход через Google отменён.',
@@ -241,7 +585,7 @@ export default {
   },
   google_error_email_not_verified: {
     en: 'Verify your Google email and try again.',
-    vi: 'Hãy xác minh email Google của bạn rồi thử lại.',
+    vi: 'Vui lòng xác minh địa chỉ email của tài khoản Google rồi thử lại.',
     zh: '请先验证你的 Google 邮箱，然后重试。',
     ja: 'Google のメールアドレスを確認してから、もう一度お試しください。',
     ru: 'Подтвердите почту в Google и попробуйте снова.',
@@ -249,7 +593,7 @@ export default {
   },
   google_error_invalid_state: {
     en: 'Sign-in expired, please try again.',
-    vi: 'Phiên đăng nhập đã hết hạn, vui lòng thử lại.',
+    vi: 'Phiên đăng nhập đã hết hạn. Vui lòng thử lại.',
     zh: '登录已过期，请重试。',
     ja: 'ログインの有効期限が切れました。もう一度お試しください。',
     ru: 'Время входа истекло, попробуйте ещё раз.',
@@ -257,7 +601,7 @@ export default {
   },
   google_error_unavailable: {
     en: 'Google sign-in is unavailable right now.',
-    vi: 'Đăng nhập bằng Google hiện không khả dụng.',
+    vi: 'Hiện bạn chưa thể đăng nhập bằng Google.',
     zh: 'Google 登录暂时不可用。',
     ja: '現在 Google ログインはご利用いただけません。',
     ru: 'Вход через Google сейчас недоступен.',
@@ -273,7 +617,7 @@ export default {
   },
   google_error_generic: {
     en: 'Google sign-in failed, please try again.',
-    vi: 'Đăng nhập bằng Google thất bại, vui lòng thử lại.',
+    vi: 'Không thể đăng nhập bằng Google. Vui lòng thử lại.',
     zh: 'Google 登录失败，请重试。',
     ja: 'Google ログインに失敗しました。もう一度お試しください。',
     ru: 'Не удалось войти через Google, попробуйте ещё раз.',
@@ -281,7 +625,7 @@ export default {
   },
   auth_password_placeholder_current: {
     en: 'Your password',
-    vi: 'Mật khẩu của bạn',
+    vi: 'Nhập mật khẩu',
     zh: '你的密码',
     ja: 'パスワード',
     ru: 'Ваш пароль',
@@ -305,7 +649,7 @@ export default {
   },
   login_invalid_credentials: {
     en: 'Incorrect email or password. If you signed up with Google, use the Google button above.',
-    vi: 'Email hoặc mật khẩu không đúng. Nếu bạn đăng ký bằng Google, hãy dùng nút Google ở trên.',
+    vi: 'Email hoặc mật khẩu không đúng. Nếu đã đăng ký bằng Google, hãy chọn “Tiếp tục với Google”.',
     zh: '邮箱或密码错误。如果你是用 Google 注册的，请点击上方的 Google 按钮。',
     ja: 'メールアドレスまたはパスワードが正しくありません。Google で登録した場合は、上の Google ボタンを使ってください。',
     ru: 'Неверная почта или пароль. Если вы регистрировались через Google, нажмите кнопку Google выше.',
@@ -337,7 +681,7 @@ export default {
   },
   forgot_password_subtitle: {
     en: 'Enter the email you signed up with and we\'ll send you a link to set a new password.',
-    vi: 'Nhập email bạn đã dùng để đăng ký, chúng tôi sẽ gửi cho bạn liên kết để đặt mật khẩu mới.',
+    vi: 'Nhập địa chỉ email bạn đã dùng để đăng ký. Biveit sẽ gửi cho bạn một liên kết để đặt mật khẩu mới.',
     zh: '输入你注册时使用的邮箱，我们会给你发送一个设置新密码的链接。',
     ja: '登録したメールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。',
     ru: 'Введите email, с которым вы регистрировались, и мы пришлём ссылку для установки нового пароля.',
@@ -345,7 +689,7 @@ export default {
   },
   forgot_password_submit: {
     en: 'Send reset link',
-    vi: 'Gửi liên kết',
+    vi: 'Gửi liên kết đặt lại mật khẩu',
     zh: '发送重置链接',
     ja: 'リンクを送信',
     ru: 'Отправить ссылку',
@@ -361,7 +705,7 @@ export default {
   },
   forgot_password_sent_body: {
     en: 'If there\'s an account for {{email}}, a reset link is on its way. It expires in 30 minutes. Can\'t find it? Check your spam folder.',
-    vi: 'Nếu có tài khoản với {{email}}, liên kết đặt lại mật khẩu đang được gửi tới. Liên kết hết hạn sau 30 phút. Không thấy email? Hãy kiểm tra thư mục spam.',
+    vi: 'Nếu {{email}} đã được đăng ký, Biveit sẽ gửi liên kết đặt lại mật khẩu đến địa chỉ này. Liên kết có hiệu lực trong 30 phút. Nếu chưa thấy email, hãy kiểm tra thư mục thư rác.',
     zh: '如果 {{email}} 有对应的账号，重置链接正在发送中，30 分钟后失效。没收到？请检查垃圾邮件文件夹。',
     ja: '{{email}} のアカウントが存在する場合、再設定リンクをお送りしました。リンクの有効期限は30分です。見つからない場合は迷惑メールフォルダをご確認ください。',
     ru: 'Если для {{email}} есть аккаунт, ссылка для сброса уже в пути. Она действует 30 минут. Не видите письмо? Проверьте папку «Спам».',
@@ -385,7 +729,7 @@ export default {
   },
   forgot_password_remembered: {
     en: 'Remembered it?',
-    vi: 'Đã nhớ ra?',
+    vi: 'Bạn đã nhớ mật khẩu?',
     zh: '想起来了？',
     ja: '思い出しましたか？',
     ru: 'Вспомнили пароль?',
@@ -417,7 +761,7 @@ export default {
   },
   reset_password_invalid: {
     en: 'This reset link has expired or has already been used.',
-    vi: 'Liên kết đặt lại này đã hết hạn hoặc đã được sử dụng.',
+    vi: 'Liên kết đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng.',
     zh: '此重置链接已过期或已被使用。',
     ja: 'この再設定リンクは有効期限切れか、すでに使用されています。',
     ru: 'Срок действия ссылки истёк, или она уже была использована.',
@@ -425,7 +769,7 @@ export default {
   },
   reset_password_request_new: {
     en: 'Get a new link',
-    vi: 'Nhận liên kết mới',
+    vi: 'Yêu cầu liên kết mới',
     zh: '获取新链接',
     ja: '新しいリンクを取得',
     ru: 'Получить новую ссылку',
@@ -433,7 +777,7 @@ export default {
   },
   reset_password_failed: {
     en: 'Couldn\'t reset your password. Please try again.',
-    vi: 'Không đặt lại được mật khẩu. Vui lòng thử lại.',
+    vi: 'Không thể đặt lại mật khẩu. Vui lòng thử lại.',
     zh: '密码重置失败，请重试。',
     ja: 'パスワードを再設定できませんでした。もう一度お試しください。',
     ru: 'Не удалось сменить пароль. Попробуйте ещё раз.',
@@ -441,7 +785,7 @@ export default {
   },
   login_no_account: {
     en: 'Don\'t have an account?',
-    vi: 'Chưa có tài khoản?',
+    vi: 'Bạn chưa có tài khoản?',
     zh: '还没有账号？',
     ja: 'アカウントをお持ちでないですか？',
     ru: 'Нет аккаунта?',
@@ -481,7 +825,7 @@ export default {
   },
   theme_system: {
     en: 'System',
-    vi: 'Theo thiết bị',
+    vi: 'Theo hệ thống',
     zh: '跟随系统',
     ja: 'システム設定',
     ru: 'Как в системе',
@@ -497,7 +841,7 @@ export default {
   },
   auth_showcase_prompt_1: {
     en: 'Build a booking site for my bike rental.',
-    vi: 'Làm giúp mình website đặt xe cho tiệm thuê xe.',
+    vi: 'Tôi muốn khách chọn ngày và đặt thuê xe trực tuyến.',
     zh: '帮我做一个摩托车租赁的预订网站。',
     ja: 'バイクレンタル店の予約サイトを作って。',
     ru: 'Сделай сайт бронирования для моего проката.',
@@ -505,7 +849,7 @@ export default {
   },
   auth_showcase_prompt_2: {
     en: 'Build an online menu for my café.',
-    vi: 'Làm giúp mình thực đơn online cho quán cà phê.',
+    vi: 'Tôi muốn khách xem thực đơn của quán cà phê ngay trên điện thoại.',
     zh: '帮我做一个咖啡馆的在线菜单。',
     ja: 'カフェのオンラインメニューを作って。',
     ru: 'Сделай онлайн-меню для моего кафе.',
@@ -513,7 +857,7 @@ export default {
   },
   auth_showcase_prompt_3: {
     en: 'Build a shop for my perfume brand.',
-    vi: 'Làm giúp mình cửa hàng online cho hãng nước hoa.',
+    vi: 'Tôi muốn mở cửa hàng trực tuyến cho thương hiệu nước hoa của mình.',
     zh: '帮我做一个香水品牌的网店。',
     ja: '香水ブランドのネットショップを作って。',
     ru: 'Сделай интернет-магазин для моих духов.',
@@ -521,7 +865,7 @@ export default {
   },
   auth_showcase_prompt_4: {
     en: 'Build a portfolio for my photography.',
-    vi: 'Làm giúp mình portfolio cho các bộ ảnh.',
+    vi: 'Tôi cần một website để giới thiệu các bộ ảnh mình đã chụp.',
     zh: '帮我做一个摄影作品集网站。',
     ja: '写真のポートフォリオサイトを作って。',
     ru: 'Сделай портфолио для моих фотографий.',
@@ -537,7 +881,7 @@ export default {
   },
   this_text_is_language_dependent: {
     en: 'This text is language dependent',
-    vi: 'Dòng chữ này tùy thuộc vào ngôn ngữ đang chọn',
+    vi: 'Nội dung này thay đổi theo ngôn ngữ bạn chọn',
     zh: '这段文字会随语言变化',
     ja: 'このテキストは言語によって変わります',
     ru: 'Этот текст зависит от языка',
@@ -585,7 +929,7 @@ export default {
   },
   project_menu_delete: {
     en: 'Delete',
-    vi: 'Xoá',
+    vi: 'Xóa',
     zh: '删除',
     ja: '削除',
     ru: 'Удалить',
@@ -593,7 +937,7 @@ export default {
   },
   project_action_cancel: {
     en: 'Cancel',
-    vi: 'Huỷ',
+    vi: 'Hủy',
     zh: '取消',
     ja: 'キャンセル',
     ru: 'Отмена',
@@ -625,7 +969,7 @@ export default {
   },
   project_rename_failed: {
     en: 'Couldn\'t rename the project. Please try again.',
-    vi: 'Không đổi tên được dự án. Vui lòng thử lại.',
+    vi: 'Không thể đổi tên dự án. Vui lòng thử lại.',
     zh: '无法重命名项目，请重试。',
     ja: 'プロジェクト名を変更できませんでした。もう一度お試しください。',
     ru: 'Не удалось переименовать проект. Попробуйте ещё раз.',
@@ -633,7 +977,7 @@ export default {
   },
   project_delete_title: {
     en: 'Delete “{{name}}”?',
-    vi: 'Xoá “{{name}}”?',
+    vi: 'Xóa “{{name}}”?',
     zh: '删除“{{name}}”？',
     ja: '「{{name}}」を削除しますか？',
     ru: 'Удалить «{{name}}»?',
@@ -641,7 +985,7 @@ export default {
   },
   project_delete_body: {
     en: 'The project and its chat will be deleted for good. You won\'t be able to restore it.',
-    vi: 'Dự án và cuộc trò chuyện của nó sẽ bị xoá vĩnh viễn. Bạn sẽ không khôi phục lại được.',
+    vi: 'Dự án và toàn bộ cuộc trò chuyện trong dự án sẽ bị xóa vĩnh viễn. Bạn không thể khôi phục dữ liệu sau khi xóa.',
     zh: '该项目及其聊天记录将被永久删除，无法恢复。',
     ja: 'プロジェクトとそのチャットは完全に削除され、元に戻すことはできません。',
     ru: 'Проект и его чат будут удалены навсегда. Восстановить их будет нельзя.',
@@ -649,7 +993,7 @@ export default {
   },
   project_delete_confirm: {
     en: 'Delete project',
-    vi: 'Xoá dự án',
+    vi: 'Xóa dự án',
     zh: '删除项目',
     ja: 'プロジェクトを削除',
     ru: 'Удалить проект',
@@ -657,7 +1001,7 @@ export default {
   },
   project_delete_done: {
     en: '“{{name}}” was deleted',
-    vi: 'Đã xoá “{{name}}”',
+    vi: 'Đã xóa “{{name}}”',
     zh: '已删除“{{name}}”',
     ja: '「{{name}}」を削除しました',
     ru: '«{{name}}» удалён',
@@ -665,7 +1009,7 @@ export default {
   },
   project_delete_failed: {
     en: 'Couldn\'t delete the project. Please try again.',
-    vi: 'Không xoá được dự án. Vui lòng thử lại.',
+    vi: 'Không xóa được dự án. Vui lòng thử lại.',
     zh: '无法删除项目，请重试。',
     ja: 'プロジェクトを削除できませんでした。もう一度お試しください。',
     ru: 'Не удалось удалить проект. Попробуйте ещё раз.',
@@ -689,7 +1033,7 @@ export default {
   },
   project_trash_body: {
     en: 'It leaves your project list. You can restore it from Trash any time.',
-    vi: 'Dự án sẽ rời khỏi danh sách. Bạn có thể khôi phục nó từ thùng rác bất cứ lúc nào.',
+    vi: 'Dự án sẽ không còn trong danh sách. Bạn có thể khôi phục dự án từ Thùng rác bất cứ lúc nào.',
     zh: '它会从你的项目列表中移除，你可以随时从回收站恢复。',
     ja: 'プロジェクト一覧から外れます。ゴミ箱からいつでも元に戻せます。',
     ru: 'Он исчезнет из списка проектов. Вернуть его из корзины можно в любой момент.',
@@ -721,7 +1065,7 @@ export default {
   },
   projects_search_label: {
     en: 'Search your projects by name or by what you wrote in the chat',
-    vi: 'Tìm dự án theo tên hoặc theo nội dung bạn đã viết trong cuộc trò chuyện',
+    vi: 'Tìm theo tên dự án hoặc nội dung tin nhắn bạn đã gửi',
     zh: '按名称或你在聊天中写过的内容搜索项目',
     ja: '名前やチャットで書いた内容でプロジェクトを検索',
     ru: 'Ищите проекты по названию или по тому, что вы писали в чате',
@@ -729,7 +1073,7 @@ export default {
   },
   projects_search_clear: {
     en: 'Clear search',
-    vi: 'Xoá tìm kiếm',
+    vi: 'Xóa từ khóa tìm kiếm',
     zh: '清除搜索',
     ja: '検索をクリア',
     ru: 'Очистить поиск',
@@ -777,7 +1121,7 @@ export default {
   },
   trash_subtitle: {
     en: 'Restore a project to keep working on it, or delete it for good.',
-    vi: 'Khôi phục dự án để tiếp tục làm, hoặc xoá vĩnh viễn.',
+    vi: 'Bạn có thể khôi phục dự án để tiếp tục chỉnh sửa hoặc xóa vĩnh viễn.',
     zh: '恢复项目以继续制作，或将其永久删除。',
     ja: 'プロジェクトを元に戻して続けるか、完全に削除できます。',
     ru: 'Восстановите проект, чтобы продолжить работу, или удалите его навсегда.',
@@ -809,7 +1153,7 @@ export default {
   },
   trash_trashed_at: {
     en: 'Moved to Trash {{time}}',
-    vi: 'Chuyển vào thùng rác {{time}}',
+    vi: 'Đã chuyển vào thùng rác {{time}}',
     zh: '{{time}}移到回收站',
     ja: '{{time}}にゴミ箱へ移動',
     ru: 'Перемещён в корзину {{time}}',
@@ -825,7 +1169,7 @@ export default {
   },
   trash_restored: {
     en: '“{{name}}” is back in your projects',
-    vi: '“{{name}}” đã trở lại danh sách dự án',
+    vi: 'Đã khôi phục dự án “{{name}}”',
     zh: '“{{name}}”已回到你的项目中',
     ja: '「{{name}}」をプロジェクトに戻しました',
     ru: '«{{name}}» снова в ваших проектах',
@@ -841,7 +1185,7 @@ export default {
   },
   trash_delete: {
     en: 'Delete forever',
-    vi: 'Xoá vĩnh viễn',
+    vi: 'Xóa vĩnh viễn',
     zh: '永久删除',
     ja: '完全に削除',
     ru: 'Удалить навсегда',
@@ -873,7 +1217,7 @@ export default {
   },
   tour_next: {
     en: 'Next',
-    vi: 'Tiếp',
+    vi: 'Tiếp theo',
     zh: '下一步',
     ja: '次へ',
     ru: 'Далее',
@@ -881,7 +1225,7 @@ export default {
   },
   tour_done: {
     en: 'Got it, let\'s go',
-    vi: 'Đã hiểu, bắt đầu thôi',
+    vi: 'Bắt đầu',
     zh: '知道了，开始吧',
     ja: 'わかりました',
     ru: 'Понятно, начнём',
@@ -889,7 +1233,7 @@ export default {
   },
   tour_new_project_title: {
     en: 'Start here',
-    vi: 'Bắt đầu từ đây',
+    vi: 'Tạo dự án đầu tiên',
     zh: '从这里开始',
     ja: 'ここから始めましょう',
     ru: 'Начните отсюда',
@@ -897,7 +1241,7 @@ export default {
   },
   tour_new_project_body: {
     en: 'Describe the website you have in mind, in your own words. Biveit plans it with you, then builds it.',
-    vi: 'Mô tả website bạn muốn bằng lời của chính bạn. Biveit sẽ cùng bạn lên kế hoạch, rồi xây dựng nó.',
+    vi: 'Hãy mô tả website bạn muốn. Biveit sẽ cùng bạn lên kế hoạch, sau đó tạo website theo kế hoạch đã thống nhất.',
     zh: '用你自己的话描述想要的网站。Biveit 会先和你一起规划，然后把它做出来。',
     ja: '作りたいサイトを、あなたの言葉で説明してください。Biveit が一緒に計画を立て、形にします。',
     ru: 'Опишите задуманный сайт своими словами. Biveit спланирует его вместе с вами, а потом создаст.',
@@ -905,7 +1249,7 @@ export default {
   },
   tour_search_title: {
     en: 'Find any project',
-    vi: 'Tìm mọi dự án',
+    vi: 'Tìm lại dự án',
     zh: '找到任何项目',
     ja: 'プロジェクトを探す',
     ru: 'Найдите любой проект',
@@ -913,7 +1257,7 @@ export default {
   },
   tour_search_body: {
     en: 'Search by a project\'s title, or by anything you wrote in your prompts, like "the one with online booking".',
-    vi: 'Tìm theo tên dự án, hoặc theo bất cứ điều gì bạn đã viết trong tin nhắn, ví dụ "cái có đặt lịch online".',
+    vi: 'Tìm theo tên dự án hoặc một cụm từ bạn từng nhắn cho Biveit, chẳng hạn “đặt lịch trực tuyến”.',
     zh: '可以按项目标题搜索，也可以按你在提示里写过的任何内容搜索，比如“有在线预约的那个”。',
     ja: 'プロジェクトのタイトルでも、プロンプトに書いた内容でも検索できます。たとえば「オンライン予約があるもの」。',
     ru: 'Ищите по названию проекта или по всему, что вы писали в запросах, например «тот, что с онлайн-записью».',
@@ -921,7 +1265,7 @@ export default {
   },
   tour_folders_title: {
     en: 'Keep things tidy',
-    vi: 'Sắp xếp gọn gàng',
+    vi: 'Sắp xếp dự án theo thư mục',
     zh: '保持井井有条',
     ja: '整理しておきましょう',
     ru: 'Наведите порядок',
@@ -929,7 +1273,7 @@ export default {
   },
   tour_folders_body: {
     en: 'Make folders for your projects, then drag a project from Recents onto a folder to file it there.',
-    vi: 'Tạo thư mục cho các dự án, rồi kéo một dự án từ mục Gần đây thả vào thư mục để sắp xếp.',
+    vi: 'Tạo thư mục, rồi kéo dự án từ mục Gần đây vào thư mục bạn muốn.',
     zh: '为项目建立文件夹，然后把项目从“最近”拖到文件夹里归类。',
     ja: 'プロジェクト用のフォルダを作り、「最近」からフォルダへドラッグして整理できます。',
     ru: 'Создавайте папки для проектов и перетаскивайте проект из «Недавних» в папку, чтобы разложить всё по местам.',
@@ -937,7 +1281,7 @@ export default {
   },
   tour_help_title: {
     en: 'Need a hand?',
-    vi: 'Cần giúp đỡ?',
+    vi: 'Bạn cần hỗ trợ?',
     zh: '需要帮助？',
     ja: 'お困りですか？',
     ru: 'Нужна помощь?',
@@ -945,7 +1289,7 @@ export default {
   },
   tour_help_body: {
     en: 'Questions about anything? Help is right here, any time.',
-    vi: 'Có thắc mắc gì? Trợ giúp luôn ở đây, bất cứ lúc nào.',
+    vi: 'Mở mục Trợ giúp bất cứ lúc nào để xem hướng dẫn hoặc đặt câu hỏi.',
     zh: '有任何问题？随时可以在这里找到帮助。',
     ja: '何かわからないことがあれば、いつでもここからヘルプを開けます。',
     ru: 'Есть вопросы? Помощь всегда здесь.',
@@ -961,7 +1305,7 @@ export default {
   },
   projects_edited: {
     en: 'Edited {{time}}',
-    vi: 'Chỉnh sửa {{time}}',
+    vi: 'Đã chỉnh sửa {{time}}',
     zh: '{{time}}编辑',
     ja: '{{time}}に編集',
     ru: 'Изменён {{time}}',
@@ -985,7 +1329,7 @@ export default {
   },
   projects_empty_body: {
     en: 'Describe the website you have in mind and Biveit will build it with you, one prompt at a time.',
-    vi: 'Mô tả website bạn muốn, Biveit sẽ cùng bạn xây dựng qua từng tin nhắn.',
+    vi: 'Hãy mô tả website bạn muốn. Biveit sẽ hỏi thêm vài câu để cùng bạn hoàn thiện ý tưởng.',
     zh: '描述一下你想要的网站，Biveit 会和你一起，一步一步把它做出来。',
     ja: '作りたいサイトを説明してください。Biveit が一緒に、一歩ずつ形にしていきます。',
     ru: 'Опишите сайт, который вы задумали, и Biveit создаст его вместе с вами, шаг за шагом.',
@@ -1017,7 +1361,7 @@ export default {
   },
   chat_placeholder: {
     en: 'Type your message here...',
-    vi: 'Nhập tin nhắn của bạn tại đây...',
+    vi: 'Nhập tin nhắn…',
     zh: '在这里输入消息...',
     ja: 'メッセージを入力...',
     ru: 'Напишите сообщение...',
@@ -1025,7 +1369,7 @@ export default {
   },
   chat_placeholder_agent_working: {
     en: 'You can write again once I\'ve replied...',
-    vi: 'Bạn có thể nhắn tiếp khi tôi trả lời xong...',
+    vi: 'Bạn có thể nhắn tiếp khi trợ lý trả lời xong…',
     zh: '等我回复后你就可以继续输入了...',
     ja: '返信が終わったら、また入力できます...',
     ru: 'Вы сможете написать, как только я отвечу...',
@@ -1041,7 +1385,7 @@ export default {
   },
   chat_suggestion_tip: {
     en: 'Tap to use this reply, then press Enter to send',
-    vi: 'Chạm để dùng câu trả lời này, rồi nhấn Enter để gửi',
+    vi: 'Chọn câu trả lời này rồi nhấn Enter để gửi',
     zh: '点按即可使用这条回复，再按 Enter 发送',
     ja: 'タップしてこの返信を入力し、Enter で送信',
     ru: 'Нажмите, чтобы вставить этот ответ, затем Enter, чтобы отправить',
@@ -1065,7 +1409,7 @@ export default {
   },
   chat_setting_up: {
     en: 'Setting up your project…',
-    vi: 'Đang chuẩn bị dự án của bạn…',
+    vi: 'Đang thiết lập dự án…',
     zh: '正在准备你的项目…',
     ja: 'プロジェクトを準備しています…',
     ru: 'Готовим ваш проект…',
@@ -1073,7 +1417,7 @@ export default {
   },
   chat_setting_up_hint: {
     en: 'The first time can take up to half a minute.',
-    vi: 'Lần đầu có thể mất khoảng nửa phút.',
+    vi: 'Lần thiết lập đầu tiên có thể mất tới 30 giây.',
     zh: '第一次可能需要半分钟左右。',
     ja: '初回は 30 秒ほどかかることがあります。',
     ru: 'В первый раз это может занять до полуминуты.',
@@ -1081,7 +1425,7 @@ export default {
   },
   chat_setup_failed: {
     en: 'Couldn\'t get your project ready.',
-    vi: 'Không thể chuẩn bị dự án của bạn.',
+    vi: 'Không thể thiết lập dự án.',
     zh: '项目准备失败。',
     ja: 'プロジェクトを準備できませんでした。',
     ru: 'Не удалось подготовить проект.',
@@ -1089,7 +1433,7 @@ export default {
   },
   chat_wait_short_1: {
     en: 'Hang tight, almost there...',
-    vi: 'Chờ chút nhé, sắp xong rồi...',
+    vi: 'Sắp xong rồi, bạn đợi một chút nhé…',
     zh: '稍等，马上就好……',
     ja: 'もう少しお待ちください……',
     ru: 'Ещё чуть-чуть, почти готово...',
@@ -1097,7 +1441,7 @@ export default {
   },
   chat_wait_short_2: {
     en: 'Just thinking it through...',
-    vi: 'Đang suy nghĩ kỹ một chút...',
+    vi: 'Đang cân nhắc các phương án…',
     zh: '正在仔细想一想……',
     ja: 'じっくり考えています……',
     ru: 'Обдумываю всё как следует...',
@@ -1105,7 +1449,7 @@ export default {
   },
   chat_wait_short_3: {
     en: 'Putting the pieces together...',
-    vi: 'Đang ghép các mảnh lại với nhau...',
+    vi: 'Đang tổng hợp thông tin bạn cung cấp…',
     zh: '正在把各部分拼起来……',
     ja: 'パーツを組み合わせています……',
     ru: 'Собираю всё воедино...',
@@ -1113,7 +1457,7 @@ export default {
   },
   chat_wait_short_4: {
     en: 'Reading what you wrote carefully...',
-    vi: 'Đang đọc kỹ những gì bạn viết...',
+    vi: 'Đang xem lại nội dung bạn gửi…',
     zh: '正在认真阅读你写的内容……',
     ja: 'いただいた内容を丁寧に読んでいます……',
     ru: 'Внимательно читаю то, что вы написали...',
@@ -1121,7 +1465,7 @@ export default {
   },
   chat_wait_short_5: {
     en: 'Sketching out ideas for your site...',
-    vi: 'Đang phác thảo ý tưởng cho website của bạn...',
+    vi: 'Đang phác thảo ý tưởng cho website…',
     zh: '正在为你的网站构思点子……',
     ja: 'サイトのアイデアを練っています……',
     ru: 'Набрасываю идеи для вашего сайта...',
@@ -1129,7 +1473,7 @@ export default {
   },
   chat_wait_short_6: {
     en: 'Good ideas are brewing...',
-    vi: 'Ý tưởng hay đang thành hình...',
+    vi: 'Đang hoàn thiện ý tưởng…',
     zh: '好点子正在酝酿中……',
     ja: 'いいアイデアが浮かんできています……',
     ru: 'Хорошие идеи уже зреют...',
@@ -1137,7 +1481,7 @@ export default {
   },
   chat_wait_short_7: {
     en: 'Double-checking the details...',
-    vi: 'Đang kiểm tra lại các chi tiết...',
+    vi: 'Đang kiểm tra lại từng chi tiết…',
     zh: '正在再次核对细节……',
     ja: '細かいところを確認しています……',
     ru: 'Перепроверяю детали...',
@@ -1145,7 +1489,7 @@ export default {
   },
   chat_wait_short_8: {
     en: 'Turning your idea into a plan...',
-    vi: 'Đang biến ý tưởng của bạn thành kế hoạch...',
+    vi: 'Đang lập kế hoạch cho website của bạn…',
     zh: '正在把你的想法变成计划……',
     ja: 'アイデアを計画に落とし込んでいます……',
     ru: 'Превращаю вашу идею в план...',
@@ -1153,7 +1497,7 @@ export default {
   },
   chat_wait_short_9: {
     en: 'One moment, it\'ll be worth it...',
-    vi: 'Đợi một chút, sẽ đáng lắm đấy...',
+    vi: 'Bạn chờ thêm một chút nhé…',
     zh: '稍等片刻，值得等待……',
     ja: '少々お待ちを。待つ価値はありますよ……',
     ru: 'Минутку, оно того стоит...',
@@ -1161,7 +1505,7 @@ export default {
   },
   chat_wait_short_10: {
     en: 'Lining up the next step for you...',
-    vi: 'Đang chuẩn bị bước tiếp theo cho bạn...',
+    vi: 'Đang chuẩn bị bước tiếp theo…',
     zh: '正在为你安排下一步……',
     ja: '次のステップを準備しています……',
     ru: 'Готовлю для вас следующий шаг...',
@@ -1169,7 +1513,7 @@ export default {
   },
   chat_wait_long_1: {
     en: 'Grab a coffee, we\'ll have something nice to show you soon...',
-    vi: 'Pha một tách cà phê nhé, chúng tôi sắp có thứ hay ho cho bạn xem...',
+    vi: 'Biveit vẫn đang xử lý yêu cầu. Bạn có thể tranh thủ nghỉ một chút…',
     zh: '去喝杯咖啡吧，很快就有好东西给你看……',
     ja: 'コーヒーでもどうぞ。もうすぐお見せできます……',
     ru: 'Сделайте кофе, скоро покажем кое-что интересное...',
@@ -1177,7 +1521,7 @@ export default {
   },
   chat_wait_long_2: {
     en: 'Feel free to close the tab, we\'ll keep going in the background...',
-    vi: 'Bạn cứ đóng tab nhé, chúng tôi vẫn làm tiếp ở phía sau...',
+    vi: 'Bạn có thể đóng thẻ này. Biveit vẫn sẽ tiếp tục làm việc…',
     zh: '可以关掉这个标签页，我们会在后台继续……',
     ja: 'タブを閉じても大丈夫。裏で作業を続けます……',
     ru: 'Можно закрыть вкладку, мы продолжим в фоне...',
@@ -1185,7 +1529,7 @@ export default {
   },
   chat_wait_long_3: {
     en: 'Stretch your legs, your site is coming together nicely...',
-    vi: 'Đứng dậy vươn vai nhé, website của bạn đang thành hình rất đẹp...',
+    vi: 'Website đang dần thành hình. Bạn có thể quay lại sau ít phút…',
     zh: '起来活动活动吧，你的网站进展顺利……',
     ja: '少し体を伸ばしましょう。サイトは順調にできています……',
     ru: 'Разомнитесь, ваш сайт отлично складывается...',
@@ -1193,7 +1537,7 @@ export default {
   },
   chat_wait_long_4: {
     en: 'Every bug we catch now is one your visitors will never meet...',
-    vi: 'Mỗi lỗi bắt được bây giờ là một lỗi khách truy cập sẽ không bao giờ gặp...',
+    vi: 'Biveit đang kiểm tra để phát hiện lỗi trước khi khách truy cập website…',
     zh: '现在抓到的每个错误，你的访客都不会遇到……',
     ja: '今見つけたバグは、訪問者が出会うことのないバグです……',
     ru: 'Каждая ошибка, пойманная сейчас, никогда не встретится вашим посетителям...',
@@ -1201,7 +1545,7 @@ export default {
   },
   chat_wait_long_5: {
     en: 'Snack break? We\'ll have more to show you when you\'re back...',
-    vi: 'Nghỉ ăn vặt chút nhé? Khi bạn quay lại sẽ có thêm nhiều thứ để xem...',
+    vi: 'Bạn có thể quay lại sau để xem những thay đổi mới nhất…',
     zh: '吃点零食？等你回来会有更多可看……',
     ja: 'おやつ休憩はいかが？戻る頃にはもっとお見せできます……',
     ru: 'Перекус? Когда вернётесь, будет что показать...',
@@ -1209,7 +1553,7 @@ export default {
   },
   chat_wait_long_6: {
     en: 'Your site is in good hands. Go do something fun...',
-    vi: 'Website của bạn đang được chăm chút kỹ. Bạn cứ đi làm điều gì vui nhé...',
+    vi: 'Biveit đang hoàn thiện từng phần của website. Bạn không cần chờ ở đây…',
     zh: '你的网站交给我们放心，去做点开心的事吧……',
     ja: 'サイトはお任せください。楽しいことでもしてきてください……',
     ru: 'Ваш сайт в надёжных руках. Займитесь чем-нибудь приятным...',
@@ -1217,7 +1561,7 @@ export default {
   },
   chat_wait_long_7: {
     en: 'We\'re polishing every pixel so you don\'t have to...',
-    vi: 'Chúng tôi đang chăm chút từng điểm ảnh để bạn khỏi phải lo...',
+    vi: 'Biveit đang tinh chỉnh các chi tiết trên giao diện…',
     zh: '我们正在打磨每一个像素，你不用操心……',
     ja: 'あなたの代わりに細部まで磨き上げています……',
     ru: 'Мы шлифуем каждый пиксель, чтобы вам не пришлось...',
@@ -1225,7 +1569,7 @@ export default {
   },
   chat_wait_long_8: {
     en: 'Perfect moment to tell a friend about the site you\'re making...',
-    vi: 'Đúng lúc để kể cho bạn bè nghe về website bạn đang làm...',
+    vi: 'Trong lúc chờ, bạn có thể chia sẻ ý tưởng về website với bạn bè…',
     zh: '正好可以跟朋友聊聊你正在做的网站……',
     ja: '作っているサイトのことを友達に話す絶好のタイミングです……',
     ru: 'Самое время рассказать другу о сайте, который вы делаете...',
@@ -1233,7 +1577,7 @@ export default {
   },
   chat_wait_long_9: {
     en: 'Pour a drink, put on a song, we\'ve got this...',
-    vi: 'Rót một ly, bật một bài hát, cứ để chúng tôi lo...',
+    vi: 'Bạn cứ tiếp tục công việc của mình. Biveit vẫn đang tạo website…',
     zh: '倒杯饮料，放首歌，交给我们吧……',
     ja: '飲み物を用意して、音楽でもかけて。あとはお任せを……',
     ru: 'Налейте себе чего-нибудь, включите песню, мы справимся...',
@@ -1241,7 +1585,7 @@ export default {
   },
   chat_wait_long_10: {
     en: 'Behind the scenes: pages, styles and content clicking into place...',
-    vi: 'Ở hậu trường: các trang, giao diện và nội dung đang khớp vào nhau...',
+    vi: 'Biveit đang sắp xếp nội dung và hoàn thiện giao diện từng trang…',
     zh: '幕后：页面、样式和内容正在各就各位……',
     ja: '舞台裏では、ページ、デザイン、コンテンツがかみ合っていきます……',
     ru: 'За кулисами: страницы, стили и тексты встают на свои места...',
@@ -1249,7 +1593,7 @@ export default {
   },
   workspace_resize: {
     en: 'Resize the chat and the preview',
-    vi: 'Thay đổi kích thước khung trò chuyện và bản xem trước',
+    vi: 'Điều chỉnh kích thước khung trò chuyện và bản xem trước',
     zh: '调整聊天和预览的大小',
     ja: 'チャットとプレビューのサイズを変更',
     ru: 'Изменить размер чата и предпросмотра',
@@ -1257,7 +1601,7 @@ export default {
   },
   workspace_resize_hint: {
     en: 'Drag to resize. Click to make both sides the same size.',
-    vi: 'Kéo để thay đổi kích thước. Nhấp để chia đều hai bên.',
+    vi: 'Kéo để điều chỉnh kích thước hoặc nhấp để chia đều hai bên.',
     zh: '拖动以调整大小，单击让两边一样大。',
     ja: 'ドラッグでサイズ変更、クリックで左右を同じ幅に。',
     ru: 'Перетащите, чтобы изменить размер. Щёлкните, чтобы сделать обе стороны одинаковыми.',
@@ -1273,7 +1617,7 @@ export default {
   },
   chat_agent_overdue: {
     en: 'This is taking longer than usual',
-    vi: 'Việc này đang lâu hơn bình thường',
+    vi: 'Thời gian chờ lâu hơn bình thường',
     zh: '这次比平时慢了一些',
     ja: 'いつもより時間がかかっています',
     ru: 'Это занимает больше времени, чем обычно',
@@ -1281,7 +1625,7 @@ export default {
   },
   chat_agent_overdue_hint: {
     en: 'Your assistant hasn\'t started the chat yet. Try again and it\'ll get another go.',
-    vi: 'Trợ lý của bạn vẫn chưa bắt đầu trò chuyện. Hãy thử lại để trợ lý bắt đầu lại nhé.',
+    vi: 'Trợ lý vẫn chưa phản hồi. Hãy chọn “Thử lại” để bắt đầu lại cuộc trò chuyện.',
     zh: '你的助手还没开始对话。再试一次，让它重新开始。',
     ja: 'アシスタントがまだ会話を始めていません。もう一度お試しください。',
     ru: 'Ассистент ещё не начал разговор. Попробуйте ещё раз — он начнёт заново.',
@@ -1321,7 +1665,7 @@ export default {
   },
   chat_load_failed: {
     en: 'Couldn\'t load this conversation. Try refreshing the page.',
-    vi: 'Không tải được cuộc trò chuyện. Hãy thử tải lại trang.',
+    vi: 'Không tải được cuộc trò chuyện. Vui lòng tải lại trang.',
     zh: '无法加载这段对话，请刷新页面试试。',
     ja: 'この会話を読み込めませんでした。ページを再読み込みしてください。',
     ru: 'Не удалось загрузить переписку. Обновите страницу.',
@@ -1329,7 +1673,7 @@ export default {
   },
   chat_error_AI_DAILY_LIMIT_user: {
     en: 'You\'ve used up today\'s AI limit. You can send messages again at {{time}}.',
-    vi: 'Bạn đã dùng hết giới hạn AI của hôm nay. Bạn có thể gửi tin nhắn lại lúc {{time}}.',
+    vi: 'Bạn đã đạt giới hạn sử dụng AI trong ngày. Bạn có thể nhắn tiếp vào lúc {{time}}.',
     zh: '你今天的 AI 用量已用完，{{time}} 后可以再次发送消息。',
     ja: '本日の AI 利用上限に達しました。{{time}} 以降に再びメッセージを送れます。',
     ru: 'Дневной лимит ИИ исчерпан. Снова отправлять сообщения можно будет в {{time}}.',
@@ -1337,7 +1681,7 @@ export default {
   },
   chat_error_AI_DAILY_LIMIT_ip: {
     en: 'Today\'s AI limit for your network has been used up. You can send messages again at {{time}}.',
-    vi: 'Giới hạn AI của hôm nay cho mạng bạn đang dùng đã hết. Bạn có thể gửi tin nhắn lại lúc {{time}}.',
+    vi: 'Mạng bạn đang dùng đã đạt giới hạn sử dụng AI trong ngày. Bạn có thể nhắn tiếp vào lúc {{time}}.',
     zh: '你所在网络今天的 AI 用量已用完，{{time}} 后可以再次发送消息。',
     ja: 'お使いのネットワークの本日の AI 利用上限に達しました。{{time}} 以降に再びメッセージを送れます。',
     ru: 'Дневной лимит ИИ для вашей сети исчерпан. Снова отправлять сообщения можно будет в {{time}}.',
@@ -1345,7 +1689,7 @@ export default {
   },
   chat_error_INTERACTION_PENDING: {
     en: 'The agent is waiting for your answer. Answer or dismiss its question first.',
-    vi: 'Trợ lý đang chờ câu trả lời của bạn. Hãy trả lời hoặc bỏ qua câu hỏi trước.',
+    vi: 'Hãy trả lời hoặc bỏ qua câu hỏi trước khi tiếp tục trò chuyện.',
     zh: 'AI 正在等你回答，请先回答或忽略它的问题。',
     ja: 'AI があなたの回答を待っています。先に質問に答えるか、閉じてください。',
     ru: 'Агент ждёт вашего ответа. Сначала ответьте на вопрос или закройте его.',
@@ -1369,7 +1713,7 @@ export default {
   },
   chat_asked_questions_one: {
     en: 'Asked you a question',
-    vi: 'Đã hỏi bạn một câu hỏi',
+    vi: 'Trợ lý đã đặt một câu hỏi',
     zh: '问了你一个问题',
     ja: '質問が 1 件あります',
     ru: 'Задал вам {{count}} вопрос',
@@ -1377,7 +1721,7 @@ export default {
   },
   chat_asked_questions_other: {
     en: 'Asked you {{count}} questions',
-    vi: 'Đã hỏi bạn {{count}} câu hỏi',
+    vi: 'Trợ lý đã đặt {{count}} câu hỏi',
     zh: '问了你 {{count}} 个问题',
     ja: '質問が {{count}} 件あります',
     ru: 'Задал вам {{count}} вопроса',
@@ -1385,7 +1729,7 @@ export default {
   },
   chat_waiting_for_answer: {
     en: 'Waiting for you',
-    vi: 'Đang chờ bạn',
+    vi: 'Đang chờ bạn trả lời',
     zh: '等你回复',
     ja: '回答待ち',
     ru: 'Ждём вас',
@@ -1393,7 +1737,7 @@ export default {
   },
   chat_answer_none: {
     en: 'Nothing selected',
-    vi: 'Không chọn gì',
+    vi: 'Không chọn phương án nào',
     zh: '未选择',
     ja: '未選択',
     ru: 'Ничего не выбрано',
@@ -1425,7 +1769,7 @@ export default {
   },
   chat_question_minimize: {
     en: 'Minimize to read the chat',
-    vi: 'Thu nhỏ để xem đoạn chat',
+    vi: 'Thu nhỏ để xem cuộc trò chuyện',
     zh: '最小化以查看聊天',
     ja: '最小化してチャットを見る',
     ru: 'Свернуть, чтобы читать чат',
@@ -1441,7 +1785,7 @@ export default {
   },
   chat_question_hint_single: {
     en: 'Pick one',
-    vi: 'Chọn một',
+    vi: 'Chọn một phương án',
     zh: '选一个',
     ja: '1 つ選んでください',
     ru: 'Выберите один',
@@ -1449,7 +1793,7 @@ export default {
   },
   chat_question_hint_multi: {
     en: 'Pick as many as you like',
-    vi: 'Chọn bao nhiêu tùy thích',
+    vi: 'Có thể chọn nhiều phương án',
     zh: '可以多选',
     ja: 'いくつでも選べます',
     ru: 'Можно выбрать несколько',
@@ -1457,7 +1801,7 @@ export default {
   },
   chat_question_custom_placeholder: {
     en: 'Something else…',
-    vi: 'Ý khác…',
+    vi: 'Nhập câu trả lời khác…',
     zh: '其他…',
     ja: 'その他…',
     ru: 'Другое…',
@@ -1465,7 +1809,7 @@ export default {
   },
   chat_delivery_failed: {
     en: 'Your message is saved, but it didn\'t reach the assistant.',
-    vi: 'Tin nhắn của bạn đã được lưu nhưng chưa đến được trợ lý.',
+    vi: 'Tin nhắn đã được lưu nhưng trợ lý chưa nhận được.',
     zh: '你的消息已保存，但还没送达助手。',
     ja: 'メッセージは保存されましたが、アシスタントに届きませんでした。',
     ru: 'Сообщение сохранено, но не дошло до ассистента.',
@@ -1473,7 +1817,7 @@ export default {
   },
   chat_session_down: {
     en: 'We couldn\'t connect to your assistant.',
-    vi: 'Không kết nối được với trợ lý của bạn.',
+    vi: 'Không thể kết nối với trợ lý.',
     zh: '无法连接到你的助手。',
     ja: 'アシスタントに接続できませんでした。',
     ru: 'Не удалось подключиться к ассистенту.',
@@ -1481,7 +1825,7 @@ export default {
   },
   chat_resend_failed: {
     en: 'Still can\'t reach the assistant. Please try again in a moment.',
-    vi: 'Vẫn chưa kết nối được với trợ lý. Bạn thử lại sau ít phút nhé.',
+    vi: 'Vẫn chưa kết nối được với trợ lý. Vui lòng thử lại sau ít phút.',
     zh: '仍然无法连接助手，请稍后再试。',
     ja: 'まだアシスタントに届きません。少し待ってからもう一度お試しください。',
     ru: 'Ассистент всё ещё недоступен. Попробуйте чуть позже.',
@@ -1489,7 +1833,7 @@ export default {
   },
   chat_human_contact: {
     en: 'Still stuck after trying again? Contact us at <email>{{email}}</email> and we\'ll sort it out.',
-    vi: 'Thử lại vẫn không được? Hãy liên hệ chúng tôi qua <email>{{email}}</email>, chúng tôi sẽ xử lý giúp bạn.',
+    vi: 'Nếu vẫn gặp sự cố, hãy gửi email đến <email>{{email}}</email> để được hỗ trợ.',
     zh: '重试后还是不行？请通过 <email>{{email}}</email> 联系我们，我们会帮你解决。',
     ja: 'もう一度試してもだめなときは、<email>{{email}}</email> までご連絡ください。私たちが対応します。',
     ru: 'Не помогло? Напишите нам на <email>{{email}}</email> — мы разберёмся.',
@@ -1497,7 +1841,7 @@ export default {
   },
   chat_encourage_start: {
     en: 'You\'re doing great, keep going!',
-    vi: 'Bạn đang làm rất tốt, tiếp tục nhé!',
+    vi: 'Bạn đã có một khởi đầu tốt. Tiếp tục nhé!',
     zh: '你做得很好，继续加油！',
     ja: 'いい調子です、その調子で！',
     ru: 'Отлично получается, продолжайте!',
@@ -1505,7 +1849,7 @@ export default {
   },
   chat_encourage_halfway: {
     en: 'Halfway there. Your site is really taking shape!',
-    vi: 'Đã đi được nửa chặng đường. Website của bạn đang dần thành hình!',
+    vi: 'Bạn đã hoàn thành một nửa. Website đang dần thành hình!',
     zh: '已经完成一半了，你的网站正在成形！',
     ja: '半分まで来ました。サイトの形が見えてきました！',
     ru: 'Половина пути позади. Сайт уже обретает форму!',
@@ -1513,7 +1857,7 @@ export default {
   },
   chat_encourage_almost: {
     en: 'Almost there! Just the pages left to plan.',
-    vi: 'Sắp xong rồi! Chỉ còn lên kế hoạch cho các trang nữa thôi.',
+    vi: 'Sắp xong rồi! Bước tiếp theo là lên kế hoạch cho từng trang.',
     zh: '快完成了！只剩下页面规划了。',
     ja: 'もう少しです！あとはページの計画だけ。',
     ru: 'Почти готово! Осталось спланировать страницы.',
@@ -1521,7 +1865,7 @@ export default {
   },
   chat_encourage_final: {
     en: 'Just the final details now. Nearly done!',
-    vi: 'Chỉ còn vài chi tiết cuối thôi. Sắp xong rồi!',
+    vi: 'Chỉ còn vài chi tiết nữa là xong!',
     zh: '只剩最后几个细节，马上就好！',
     ja: 'あとは最後の仕上げだけ。もうすぐ完成です！',
     ru: 'Остались последние детали. Почти всё!',
@@ -1529,7 +1873,7 @@ export default {
   },
   chat_question_skip_all: {
     en: 'Skip questions & build now',
-    vi: 'Bỏ qua câu hỏi & làm luôn',
+    vi: 'Bỏ qua và tạo website',
     zh: '跳过问题，直接开始',
     ja: '質問を飛ばして作り始める',
     ru: 'Пропустить вопросы и начать',
@@ -1537,7 +1881,7 @@ export default {
   },
   chat_question_skip_rest: {
     en: 'Skip questions',
-    vi: 'Bỏ qua câu hỏi',
+    vi: 'Bỏ qua các câu còn lại',
     zh: '跳过问题',
     ja: '質問をスキップ',
     ru: 'Пропустить вопросы',
@@ -1553,7 +1897,7 @@ export default {
   },
   chat_go_back_message: {
     en: 'Can we go back to the previous question? I\'d like to change my answer to: "{{question}}"',
-    vi: 'Mình muốn quay lại câu hỏi trước để đổi câu trả lời: "{{question}}"',
+    vi: 'Tôi muốn quay lại và thay đổi câu trả lời cho câu hỏi “{{question}}”.',
     zh: '我们可以回到上一个问题吗？我想修改这个回答：“{{question}}”',
     ja: '前の質問に戻ってもいいですか？この回答を変えたいです：「{{question}}」',
     ru: 'Можно вернуться к предыдущему вопросу? Хочу изменить ответ: «{{question}}»',
@@ -1569,7 +1913,7 @@ export default {
   },
   chat_skip_confirm_body: {
     en: 'Biveit will fill in the gaps with sensible choices and start building your site right away. You can still change anything later, just say so in the chat.',
-    vi: 'Biveit sẽ tự chọn những phương án hợp lý cho phần còn thiếu và bắt tay làm website ngay. Sau này bạn vẫn có thể thay đổi bất cứ điều gì, chỉ cần nhắn trong khung chat.',
+    vi: 'Biveit sẽ chọn phương án phù hợp cho các câu bạn bỏ qua và bắt đầu tạo website. Bạn vẫn có thể yêu cầu chỉnh sửa sau đó bằng cách nhắn cho Biveit.',
     zh: 'Biveit 会用合理的选择补全剩下的部分，并马上开始搭建网站。之后你随时可以在聊天里修改任何内容。',
     ja: '足りない部分は Biveit が無理のない内容で補い、すぐにサイト作りを始めます。あとからでもチャットで伝えれば何でも変更できます。',
     ru: 'Biveit заполнит пробелы разумными вариантами и сразу начнёт делать сайт. Потом всё можно поменять, просто напишите в чате.',
@@ -1577,7 +1921,7 @@ export default {
   },
   chat_skip_confirm_body_later: {
     en: 'Biveit will choose sensibly for the questions you skip and carry on. You can still change anything later, just say so in the chat.',
-    vi: 'Biveit sẽ tự chọn hợp lý cho những câu bạn bỏ qua và tiếp tục. Bạn vẫn có thể thay đổi bất cứ điều gì sau này, chỉ cần nói trong khung chat.',
+    vi: 'Biveit sẽ chọn phương án phù hợp cho các câu bạn bỏ qua và tiếp tục. Bạn có thể nhắn cho Biveit để thay đổi lựa chọn sau.',
     zh: 'Biveit 会为你跳过的问题做出合理的选择，然后继续。之后你仍然可以随时修改，在聊天中告诉它就行。',
     ja: 'スキップした質問は Biveit が適切に選んで先に進めます。あとからでも、チャットで伝えればいつでも変更できます。',
     ru: 'Biveit сам сделает разумный выбор за пропущенные вопросы и продолжит. Всё можно изменить и позже — просто напишите об этом в чате.',
@@ -1593,7 +1937,7 @@ export default {
   },
   chat_skip_confirm_go: {
     en: 'Skip and build now',
-    vi: 'Bỏ qua và làm luôn',
+    vi: 'Bỏ qua và tạo website',
     zh: '跳过并开始搭建',
     ja: '飛ばして作り始める',
     ru: 'Пропустить и начать',
@@ -1641,7 +1985,7 @@ export default {
   },
   chat_action_approve_plan_title: {
     en: 'Ready to start building?',
-    vi: 'Sẵn sàng bắt tay làm website chưa?',
+    vi: 'Bạn muốn bắt đầu tạo website chưa?',
     zh: '准备好开始搭建了吗？',
     ja: 'サイト作りを始めますか？',
     ru: 'Начинаем делать сайт?',
@@ -1649,7 +1993,7 @@ export default {
   },
   chat_action_approve_plan_hint: {
     en: 'Approve the plan and your site gets built, or keep iterating to tweak it first.',
-    vi: 'Duyệt kế hoạch để bắt đầu làm website, hoặc tiếp tục chỉnh sửa trước đã.',
+    vi: 'Duyệt kế hoạch để Biveit bắt đầu tạo website. Bạn cũng có thể chỉnh sửa kế hoạch trước khi duyệt.',
     zh: '批准这个方案就开始搭建网站，也可以先继续调整。',
     ja: 'プランを承認するとサイト作りが始まります。先に手直ししたいときは「もう少し調整」を。',
     ru: 'Одобрите план, и сайт начнут делать. Или сначала доработайте его.',
@@ -1657,7 +2001,7 @@ export default {
   },
   chat_action_approve_build_title: {
     en: 'Happy with your site?',
-    vi: 'Bạn hài lòng với website chưa?',
+    vi: 'Bạn đã hài lòng với website chưa?',
     zh: '对你的网站满意吗？',
     ja: 'サイトの仕上がりはいかがですか？',
     ru: 'Сайт вам нравится?',
@@ -1665,7 +2009,7 @@ export default {
   },
   chat_action_approve_build_hint: {
     en: 'Approve it to wrap things up, or keep iterating to change anything.',
-    vi: 'Duyệt để hoàn tất, hoặc tiếp tục chỉnh sửa nếu muốn thay đổi gì đó.',
+    vi: 'Duyệt website để hoàn tất hoặc tiếp tục chỉnh sửa nếu cần.',
     zh: '批准即可收尾，想改什么也可以继续调整。',
     ja: '承認すれば完成です。変えたいところがあれば「もう少し調整」を。',
     ru: 'Одобрите, чтобы завершить, или продолжайте дорабатывать.',
@@ -1689,7 +2033,7 @@ export default {
   },
   chat_action_unknown_title: {
     en: 'The assistant asked for something this page can\'t show yet.',
-    vi: 'Trợ lý đang yêu cầu một việc mà trang này chưa hiển thị được.',
+    vi: 'Trợ lý cần bạn thực hiện một thao tác mà trang này chưa hỗ trợ.',
     zh: '助手的这个请求暂时无法在这里显示。',
     ja: 'アシスタントからのリクエストを、このページではまだ表示できません。',
     ru: 'Ассистент попросил то, что эта страница пока не умеет показать.',
@@ -1713,7 +2057,7 @@ export default {
   },
   chat_requested_actions: {
     en: 'Asked for your go-ahead',
-    vi: 'Đã xin ý kiến duyệt của bạn',
+    vi: 'Trợ lý đã gửi yêu cầu phê duyệt',
     zh: '请你确认',
     ja: '確認をお願いしました',
     ru: 'Попросил вашего одобрения',
@@ -1721,7 +2065,7 @@ export default {
   },
   chat_signal_devenv_failed: {
     en: 'Couldn\'t set up the preview environment. It\'ll be retried next time you open the project.',
-    vi: 'Chưa thiết lập được môi trường xem trước. Hệ thống sẽ thử lại vào lần tới bạn mở dự án.',
+    vi: 'Chưa thể tạo bản xem trước. Hệ thống sẽ thử lại khi bạn mở dự án lần tới.',
     zh: '预览环境没能准备好，下次打开项目时会自动重试。',
     ja: 'プレビュー環境を準備できませんでした。次にプロジェクトを開いたときに再試行します。',
     ru: 'Не удалось подготовить среду предпросмотра. Попробуем снова, когда вы в следующий раз откроете проект.',
@@ -1737,7 +2081,7 @@ export default {
   },
   chat_attachment_remove: {
     en: 'Remove',
-    vi: 'Xoá',
+    vi: 'Gỡ tệp',
     zh: '移除',
     ja: '削除',
     ru: 'Удалить',
@@ -1753,7 +2097,7 @@ export default {
   },
   chat_upload_failed: {
     en: 'Couldn\'t upload your files. Please try again.',
-    vi: 'Không tải lên được tệp. Vui lòng thử lại.',
+    vi: 'Không thể tải tệp lên. Vui lòng thử lại.',
     zh: '文件上传失败，请重试。',
     ja: 'ファイルをアップロードできませんでした。もう一度お試しください。',
     ru: 'Не удалось загрузить файлы. Попробуйте ещё раз.',
@@ -1761,7 +2105,7 @@ export default {
   },
   chat_error_UPLOAD_REJECTED: {
     en: 'Those files couldn\'t be uploaded ({{reason}}).',
-    vi: 'Không thể tải lên các tệp này ({{reason}}).',
+    vi: 'Không thể tải các tệp này lên ({{reason}}).',
     zh: '这些文件无法上传（{{reason}}）。',
     ja: 'ファイルをアップロードできませんでした（{{reason}}）。',
     ru: 'Эти файлы не удалось загрузить ({{reason}}).',
@@ -1769,7 +2113,7 @@ export default {
   },
   chat_error_INVALID_ATTACHMENT: {
     en: 'One of the attachments is no longer available. Remove it and try again.',
-    vi: 'Một tệp đính kèm không còn khả dụng. Hãy gỡ nó và thử lại.',
+    vi: 'Một trong các tệp đính kèm không còn khả dụng. Hãy gỡ tệp đó rồi thử lại.',
     zh: '有一个附件已失效，请移除后重试。',
     ja: '添付ファイルの 1 つが利用できなくなりました。削除してからもう一度お試しください。',
     ru: 'Одно из вложений больше недоступно. Удалите его и попробуйте снова.',
@@ -1777,7 +2121,7 @@ export default {
   },
   chat_tab_chat: {
     en: 'Chat',
-    vi: 'Chat',
+    vi: 'Trò chuyện',
     zh: '聊天',
     ja: 'チャット',
     ru: 'Чат',
@@ -1793,7 +2137,7 @@ export default {
   },
   new_project_title: {
     en: 'Start a new project',
-    vi: 'Bắt đầu dự án mới',
+    vi: 'Tạo dự án mới',
     zh: '开始新项目',
     ja: '新しいプロジェクトを始める',
     ru: 'Новый проект',
@@ -1801,7 +2145,7 @@ export default {
   },
   new_project_intro: {
     en: 'Tell us about the site you want. The more detail you give, the better the start. If you\'re not sure about something yet, leave it out; we\'ll work it out together in the chat.',
-    vi: 'Hãy kể cho chúng tôi về website bạn muốn. Càng chi tiết, khởi đầu càng thuận lợi. Điều gì chưa chắc thì cứ để trống, chúng ta sẽ cùng làm rõ trong lúc trò chuyện.',
+    vi: 'Hãy mô tả website bạn muốn tạo. Bạn càng chia sẻ cụ thể, Biveit càng dễ đề xuất phương án phù hợp. Bạn có thể bổ sung những chi tiết còn thiếu trong lúc trò chuyện.',
     zh: '说说你想要什么样的网站。细节越多，开局越好。还没想好的地方可以先空着，我们会在聊天里一起搞定。',
     ja: 'どんなサイトが欲しいか教えてください。詳しく書くほど、良いスタートが切れます。まだ決まっていないことは書かなくて大丈夫。チャットで一緒に考えましょう。',
     ru: 'Расскажите, какой сайт вы хотите. Чем больше деталей, тем лучше старт. Если в чём-то пока не уверены, просто пропустите: разберёмся вместе в чате.',
@@ -1817,7 +2161,7 @@ export default {
   },
   new_project_name_placeholder: {
     en: 'e.g. Saigon Bike Rentals',
-    vi: 'VD: Thuê xe đạp Sài Gòn',
+    vi: 'Ví dụ: Cho thuê xe đạp Sài Gòn',
     zh: '例如：Saigon Bike Rentals',
     ja: '例：Saigon Bike Rentals',
     ru: 'например, Saigon Bike Rentals',
@@ -1825,7 +2169,7 @@ export default {
   },
   new_project_description_label: {
     en: 'What is it about?',
-    vi: 'Dự án này nói về gì?',
+    vi: 'Bạn muốn tạo website như thế nào?',
     zh: '这个网站是做什么的？',
     ja: 'どんなサイトですか？',
     ru: 'О чём он?',
@@ -1833,7 +2177,7 @@ export default {
   },
   new_project_description_placeholder: {
     en: 'e.g. We rent out bikes by the day in Saigon. Customers should be able to see which bikes are available, book one for certain dates and leave a phone number so we can deliver it. We also want a page about our shop and our prices.',
-    vi: 'VD: Chúng tôi cho thuê xe đạp theo ngày ở Sài Gòn. Khách cần xem được xe nào còn trống, đặt xe cho những ngày cụ thể và để lại số điện thoại để chúng tôi giao xe. Chúng tôi cũng muốn có trang giới thiệu cửa hàng và bảng giá.',
+    vi: 'Ví dụ: Cửa hàng của tôi cho thuê xe đạp theo ngày tại Sài Gòn. Tôi muốn khách chọn ngày thuê, xem xe còn trống, đặt xe và để lại số điện thoại để nhận xe tận nơi. Website cũng cần có trang giới thiệu cửa hàng và bảng giá.',
     zh: '例如：我们在西贡按天出租自行车。顾客要能看到哪些车可以租，选好日期预订，并留下电话号码方便我们送车上门。我们还想要一个介绍店铺和价格的页面。',
     ja: '例：サイゴンで自転車の日貸しレンタルをしています。お客さんが空いている自転車を確認して、日付を選んで予約し、配達できるよう電話番号を残せるようにしたいです。お店と料金を紹介するページも欲しいです。',
     ru: 'Например: мы сдаём байки посуточно в Сайгоне. Клиенты должны видеть, какие байки свободны, бронировать на нужные даты и оставлять номер телефона, чтобы мы привезли байк. Ещё нужна страница о нашем магазине и ценах.',
@@ -1841,7 +2185,7 @@ export default {
   },
   new_project_description_plenty: {
     en: 'That\'s plenty to get started! Anything else can wait for the chat.',
-    vi: 'Vậy là đủ để bắt đầu rồi! Những gì còn lại cứ để dành cho phần trò chuyện nhé.',
+    vi: 'Đã đủ thông tin để bắt đầu. Bạn có thể bổ sung chi tiết khi trò chuyện với Biveit.',
     zh: '这些已经足够开始了！其他内容可以留到聊天里再说。',
     ja: 'これで始めるには十分です！ほかのことはチャットで話しましょう。',
     ru: 'Этого вполне достаточно для начала! Остальное можно обсудить в чате.',
@@ -1849,7 +2193,7 @@ export default {
   },
   new_project_description_help: {
     en: 'A couple of sentences is plenty: what your business does and what people should be able to do on the site. We\'ll ask about the rest.',
-    vi: 'Vài câu là đủ: bạn kinh doanh gì và mọi người có thể làm gì trên website. Phần còn lại chúng tôi sẽ hỏi sau.',
+    vi: 'Chỉ cần vài câu về sản phẩm hoặc dịch vụ của bạn và những việc khách có thể làm trên website. Biveit sẽ hỏi thêm nếu cần.',
     zh: '写几句话就够了：你做什么生意，访客能在网站上做什么。其余的我们会再问你。',
     ja: '数行で十分です。どんなビジネスか、サイトで何ができるようにしたいか。残りはあとでお聞きします。',
     ru: 'Пары предложений достаточно: чем вы занимаетесь и что люди смогут делать на сайте. Остальное мы спросим сами.',
@@ -1857,7 +2201,7 @@ export default {
   },
   new_project_kind_label: {
     en: 'What kind of site is it?',
-    vi: 'Bạn muốn làm loại website nào?',
+    vi: 'Bạn muốn tạo loại website nào?',
     zh: '是哪种网站？',
     ja: 'サイトの種類は？',
     ru: 'Что это за сайт?',
@@ -1865,7 +2209,7 @@ export default {
   },
   new_project_kind_help: {
     en: 'Pick any that fit, or type your own.',
-    vi: 'Chọn các loại phù hợp, hoặc tự nhập.',
+    vi: 'Chọn một hoặc nhiều loại phù hợp, hoặc nhập loại khác.',
     zh: '选择合适的类型，也可以自己填写。',
     ja: '当てはまるものを選ぶか、自由に入力してください。',
     ru: 'Выберите подходящие или впишите свой вариант.',
@@ -1881,7 +2225,7 @@ export default {
   },
   new_project_kind_landing_description: {
     en: 'One page that presents your business or idea and gets visitors to act.',
-    vi: 'Một trang giới thiệu doanh nghiệp hoặc ý tưởng của bạn và khuyến khích khách hành động.',
+    vi: 'Giới thiệu doanh nghiệp hoặc ý tưởng trên một trang và mời khách đăng ký, đặt hàng hoặc liên hệ.',
     zh: '用一个页面介绍你的业务或想法，并引导访客采取行动。',
     ja: '事業やアイデアを1ページで紹介し、訪問者の行動につなげます。',
     ru: 'Одна страница о вашем деле или идее, которая побуждает посетителей к действию.',
@@ -1897,7 +2241,7 @@ export default {
   },
   new_project_kind_blog_description: {
     en: 'Articles or news you post regularly, newest first.',
-    vi: 'Bài viết hoặc tin tức bạn đăng thường xuyên, bài mới nhất ở trên cùng.',
+    vi: 'Đăng bài viết hoặc tin tức thường xuyên. Bài mới nhất sẽ xuất hiện đầu trang.',
     zh: '定期发布的文章或新闻，最新的排在最前面。',
     ja: '定期的に投稿する記事やお知らせを、新しい順に並べます。',
     ru: 'Статьи или новости, которые вы публикуете регулярно, сначала самые новые.',
@@ -1905,7 +2249,7 @@ export default {
   },
   new_project_kind_portfolio: {
     en: 'Portfolio',
-    vi: 'Portfolio',
+    vi: 'Hồ sơ năng lực',
     zh: '作品集',
     ja: 'ポートフォリオ',
     ru: 'Портфолио',
@@ -1913,7 +2257,7 @@ export default {
   },
   new_project_kind_portfolio_description: {
     en: 'A showcase of your work, such as projects, photos or designs.',
-    vi: 'Nơi trưng bày sản phẩm của bạn, như dự án, ảnh hoặc thiết kế.',
+    vi: 'Giới thiệu các dự án, bộ ảnh hoặc thiết kế tiêu biểu của bạn.',
     zh: '展示你的作品，例如项目、照片或设计。',
     ja: 'プロジェクト、写真、デザインなどの作品を紹介します。',
     ru: 'Витрина ваших работ: проекты, фотографии или дизайн.',
@@ -1929,7 +2273,7 @@ export default {
   },
   new_project_kind_web_app_description: {
     en: 'A tool people sign in to and use, like a booking system or a dashboard.',
-    vi: 'Công cụ để mọi người đăng nhập và sử dụng, như hệ thống đặt lịch hoặc trang quản lý.',
+    vi: 'Cho phép người dùng đăng nhập để đặt lịch, quản lý công việc hoặc sử dụng các công cụ khác.',
     zh: '供用户登录使用的工具，例如预约系统或管理后台。',
     ja: '予約システムや管理画面など、ログインして使うツールです。',
     ru: 'Инструмент, в который входят и работают, например система бронирования или панель управления.',
@@ -1937,7 +2281,7 @@ export default {
   },
   new_project_kind_other_placeholder: {
     en: 'Something else? Type it here',
-    vi: 'Loại khác? Nhập tại đây',
+    vi: 'Nhập loại website khác',
     zh: '其他类型？写在这里',
     ja: 'その他の場合はここに入力',
     ru: 'Что-то другое? Напишите здесь',
@@ -1945,7 +2289,7 @@ export default {
   },
   new_project_required: {
     en: 'Please fill this in',
-    vi: 'Vui lòng điền mục này',
+    vi: 'Vui lòng điền thông tin này.',
     zh: '请填写此项',
     ja: '入力してください',
     ru: 'Заполните это поле',
@@ -1985,7 +2329,7 @@ export default {
   },
   launch_nudge_cta: {
     en: 'Open Deploy',
-    vi: 'Mở Xuất bản',
+    vi: 'Mở mục Xuất bản',
     zh: '打开发布',
     ja: '公開を開く',
     ru: 'Открыть публикацию',
@@ -2001,7 +2345,7 @@ export default {
   },
   chat_handover_hint: {
     en: 'We wrote this for the AI agent. Press Enter to send it, or edit it first.',
-    vi: 'Chúng tôi đã soạn sẵn tin nhắn này cho AI. Nhấn Enter để gửi, hoặc sửa lại trước.',
+    vi: 'Biveit đã soạn sẵn tin nhắn cho trợ lý AI. Bạn có thể chỉnh sửa trước khi nhấn Enter để gửi.',
     zh: '我们为 AI 助手写好了这条消息。按 Enter 发送，或先修改一下。',
     ja: 'AI アシスタントへのメッセージを用意しました。Enter で送信、または先に編集してください。',
     ru: 'Мы подготовили это сообщение для ИИ-ассистента. Нажмите Enter, чтобы отправить, или сначала отредактируйте.',
@@ -2009,7 +2353,7 @@ export default {
   },
   deploy_showcase_live: {
     en: 'Live',
-    vi: 'Đang chạy',
+    vi: 'Đang hoạt động',
     zh: '已上线',
     ja: '公開中',
     ru: 'В сети',
@@ -2017,7 +2361,7 @@ export default {
   },
   deploy_steps_title: {
     en: 'What happens next',
-    vi: 'Tiếp theo sẽ thế nào',
+    vi: 'Các bước tiếp theo',
     zh: '接下来会怎样',
     ja: 'このあとの流れ',
     ru: 'Что будет дальше',
@@ -2025,7 +2369,7 @@ export default {
   },
   deploy_step_address_title: {
     en: 'Pick an address',
-    vi: 'Chọn địa chỉ',
+    vi: 'Chọn tên miền',
     zh: '选一个网址',
     ja: 'アドレスを選ぶ',
     ru: 'Выберите адрес',
@@ -2033,7 +2377,7 @@ export default {
   },
   deploy_step_address_body: {
     en: 'A new domain, or one you own',
-    vi: 'Tên miền mới, hoặc tên miền bạn đã có',
+    vi: 'Đăng ký tên miền mới hoặc dùng tên miền bạn đã có',
     zh: '新域名，或你已有的域名',
     ja: '新しいドメインか、お持ちのもの',
     ru: 'Новый домен или ваш собственный',
@@ -2041,7 +2385,7 @@ export default {
   },
   deploy_step_online_title: {
     en: 'We put it online',
-    vi: 'Chúng tôi đưa lên mạng',
+    vi: 'Biveit xuất bản website',
     zh: '我们帮你上线',
     ja: '私たちが公開',
     ru: 'Мы публикуем сайт',
@@ -2049,7 +2393,7 @@ export default {
   },
   deploy_step_online_body: {
     en: 'Hosting set up and kept running',
-    vi: 'Lưu trữ được thiết lập và duy trì',
+    vi: 'Biveit thiết lập và duy trì dịch vụ lưu trữ',
     zh: '托管已配置，并持续运行',
     ja: 'ホスティングの設定も運用も',
     ru: 'Хостинг настроен и работает',
@@ -2065,7 +2409,7 @@ export default {
   },
   deploy_step_improve_body: {
     en: 'Ask the AI for changes anytime',
-    vi: 'Nhờ AI chỉnh sửa bất cứ lúc nào',
+    vi: 'Yêu cầu trợ lý AI chỉnh sửa bất cứ lúc nào',
     zh: '随时让 AI 帮你修改',
     ja: 'いつでも AI に変更を依頼',
     ru: 'Просите ИИ о правках в любое время',
@@ -2089,7 +2433,7 @@ export default {
   },
   deploy_ready_title: {
     en: 'Your site is ready!',
-    vi: 'Trang web của bạn đã sẵn sàng!',
+    vi: 'Website của bạn đã sẵn sàng!',
     zh: '你的网站已经准备好了！',
     ja: 'サイトの準備ができました！',
     ru: 'Ваш сайт готов!',
@@ -2097,19 +2441,19 @@ export default {
   },
   deploy_title: {
     en: 'Put your site online',
-    vi: 'Đưa trang web lên mạng',
+    vi: 'Xuất bản website',
     zh: '让你的网站上线',
     ja: 'サイトを公開しましょう',
     ru: 'Опубликуйте сайт',
     ko: '사이트를 온라인에 올리세요',
   },
   deploy_body: {
-    en: 'Take your site\'s code, or let us put it online for you. You can keep asking for changes afterwards.',
-    vi: 'Nhận mã nguồn website, hoặc để chúng tôi đưa nó lên mạng giúp bạn. Sau đó bạn vẫn có thể tiếp tục yêu cầu chỉnh sửa.',
-    zh: '拿走网站代码，或者让我们帮你上线。之后你还可以随时提出修改。',
-    ja: 'サイトのコードを受け取るか、公開を私たちにお任せください。その後も変更をお願いできます。',
-    ru: 'Заберите код сайта или доверьте запуск нам. Просить изменения можно и после.',
-    ko: '사이트 코드를 받아 가거나, 저희가 온라인에 올려 드릴게요. 그 뒤에도 계속 수정을 요청할 수 있어요.',
+    en: 'Pay for your design, then take the code or let us put it online for you. You can keep asking for changes afterwards.',
+    vi: 'Sau khi thanh toán phí thiết kế, bạn có thể tải mã nguồn về hoặc chọn gói lưu trữ để Biveit xuất bản website. Bạn vẫn có thể yêu cầu chỉnh sửa sau đó.',
+    zh: '支付设计费后，可以获取代码，也可以由我们帮你上线。之后仍可继续提出修改。',
+    ja: 'デザイン料金をお支払いのうえ、コードを受け取るか、公開をお任せください。その後も変更を依頼できます。',
+    ru: 'Оплатите дизайн, а затем заберите код или доверьте размещение нам. После этого можно и дальше просить об изменениях.',
+    ko: '디자인 비용을 결제한 뒤 코드를 받거나 온라인 공개를 맡기세요. 이후에도 계속 변경을 요청할 수 있어요.',
   },
   preview_back: {
     en: 'Back',
@@ -2121,7 +2465,7 @@ export default {
   },
   preview_forward: {
     en: 'Forward',
-    vi: 'Tiến',
+    vi: 'Đi tới',
     zh: '前进',
     ja: '進む',
     ru: 'Вперёд',
@@ -2185,7 +2529,7 @@ export default {
   },
   preview_down_title: {
     en: 'The preview isn\'t running',
-    vi: 'Bản xem trước hiện không hoạt động',
+    vi: 'Bản xem trước tạm thời không khả dụng',
     zh: '预览没有运行',
     ja: 'プレビューが動いていません',
     ru: 'Предпросмотр не запущен',
@@ -2193,7 +2537,7 @@ export default {
   },
   preview_down_body: {
     en: 'Ask the agent in the chat to get it running again.',
-    vi: 'Hãy nhắn trợ lý trong khung chat để khởi động lại.',
+    vi: 'Hãy nhắn cho trợ lý để khởi động lại bản xem trước.',
     zh: '在聊天里让 AI 重新启动它就好。',
     ja: 'チャットで AI に頼めば、また動かしてくれます。',
     ru: 'Попросите агента в чате запустить его снова.',
@@ -2201,7 +2545,7 @@ export default {
   },
   preview_building_phrase_building: {
     en: 'Building…',
-    vi: 'Đang xây…',
+    vi: 'Đang tạo website…',
     zh: '搭建中…',
     ja: '構築中…',
     ru: 'Строим…',
@@ -2209,7 +2553,7 @@ export default {
   },
   preview_building_phrase_tinkering: {
     en: 'Tinkering…',
-    vi: 'Đang mày mò…',
+    vi: 'Đang tinh chỉnh giao diện…',
     zh: '捣鼓中…',
     ja: 'いじくり中…',
     ru: 'Мастерим…',
@@ -2217,7 +2561,7 @@ export default {
   },
   preview_building_phrase_shenaniganing: {
     en: 'Shenaniganing…',
-    vi: 'Đang bày trò…',
+    vi: 'Đang thử các cách trình bày…',
     zh: '搞点小花样…',
     ja: 'ちょっとした仕掛け中…',
     ru: 'Хулиганим…',
@@ -2225,7 +2569,7 @@ export default {
   },
   preview_building_phrase_brewing: {
     en: 'Brewing…',
-    vi: 'Đang ủ men…',
+    vi: 'Đang chuẩn bị nội dung…',
     zh: '酝酿中…',
     ja: 'じっくり醸造中…',
     ru: 'Завариваем…',
@@ -2233,7 +2577,7 @@ export default {
   },
   preview_building_phrase_assembling: {
     en: 'Assembling…',
-    vi: 'Đang lắp ráp…',
+    vi: 'Đang ghép các phần của trang…',
     zh: '组装中…',
     ja: '組み立て中…',
     ru: 'Собираем…',
@@ -2241,7 +2585,7 @@ export default {
   },
   preview_building_phrase_conjuring: {
     en: 'Conjuring…',
-    vi: 'Đang phù phép…',
+    vi: 'Đang tạo bản xem trước…',
     zh: '施展魔法…',
     ja: '魔法をかけ中…',
     ru: 'Колдуем…',
@@ -2249,7 +2593,7 @@ export default {
   },
   preview_building_phrase_polishing: {
     en: 'Polishing…',
-    vi: 'Đang đánh bóng…',
+    vi: 'Đang hoàn thiện giao diện…',
     zh: '打磨中…',
     ja: '磨き上げ中…',
     ru: 'Шлифуем…',
@@ -2257,7 +2601,7 @@ export default {
   },
   preview_building_phrase_whisking: {
     en: 'Whisking…',
-    vi: 'Đang đánh bông…',
+    vi: 'Đang chỉnh kiểu chữ…',
     zh: '搅拌中…',
     ja: '泡立て中…',
     ru: 'Взбиваем…',
@@ -2265,7 +2609,7 @@ export default {
   },
   preview_building_phrase_simmering: {
     en: 'Simmering…',
-    vi: 'Đang hầm liu riu…',
+    vi: 'Đang rà soát bố cục…',
     zh: '小火慢炖…',
     ja: 'コトコト煮込み中…',
     ru: 'Томим на огне…',
@@ -2273,7 +2617,7 @@ export default {
   },
   preview_building_phrase_kneading: {
     en: 'Kneading…',
-    vi: 'Đang nhào bột…',
+    vi: 'Đang sắp xếp nội dung…',
     zh: '揉面中…',
     ja: '生地をこね中…',
     ru: 'Месим тесто…',
@@ -2281,7 +2625,7 @@ export default {
   },
   preview_building_phrase_sprinkling: {
     en: 'Sprinkling magic…',
-    vi: 'Đang rắc phép màu…',
+    vi: 'Đang thêm các chi tiết…',
     zh: '撒点魔法…',
     ja: '魔法をひとふり…',
     ru: 'Посыпаем волшебством…',
@@ -2289,7 +2633,7 @@ export default {
   },
   preview_building_phrase_nudging: {
     en: 'Nudging buttons…',
-    vi: 'Đang chỉnh nút bấm…',
+    vi: 'Đang chỉnh các nút bấm…',
     zh: '调调按钮…',
     ja: 'ボタンを微調整中…',
     ru: 'Двигаем кнопки…',
@@ -2297,7 +2641,7 @@ export default {
   },
   preview_building_phrase_seasoning: {
     en: 'Seasoning to taste…',
-    vi: 'Đang nêm nếm…',
+    vi: 'Đang tinh chỉnh màu sắc…',
     zh: '调味中…',
     ja: '味をととのえ中…',
     ru: 'Солим по вкусу…',
@@ -2305,7 +2649,7 @@ export default {
   },
   preview_building_phrase_aligning: {
     en: 'Aligning all the things…',
-    vi: 'Đang căn chỉnh mọi thứ…',
+    vi: 'Đang căn chỉnh bố cục…',
     zh: '对齐一切…',
     ja: 'あれこれ整列中…',
     ru: 'Выравниваем всё подряд…',
@@ -2313,7 +2657,7 @@ export default {
   },
   preview_building_phrase_hammering: {
     en: 'Hammering…',
-    vi: 'Đang đóng đinh…',
+    vi: 'Đang hoàn thiện từng trang…',
     zh: '敲敲打打…',
     ja: 'トンカン中…',
     ru: 'Забиваем гвозди…',
@@ -2321,7 +2665,7 @@ export default {
   },
   preview_building_phrase_stirring: {
     en: 'Stirring the pot…',
-    vi: 'Đang khuấy nồi…',
+    vi: 'Đang điều chỉnh khoảng cách…',
     zh: '搅一搅锅…',
     ja: '鍋をかき混ぜ中…',
     ru: 'Помешиваем…',
@@ -2329,7 +2673,7 @@ export default {
   },
   preview_building_phrase_mixing: {
     en: 'Mixing colors…',
-    vi: 'Đang pha màu…',
+    vi: 'Đang phối màu…',
     zh: '调色中…',
     ja: '色を調合中…',
     ru: 'Смешиваем цвета…',
@@ -2337,7 +2681,7 @@ export default {
   },
   preview_building_phrase_plumbing: {
     en: 'Plumbing…',
-    vi: 'Đang lắp đường ống…',
+    vi: 'Đang kết nối các tính năng…',
     zh: '接水管…',
     ja: '配管工事中…',
     ru: 'Прокладываем трубы…',
@@ -2345,7 +2689,7 @@ export default {
   },
   preview_building_phrase_doodling: {
     en: 'Doodling…',
-    vi: 'Đang vẽ vời…',
+    vi: 'Đang phác thảo giao diện…',
     zh: '涂涂画画…',
     ja: '落書き中…',
     ru: 'Рисуем…',
@@ -2353,7 +2697,7 @@ export default {
   },
   preview_building_phrase_cooking: {
     en: 'Cooking…',
-    vi: 'Đang nấu…',
+    vi: 'Đang chuẩn bị bản xem trước…',
     zh: '烹饪中…',
     ja: '調理中…',
     ru: 'Готовим…',
@@ -2369,7 +2713,7 @@ export default {
   },
   artifact_desc_erd: {
     en: 'The information your site keeps (like orders or products) and how it all connects.',
-    vi: 'Những thông tin website lưu trữ (như đơn hàng, sản phẩm) và cách chúng liên kết với nhau.',
+    vi: 'Các loại dữ liệu website lưu trữ, chẳng hạn như đơn hàng và sản phẩm, cùng mối liên hệ giữa chúng.',
     zh: '网站要保存的信息（比如订单、商品）以及它们之间的关系。',
     ja: 'サイトで管理する情報（注文や商品など）と、そのつながり。',
     ru: 'Какие данные хранит сайт (например, заказы или товары) и как они связаны.',
@@ -2377,7 +2721,7 @@ export default {
   },
   artifact_desc_flows: {
     en: 'Step by step, what your visitors (and you) do on the site.',
-    vi: 'Từng bước khách truy cập (và bạn) sẽ làm gì trên website.',
+    vi: 'Các bước bạn và khách truy cập thực hiện trên website.',
     zh: '一步步说明访客（和你）在网站上会做什么。',
     ja: '訪問者（とあなた）がサイトで行うことを、ステップごとに。',
     ru: 'Шаг за шагом: что посетители (и вы) делают на сайте.',
@@ -2385,7 +2729,7 @@ export default {
   },
   artifact_desc_pages: {
     en: 'Every page of your site and what\'s on it.',
-    vi: 'Tất cả các trang của website và nội dung trên từng trang.',
+    vi: 'Danh sách các trang và nội dung của từng trang.',
     zh: '网站的每个页面以及页面上的内容。',
     ja: 'サイトの全ページと、それぞれの内容。',
     ru: 'Все страницы сайта и что на каждой из них.',
@@ -2393,7 +2737,7 @@ export default {
   },
   chat_attachment_limit_one: {
     en: 'You can attach up to {{count}} file per message.',
-    vi: 'Mỗi tin nhắn chỉ được đính kèm tối đa {{count}} tệp.',
+    vi: 'Bạn có thể đính kèm tối đa {{count}} tệp trong mỗi tin nhắn.',
     zh: '每条消息最多可添加 {{count}} 个文件。',
     ja: '1 回のメッセージに添付できるファイルは {{count}} 件までです。',
     ru: 'Максимум {{count}} файл в одном сообщении.',
@@ -2401,7 +2745,7 @@ export default {
   },
   chat_attachment_limit_other: {
     en: 'You can attach up to {{count}} files per message.',
-    vi: 'Mỗi tin nhắn chỉ được đính kèm tối đa {{count}} tệp.',
+    vi: 'Bạn có thể đính kèm tối đa {{count}} tệp trong mỗi tin nhắn.',
     zh: '每条消息最多可添加 {{count}} 个文件。',
     ja: '1 回のメッセージに添付できるファイルは {{count}} 件までです。',
     ru: 'Максимум {{count}} файла в одном сообщении.',
@@ -2409,7 +2753,7 @@ export default {
   },
   chat_attachment_too_large: {
     en: 'Files must be {{limit}} or smaller. Left out: {{names}}',
-    vi: 'Mỗi tệp tối đa {{limit}}. Đã bỏ qua: {{names}}',
+    vi: 'Dung lượng tối đa cho mỗi tệp là {{limit}}. Các tệp đã bỏ qua: {{names}}',
     zh: '文件不能超过 {{limit}}。未添加：{{names}}',
     ja: 'ファイルは {{limit}} 以下にしてください。追加されなかったファイル：{{names}}',
     ru: 'Размер файла не должен превышать {{limit}}. Не добавлены: {{names}}',
@@ -2425,7 +2769,7 @@ export default {
   },
   chat_load_older_failed: {
     en: 'Couldn\'t load earlier messages.',
-    vi: 'Không tải được tin nhắn cũ hơn.',
+    vi: 'Không tải được các tin nhắn trước đó.',
     zh: '无法加载更早的消息。',
     ja: '以前のメッセージを読み込めませんでした。',
     ru: 'Не удалось загрузить предыдущие сообщения.',
@@ -2449,19 +2793,19 @@ export default {
   },
   landing_nav_start: {
     en: 'Start building',
-    vi: 'Bắt đầu ngay',
+    vi: 'Tạo website',
     zh: '开始搭建',
     ja: '作ってみる',
     ru: 'Начать',
     ko: '만들기 시작',
   },
-  landing_footer_rights: {
-    en: '© {{year}} {{appName}}. Made for doers, not coders.',
-    vi: '© {{year}} {{appName}}. Dành cho người làm kinh doanh, không cần biết code.',
-    zh: '© {{year}} {{appName}}。为实干家打造，而不是程序员。',
-    ja: '© {{year}} {{appName}}. コードを書く人ではなく、行動する人のために。',
-    ru: '© {{year}} {{appName}}. Для тех, кто делает, а не кодит.',
-    ko: '© {{year}} {{appName}}. 코더가 아닌, 실행하는 사람들을 위해.',
+  landing_footer_tagline: {
+    en: 'Made for doers, not coders.',
+    vi: 'Tự tạo website mà không cần biết lập trình.',
+    zh: '为实干家打造，而不是程序员。',
+    ja: 'コードを書く人ではなく、行動する人のために。',
+    ru: 'Для тех, кто делает, а не кодит.',
+    ko: '코더가 아닌, 실행하는 사람들을 위해.',
   },
   landing_footer_privacy: {
     en: 'Privacy policy',
@@ -2481,7 +2825,7 @@ export default {
   },
   help_title: {
     en: 'Biveit help',
-    vi: 'Trợ giúp Biveit',
+    vi: 'Trung tâm trợ giúp Biveit',
     zh: 'Biveit 帮助',
     ja: 'Biveit ヘルプ',
     ru: 'Помощь по Biveit',
@@ -2489,7 +2833,7 @@ export default {
   },
   help_subtitle: {
     en: 'Quick answers about using Biveit',
-    vi: 'Giải đáp nhanh về cách dùng Biveit',
+    vi: 'Hướng dẫn sử dụng Biveit',
     zh: '关于使用 Biveit 的快速解答',
     ja: 'Biveit の使い方をすぐに解決',
     ru: 'Быстрые ответы о работе с Biveit',
@@ -2497,7 +2841,7 @@ export default {
   },
   help_greeting: {
     en: 'Hi! I can help you find your way around Biveit. Ask me anything, or pick a topic below.',
-    vi: 'Xin chào! Mình có thể giúp bạn làm quen với Biveit. Bạn cứ hỏi, hoặc chọn một chủ đề bên dưới nhé.',
+    vi: 'Chào bạn! Bạn muốn tìm hiểu tính năng nào của Biveit? Hãy đặt câu hỏi hoặc chọn một chủ đề bên dưới.',
     zh: '你好！我可以帮你熟悉 Biveit。有什么问题尽管问，或者从下面选一个主题。',
     ja: 'こんにちは！Biveit の使い方をご案内します。気軽に質問するか、下のトピックから選んでください。',
     ru: 'Привет! Я помогу вам разобраться в Biveit. Задайте любой вопрос или выберите тему ниже.',
@@ -2505,7 +2849,7 @@ export default {
   },
   help_placeholder: {
     en: 'Ask how to do something…',
-    vi: 'Hỏi cách làm một việc gì đó…',
+    vi: 'Nhập câu hỏi về cách dùng Biveit…',
     zh: '问问怎么做某件事…',
     ja: 'やりたいことの方法を聞いてみましょう…',
     ru: 'Спросите, как что-то сделать…',
@@ -2521,7 +2865,7 @@ export default {
   },
   help_no_match: {
     en: 'I\'m not sure about that one yet. These are the things I can help with:',
-    vi: 'Câu này mình chưa trả lời được. Đây là những chủ đề mình có thể giúp:',
+    vi: 'Mình chưa có câu trả lời cho câu hỏi này. Bạn có thể chọn một trong các chủ đề dưới đây.',
     zh: '这个问题我暂时还答不上来。我能帮忙的有这些：',
     ja: 'その質問にはまだお答えできません。お手伝いできるのはこちらです：',
     ru: 'На этот вопрос я пока не знаю ответа. Вот с чем я могу помочь:',
@@ -2537,7 +2881,7 @@ export default {
   },
   help_project_hint: {
     en: 'For questions about your own site, ask the assistant in your project\'s chat.',
-    vi: 'Với câu hỏi về website của riêng bạn, hãy hỏi trợ lý trong khung chat của dự án.',
+    vi: 'Nếu cần hỗ trợ về website đang làm, hãy nhắn cho trợ lý trong dự án đó.',
     zh: '关于你自己网站的问题，请在项目的聊天里问助手。',
     ja: 'ご自身のサイトについての質問は、プロジェクトのチャットでアシスタントに聞いてください。',
     ru: 'С вопросами о вашем сайте обращайтесь к ассистенту в чате проекта.',
@@ -2545,7 +2889,7 @@ export default {
   },
   help_human: {
     en: 'Need a human? You can always contact us at <email>{{email}}</email>.',
-    vi: 'Cần người hỗ trợ? Bạn luôn có thể liên hệ chúng tôi qua <email>{{email}}</email>.',
+    vi: 'Để liên hệ với nhân viên hỗ trợ, hãy gửi email đến <email>{{email}}</email>.',
     zh: '需要真人帮忙？随时可以通过 <email>{{email}}</email> 联系我们。',
     ja: '人に相談したいときは、いつでも <email>{{email}}</email> までご連絡ください。',
     ru: 'Нужен живой человек? Пишите нам на <email>{{email}}</email> в любое время.',
@@ -2553,7 +2897,7 @@ export default {
   },
   help_human_no_match: {
     en: 'Rather talk to a person? You can always contact us at <email>{{email}}</email>, and we\'ll help you out.',
-    vi: 'Muốn trao đổi với người thật? Bạn luôn có thể liên hệ chúng tôi qua <email>{{email}}</email>, chúng tôi sẽ giúp bạn.',
+    vi: 'Bạn muốn trao đổi trực tiếp với nhân viên hỗ trợ? Hãy gửi email đến <email>{{email}}</email>.',
     zh: '想和真人聊聊？随时可以通过 <email>{{email}}</email> 联系我们，我们会帮你解决。',
     ja: '人に相談したいときは、いつでも <email>{{email}}</email> までご連絡ください。私たちがお手伝いします。',
     ru: 'Хотите поговорить с человеком? Пишите нам на <email>{{email}}</email> в любое время — мы поможем.',
@@ -2561,7 +2905,7 @@ export default {
   },
   help_q_start: {
     en: 'How do I start a new website?',
-    vi: 'Làm sao để bắt đầu một website mới?',
+    vi: 'Làm thế nào để tạo website mới?',
     zh: '怎么开始做一个新网站？',
     ja: '新しいサイトはどうやって作り始めますか？',
     ru: 'Как начать новый сайт?',
@@ -2569,7 +2913,7 @@ export default {
   },
   help_a_start: {
     en: 'Open Projects and press “New project”. Give it a name and a sentence or two about your business. Biveit takes it from there in the chat.',
-    vi: 'Vào mục Dự án và bấm “Dự án mới”. Đặt tên và viết vài câu về việc kinh doanh của bạn. Phần còn lại Biveit sẽ cùng bạn làm trong khung chat.',
+    vi: 'Trong mục Dự án, chọn “Dự án mới”. Đặt tên cho dự án và giới thiệu ngắn gọn về sản phẩm hoặc dịch vụ của bạn. Biveit sẽ hướng dẫn bạn các bước tiếp theo trong khung trò chuyện.',
     zh: '打开“项目”，点击“新建项目”。起个名字，再用一两句话介绍你的生意。接下来 Biveit 会在聊天里和你一起完成。',
     ja: '「プロジェクト」を開いて「新規プロジェクト」を押します。名前と、お店やビジネスについて一言二言を書いてください。あとは Biveit がチャットで進めます。',
     ru: 'Откройте «Проекты» и нажмите «Новый проект». Дайте ему название и расскажите о своём деле в паре предложений. Дальше Biveit всё сделает вместе с вами в чате.',
@@ -2577,7 +2921,7 @@ export default {
   },
   help_q_questions: {
     en: 'Why does Biveit ask so many questions?',
-    vi: 'Sao Biveit hỏi nhiều câu thế?',
+    vi: 'Vì sao Biveit cần hỏi nhiều câu?',
     zh: '为什么 Biveit 要问这么多问题？',
     ja: 'Biveit はなぜこんなに質問するのですか？',
     ru: 'Почему Biveit задаёт так много вопросов?',
@@ -2585,7 +2929,7 @@ export default {
   },
   help_a_questions: {
     en: 'The more Biveit understands your business, the closer your site gets to what you picture. When you see “Pick as many as you like”, you can choose several answers. “Previous question” takes you back, and “Skip questions & build now” lets Biveit decide the rest.',
-    vi: 'Biveit càng hiểu việc kinh doanh của bạn thì website càng giống điều bạn hình dung. Khi thấy “Chọn bao nhiêu tùy thích”, bạn có thể chọn nhiều đáp án. “Câu hỏi trước” giúp bạn quay lại, còn “Bỏ qua câu hỏi & làm luôn” để Biveit tự quyết phần còn lại.',
+    vi: 'Biveit dựa vào câu trả lời để thiết kế website sát với nhu cầu của bạn. Một số câu hỏi cho phép bạn chọn nhiều phương án. Chọn “Câu hỏi trước” để sửa câu trả lời hoặc “Bỏ qua và tạo website” để Biveit tự chọn những phương án còn lại.',
     zh: 'Biveit 越了解你的生意，网站就越接近你心里想的样子。看到“可以多选”时，你可以选好几个答案。“上一个问题”可以返回，“跳过问题，直接开始”则让 Biveit 来决定剩下的部分。',
     ja: 'Biveit があなたのビジネスを理解するほど、サイトはイメージに近づきます。「いくつでも選べます」と表示されたら、複数の答えを選べます。「前の質問」で戻ることができ、「質問を飛ばして作り始める」を押すと残りは Biveit が決めます。',
     ru: 'Чем лучше Biveit понимает ваше дело, тем ближе сайт к тому, что вы себе представляете. Если видите «Можно выбрать несколько», отметьте сразу несколько ответов. «Предыдущий вопрос» вернёт вас назад, а «Пропустить вопросы и начать» оставит остальное на усмотрение Biveit.',
@@ -2593,7 +2937,7 @@ export default {
   },
   help_q_siteplan: {
     en: 'What is the Site plan tab?',
-    vi: 'Tab Bản kế hoạch là gì?',
+    vi: 'Mục Bản kế hoạch dùng để làm gì?',
     zh: '“网站规划”标签页是什么？',
     ja: '「サイト設計書」タブとは何ですか？',
     ru: 'Что такое вкладка «План сайта»?',
@@ -2601,7 +2945,7 @@ export default {
   },
   help_a_siteplan: {
     en: 'It\'s the plan Biveit writes from your answers: the information your site keeps, how people use it, and every page. Your site is built from it, so it\'s worth a quick look.',
-    vi: 'Đó là kế hoạch Biveit soạn từ câu trả lời của bạn: website lưu những thông tin gì, mọi người dùng nó ra sao, và từng trang có gì. Website được xây theo kế hoạch này, nên bạn hãy xem qua nhé.',
+    vi: 'Dựa trên câu trả lời của bạn, Biveit đề xuất nội dung từng trang, dữ liệu cần lưu và cách người dùng tương tác với website. Hãy xem lại kế hoạch này trước khi Biveit bắt đầu tạo website.',
     zh: '这是 Biveit 根据你的回答写出的规划：网站要保存哪些信息、大家怎么使用它，以及每一个页面。你的网站就是按它来搭建的，所以值得花点时间看一看。',
     ja: 'あなたの回答をもとに Biveit が作る設計書です。サイトに保存する情報、使われ方、すべてのページがまとめられています。サイトはこれをもとに作られるので、ざっと目を通しておくのがおすすめです。',
     ru: 'Это план, который Biveit составляет по вашим ответам: какую информацию хранит сайт, как им пользуются люди и какие на нём страницы. Сайт строится по этому плану, так что стоит его быстро просмотреть.',
@@ -2609,7 +2953,7 @@ export default {
   },
   help_q_preview: {
     en: 'How do I see my site?',
-    vi: 'Làm sao để xem website của mình?',
+    vi: 'Làm thế nào để xem trước website?',
     zh: '怎么查看我的网站？',
     ja: '自分のサイトはどうやって見られますか？',
     ru: 'Как посмотреть мой сайт?',
@@ -2617,7 +2961,7 @@ export default {
   },
   help_a_preview: {
     en: 'Once Biveit starts building, a Preview appears next to the chat (or as a tab on small screens). Switch between computer and phone views and click around like a real visitor.',
-    vi: 'Khi Biveit bắt đầu xây dựng, phần Xem trước sẽ hiện bên cạnh khung chat (hoặc thành một tab trên màn hình nhỏ). Bạn có thể chuyển giữa giao diện máy tính và điện thoại, bấm thử như một khách truy cập thật.',
+    vi: 'Khi Biveit bắt đầu tạo website, bản xem trước sẽ xuất hiện bên cạnh khung trò chuyện. Trên màn hình nhỏ, hãy mở thẻ Xem trước. Bạn có thể chuyển giữa chế độ máy tính và điện thoại để dùng thử website như một khách truy cập.',
     zh: 'Biveit 开始搭建后，聊天旁边会出现“预览”（小屏幕上会以标签页形式出现）。你可以在电脑和手机视图之间切换，像真实访客一样随便点点看。',
     ja: 'Biveit が作り始めると、チャットの横に「プレビュー」が表示されます（小さい画面ではタブになります）。パソコン表示とスマホ表示を切り替えて、実際の訪問者のように自由にクリックしてみてください。',
     ru: 'Как только Biveit начнёт работу, рядом с чатом появится «Просмотр» (на маленьких экранах это отдельная вкладка). Переключайтесь между видом для компьютера и телефона и кликайте, как настоящий посетитель.',
@@ -2625,7 +2969,7 @@ export default {
   },
   help_q_changes: {
     en: 'How do I change something on my site?',
-    vi: 'Làm sao để sửa một thứ trên website?',
+    vi: 'Tôi có thể chỉnh sửa website bằng cách nào?',
     zh: '怎么修改网站上的内容？',
     ja: 'サイトの一部を変えるにはどうすればいいですか？',
     ru: 'Как что-то изменить на сайте?',
@@ -2633,7 +2977,7 @@ export default {
   },
   help_a_changes: {
     en: 'Just tell Biveit in your project\'s chat, for example “make the header green” or “add a page for prices”. You\'ll see the change in the preview.',
-    vi: 'Bạn chỉ cần nhắn cho Biveit trong khung chat của dự án, ví dụ “đổi phần đầu trang sang màu xanh lá” hoặc “thêm trang bảng giá”. Thay đổi sẽ hiện ngay trong phần xem trước.',
+    vi: 'Trong dự án, hãy nhắn cho Biveit điều bạn muốn sửa, chẳng hạn “Đổi phần đầu trang sang màu xanh lá” hoặc “Thêm trang bảng giá”. Bạn sẽ thấy thay đổi ngay trong bản xem trước.',
     zh: '直接在项目的聊天里告诉 Biveit 就行，比如“把页头改成绿色”或“加一个价格页面”。修改会显示在预览里。',
     ja: 'プロジェクトのチャットで Biveit に伝えるだけです。たとえば「ヘッダーを緑にして」や「料金ページを追加して」のように。変更はプレビューで確認できます。',
     ru: 'Просто напишите Biveit в чате проекта, например «сделай шапку зелёной» или «добавь страницу с ценами». Изменения сразу появятся в «Просмотре».',
@@ -2641,7 +2985,7 @@ export default {
   },
   help_q_stuck: {
     en: 'The assistant isn\'t responding',
-    vi: 'Trợ lý không phản hồi',
+    vi: 'Tôi cần làm gì khi trợ lý không phản hồi?',
     zh: '助手没有回应',
     ja: 'アシスタントが応答しません',
     ru: 'Ассистент не отвечает',
@@ -2649,7 +2993,7 @@ export default {
   },
   help_a_stuck: {
     en: 'If a message didn\'t get through, press “Try again” above the message box. Still stuck? Refresh the page. Your chat is saved, nothing gets lost.',
-    vi: 'Nếu tin nhắn chưa được gửi đi, hãy bấm “Thử lại” phía trên ô nhập tin nhắn. Vẫn chưa được? Hãy tải lại trang. Cuộc trò chuyện đã được lưu, không mất gì đâu.',
+    vi: 'Nếu tin nhắn chưa gửi được, hãy chọn “Thử lại” phía trên ô nhập tin nhắn. Nếu vẫn chưa được, hãy tải lại trang. Nội dung cuộc trò chuyện đã được lưu.',
     zh: '如果消息没发出去，点一下输入框上方的“重试”。还是不行？刷新一下页面。聊天记录都已保存，什么都不会丢。',
     ja: 'メッセージが届かなかったときは、入力欄の上にある「再試行」を押してください。それでもだめなら、ページを再読み込みしてください。チャットは保存されているので、何も失われません。',
     ru: 'Если сообщение не отправилось, нажмите «Попробовать снова» над полем ввода. Не помогло? Обновите страницу. Чат сохраняется, ничего не пропадёт.',
@@ -2657,7 +3001,7 @@ export default {
   },
   help_q_publish: {
     en: 'How do I put my site online?',
-    vi: 'Làm sao để đưa website lên mạng?',
+    vi: 'Làm thế nào để xuất bản website?',
     zh: '怎么让我的网站上线？',
     ja: 'サイトをネットに公開するにはどうすればいいですか？',
     ru: 'Как опубликовать сайт в интернете?',
@@ -2665,7 +3009,7 @@ export default {
   },
   help_a_publish: {
     en: 'When you\'re happy with your site, tell Biveit it\'s done. A Deploy tab appears where you can publish it on your own web address, with hosting included.',
-    vi: 'Khi đã ưng ý, bạn hãy báo với Biveit là website đã xong. Tab Xuất bản sẽ xuất hiện để bạn đưa website lên mạng với địa chỉ riêng, đã gồm hosting.',
+    vi: 'Khi đã ưng ý, hãy nhắn cho Biveit rằng website đã hoàn tất. Mở thẻ Xuất bản để chọn gói lưu trữ và đưa website vào hoạt động với tên miền riêng.',
     zh: '对网站满意后，告诉 Biveit 已经完成了。这时会出现“发布”标签页，你可以把网站发布到自己的网址上，主机托管也包含在内。',
     ja: 'サイトに満足したら、Biveit に完成したと伝えてください。「公開」タブが表示され、自分だけのアドレスでサイトを公開できます。サーバー代も含まれています。',
     ru: 'Когда сайт вам понравится, скажите Biveit, что всё готово. Появится вкладка «Публикация», где можно опубликовать сайт по вашему собственному адресу, хостинг уже включён.',
@@ -2673,23 +3017,23 @@ export default {
   },
   help_q_cost: {
     en: 'How much does it cost?',
-    vi: 'Chi phí bao nhiêu?',
+    vi: 'Chi phí làm website với Biveit?',
     zh: '要花多少钱？',
     ja: '料金はいくらですか？',
     ru: 'Сколько это стоит?',
     ko: '비용은 얼마인가요?',
   },
   help_a_cost: {
-    en: 'Building your site is free. When it\'s ready, you can get its code for {{oneTimePrice}} once, or subscribe for {{monthlyPrice}} a month or {{yearlyPrice}} a year and we\'ll host it for you. A domain is extra; on the yearly plan, its first year is free if it costs {{freeDomainMaxPrice}} a year or less. The Pricing page has the details.',
-    vi: 'Xây dựng website là miễn phí. Khi đã sẵn sàng, bạn có thể nhận mã nguồn với {{oneTimePrice}} một lần, hoặc đăng ký {{monthlyPrice}} mỗi tháng hay {{yearlyPrice}} mỗi năm để chúng tôi lo hosting. Tên miền tính riêng; với gói năm, năm đầu của tên miền được miễn phí nếu giá từ {{freeDomainMaxPrice}} một năm trở xuống. Xem chi tiết ở trang Bảng giá.',
-    zh: '搭建网站是免费的。做好后，你可以一次性支付 {{oneTimePrice}} 获取代码，或者订阅（每月 {{monthlyPrice}} 或每年 {{yearlyPrice}}）让我们帮你托管。域名另计；按年方案下，年费不超过 {{freeDomainMaxPrice}} 的域名第一年免费。详情见价格页面。',
-    ja: 'サイト作りは無料です。完成したら、1 回 {{oneTimePrice}} でコードを受け取るか、月額 {{monthlyPrice}} または年額 {{yearlyPrice}} のサブスクリプションでホスティングをお任せいただけます。ドメインは別料金で、年額プランなら年 {{freeDomainMaxPrice}} 以下のドメインは初年度無料です。詳しくは料金ページへ。',
-    ru: 'Создать сайт — бесплатно. Когда он готов, можно забрать код за {{oneTimePrice}} единоразово или оформить подписку за {{monthlyPrice}} в месяц или {{yearlyPrice}} в год — и мы разместим сайт сами. Домен оплачивается отдельно; на годовом тарифе первый год домена бесплатен, если он стоит не больше {{freeDomainMaxPrice}} в год. Подробности — на странице «Цены».',
-    ko: '사이트 만들기는 무료예요. 완성되면 {{oneTimePrice}}(1회)로 코드를 받거나, 월 {{monthlyPrice}} 또는 연 {{yearlyPrice}} 구독으로 호스팅을 맡길 수 있어요. 도메인은 별도이고, 연간 요금제에서는 연 {{freeDomainMaxPrice}} 이하 도메인의 첫해가 무료예요. 자세한 내용은 요금 페이지에서 확인하세요.',
+    en: 'Building your site is free. Once you\'re happy with it, you pay for the design once: {{aiDesignPrice}} for AI design, or {{specialistDesignPrice}} with a specialist. To have us host it, add {{monthlyPrice}} a month or {{yearlyPrice}} a year. A domain is extra; on the yearly plan, its first year is free if it costs {{freeDomainMaxPrice}} a year or less. Prices do not include tax.',
+    vi: 'Bạn có thể tạo và xem trước website miễn phí. Khi đã ưng ý, bạn trả phí thiết kế một lần. Gói Thiết kế cùng AI có giá {{aiDesignPrice}}, còn gói Thiết kế cùng chuyên gia có giá {{specialistDesignPrice}}. Nếu muốn Biveit vận hành website, bạn trả thêm {{monthlyPrice}}/tháng hoặc {{yearlyPrice}}/năm. Tên miền tính phí riêng. Với gói năm, bạn được miễn phí năm đầu cho tên miền có giá tối đa {{freeDomainMaxPrice}}/năm. Giá chưa bao gồm thuế.',
+    zh: '建站是免费的。满意后一次性支付设计费：AI 设计 {{aiDesignPrice}}，专家协助设计 {{specialistDesignPrice}}。如需我们托管，另付每月 {{monthlyPrice}} 或每年 {{yearlyPrice}}。域名另计；年付方案下，年价不超过 {{freeDomainMaxPrice}} 的域名首年免费。价格不含税。',
+    ja: 'サイト作りは無料です。満足したらデザイン料金を一度だけお支払いください。AI デザインは {{aiDesignPrice}}、専門家と一緒なら {{specialistDesignPrice}} です。ホスティングは月額 {{monthlyPrice}} または年額 {{yearlyPrice}} を追加します。ドメインは別料金で、年額プランなら年 {{freeDomainMaxPrice}} 以下のドメインは初年度無料です。価格は税抜きです。',
+    ru: 'Создание сайта бесплатно. Когда он вам понравится, вы один раз платите за дизайн: {{aiDesignPrice}} за дизайн с ИИ или {{specialistDesignPrice}} со специалистом. Если сайт размещаем мы, добавьте {{monthlyPrice}} в месяц или {{yearlyPrice}} в год. Домен оплачивается отдельно; на годовом тарифе первый год бесплатен, если домен стоит не больше {{freeDomainMaxPrice}} в год. Цены указаны без учёта налогов.',
+    ko: '사이트 제작은 무료예요. 마음에 들면 디자인 비용을 한 번 결제해요. AI 디자인은 {{aiDesignPrice}}, 전문가와 함께하면 {{specialistDesignPrice}}이에요. 호스팅까지 맡기려면 월 {{monthlyPrice}} 또는 연 {{yearlyPrice}}을 추가해요. 도메인은 별도이고, 연간 요금제에서는 연 {{freeDomainMaxPrice}} 이하 도메인의 첫해가 무료예요. 세금 별도 가격이에요.',
   },
   help_q_language: {
     en: 'Can I use Biveit in my language?',
-    vi: 'Mình có thể dùng Biveit bằng tiếng Việt không?',
+    vi: 'Tôi có thể dùng Biveit bằng ngôn ngữ của mình không?',
     zh: 'Biveit 可以用中文吗？',
     ja: 'Biveit は日本語で使えますか？',
     ru: 'Можно ли пользоваться Biveit на русском?',
@@ -2697,7 +3041,7 @@ export default {
   },
   help_a_language: {
     en: 'Yes. Pick your language from the flag menu at the top, and chat with Biveit in whatever language you like.',
-    vi: 'Được chứ. Bạn chọn ngôn ngữ ở menu lá cờ phía trên, và cứ trò chuyện với Biveit bằng ngôn ngữ bạn muốn.',
+    vi: 'Có. Hãy chọn ngôn ngữ bạn muốn trong menu có biểu tượng lá cờ ở đầu trang. Bạn có thể trò chuyện với Biveit bằng bất kỳ ngôn ngữ nào bạn thích.',
     zh: '可以。在顶部的国旗菜单里选择你的语言，然后用你喜欢的任何语言和 Biveit 聊天就行。',
     ja: 'はい。上部の国旗メニューから言語を選べます。Biveit とのチャットは好きな言語でどうぞ。',
     ru: 'Да. Выберите язык в меню с флагами вверху и общайтесь с Biveit на любом удобном языке.',
@@ -2761,7 +3105,7 @@ export default {
   },
   privacy_policy_last_update: {
     en: 'Last update: {{date}}',
-    vi: 'Cập nhật lần cuối: {{date}}',
+    vi: 'Cập nhật lần cuối ngày {{date}}',
     zh: '最后更新：{{date}}',
     ja: '最終更新日：{{date}}',
     ru: 'Последнее обновление: {{date}}',
@@ -2769,7 +3113,7 @@ export default {
   },
   privacy_policy_intro: {
     en: 'This policy explains what personal information Biveit collects when you use it, what we do with it, who helps us run the service, and the choices you have. We only collect what the product needs to build and run your website. We don\'t sell your information, and we don\'t use it for advertising.',
-    vi: 'Chính sách này giải thích Biveit thu thập những thông tin cá nhân nào khi bạn sử dụng, chúng tôi dùng chúng vào việc gì, ai giúp chúng tôi vận hành dịch vụ, và bạn có những lựa chọn nào. Chúng tôi chỉ thu thập những gì cần để xây dựng và vận hành website của bạn. Chúng tôi không bán thông tin của bạn và không dùng nó cho quảng cáo.',
+    vi: 'Chính sách này giải thích Biveit thu thập và sử dụng thông tin cá nhân của bạn như thế nào, chia sẻ thông tin với ai và bạn có những lựa chọn nào. Chúng tôi chỉ thu thập thông tin cần thiết để tạo và vận hành website của bạn. Biveit không bán thông tin của bạn và không dùng thông tin đó để quảng cáo.',
     zh: '本政策说明你使用 Biveit 时我们会收集哪些个人信息、如何使用、哪些服务商协助我们运营，以及你拥有哪些选择。我们只收集搭建和运行你的网站所需的信息。我们不会出售你的信息，也不会将其用于广告。',
     ja: 'このポリシーでは、Biveit をご利用の際に収集する個人情報、その使い道、サービス運営を支える委託先、そしてお客様が選べることについて説明します。収集するのは、お客様のウェブサイトを作り、運営するために必要な情報だけです。お客様の情報を販売したり、広告に利用したりすることはありません。',
     ru: 'Эта политика объясняет, какие личные данные собирает Biveit, когда вы им пользуетесь, что мы с ними делаем, какие сервисы помогают нам работать и какой у вас есть выбор. Мы собираем только то, что нужно, чтобы создать и поддерживать ваш сайт. Мы не продаём ваши данные и не используем их для рекламы.',
@@ -2777,23 +3121,23 @@ export default {
   },
   privacy_policy_collect_title: {
     en: 'What we collect',
-    vi: 'Chúng tôi thu thập gì',
+    vi: 'Biveit thu thập những thông tin nào?',
     zh: '我们收集哪些信息',
     ja: '収集する情報',
     ru: 'Какие данные мы собираем',
     ko: '수집하는 정보',
   },
   privacy_policy_collect_body: {
-    en: '• Your account: your email address, your name, your password (stored only in scrambled, hashed form), your profile picture if you add one, and your language.\n• If you sign in with Google: your Google account\'s ID, name and email. We don\'t receive or keep your Google password or access to your Google account.\n• Before you sign up: a temporary anonymous account, so anything you start isn\'t lost when you create a real one.\n• Your projects: what you tell us about your business, your chats with the assistant, files you upload, and the website we build for you.\n• Usage and technical information: like most websites, our servers record basic details such as your IP address, browser type and the time of each request, to keep the service secure and working. With your permission, we also collect analytics about how the product is used (see Cookies below).',
-    vi: '• Tài khoản của bạn: địa chỉ email, tên, mật khẩu (chỉ lưu ở dạng đã mã hóa một chiều), ảnh đại diện nếu bạn thêm, và ngôn ngữ bạn chọn.\n• Nếu bạn đăng nhập bằng Google: ID, tên và email của tài khoản Google. Chúng tôi không nhận và không giữ mật khẩu hay quyền truy cập vào tài khoản Google của bạn.\n• Trước khi bạn đăng ký: một tài khoản ẩn danh tạm thời, để những gì bạn bắt đầu không bị mất khi bạn tạo tài khoản thật.\n• Dự án của bạn: những gì bạn kể về công việc kinh doanh, các cuộc trò chuyện với trợ lý, tệp bạn tải lên, và website chúng tôi xây cho bạn.\n• Thông tin sử dụng và kỹ thuật: như hầu hết các website, máy chủ của chúng tôi ghi lại những thông tin cơ bản như địa chỉ IP, loại trình duyệt và thời điểm của mỗi yêu cầu, để giữ dịch vụ an toàn và hoạt động tốt. Nếu bạn cho phép, chúng tôi cũng thu thập số liệu phân tích về cách sản phẩm được sử dụng (xem mục Cookie bên dưới).',
-    zh: '• 你的账户：邮箱地址、姓名、密码（仅以不可逆的哈希形式保存）、你添加的头像，以及你选择的语言。\n• 如果你使用 Google 登录：你的 Google 账户 ID、姓名和邮箱。我们不会获取或保存你的 Google 密码，也无法访问你的 Google 账户。\n• 注册之前：一个临时的匿名账户，这样你注册正式账户时，之前开始的内容不会丢失。\n• 你的项目：你介绍的业务情况、你与助手的对话、你上传的文件，以及我们为你搭建的网站。\n• 使用和技术信息：和大多数网站一样，我们的服务器会记录一些基本信息，例如 IP 地址、浏览器类型和每次请求的时间，以保障服务安全和正常运行。在你允许的情况下，我们还会收集产品使用情况的分析数据（见下方 Cookie 部分）。',
-    ja: '• アカウント：メールアドレス、お名前、パスワード（復元できないハッシュ形式でのみ保存）、設定した場合はプロフィール画像、そして言語設定。\n• Google でログインした場合：Google アカウントの ID、お名前、メールアドレス。Google のパスワードや、Google アカウントへのアクセス権を受け取ったり保存したりすることはありません。\n• 登録前：一時的な匿名アカウント。正式なアカウントを作ったときに、それまでの内容が失われないようにするためです。\n• プロジェクト：お客様のビジネスについて教えていただいた内容、アシスタントとのチャット、アップロードしたファイル、そして私たちが作るウェブサイト。\n• 利用・技術情報：多くのウェブサイトと同様に、サービスを安全かつ正常に動かすため、IP アドレス、ブラウザの種類、各リクエストの日時などの基本的な情報をサーバーが記録します。許可をいただいた場合は、製品の使われ方に関する分析データも収集します（下記「Cookie」を参照）。',
-    ru: '• Ваш аккаунт: адрес электронной почты, имя, пароль (хранится только в зашифрованном виде — как необратимый хеш), фото профиля, если вы его добавили, и выбранный язык.\n• Если вы входите через Google: ID вашего аккаунта Google, имя и адрес почты. Мы не получаем и не храним ваш пароль Google и не имеем доступа к вашему аккаунту Google.\n• До регистрации: временный анонимный аккаунт, чтобы начатое не пропало, когда вы создадите настоящий.\n• Ваши проекты: то, что вы рассказываете о своём бизнесе, переписка с ассистентом, загруженные файлы и сайт, который мы для вас создаём.\n• Данные об использовании и технические данные: как и большинство сайтов, наши серверы записывают базовые сведения — IP-адрес, тип браузера и время каждого запроса, — чтобы сервис работал надёжно и безопасно. С вашего разрешения мы также собираем аналитику о том, как используется продукт (см. раздел «Cookie» ниже).',
-    ko: '• 계정: 이메일 주소, 이름, 비밀번호(복원할 수 없는 해시 형태로만 저장), 추가한 경우 프로필 사진, 그리고 선택한 언어.\n• Google로 로그인하는 경우: Google 계정의 ID, 이름, 이메일. Google 비밀번호나 Google 계정에 대한 접근 권한은 받거나 보관하지 않습니다.\n• 가입 전: 임시 익명 계정. 정식 계정을 만들 때 그동안 시작한 작업이 사라지지 않도록 하기 위해서입니다.\n• 프로젝트: 여러분이 알려주신 비즈니스 정보, 어시스턴트와의 대화, 업로드한 파일, 그리고 저희가 만들어 드리는 웹사이트.\n• 이용 및 기술 정보: 대부분의 웹사이트처럼, 서비스를 안전하고 원활하게 운영하기 위해 서버가 IP 주소, 브라우저 종류, 각 요청 시각 같은 기본 정보를 기록합니다. 허락하신 경우에는 제품 사용 방식에 대한 분석 데이터도 수집합니다(아래 \'쿠키\' 참고).',
+    en: '• Your account: your email address, your name, your password (stored only in scrambled, hashed form), your profile picture if you add one, and your language.\n• If you sign in with Google: your Google account\'s ID, name and email. We don\'t receive or keep your Google password or access to your Google account.\n• Before you sign up: a temporary anonymous account, so anything you start isn\'t lost when you create a real one.\n• Your projects: what you tell us about your business, your chats with the assistant, files you upload, and the website we build for you.\n• When you buy something: what you bought, when and for how much. If it\'s a domain, also its owner\'s name, address, email and phone number, which the domain registrar needs to register it.\n• Usage and technical information: like most websites, our servers record basic details such as your IP address, browser type and the time of each request, to keep the service secure and working. With your permission, we also collect analytics about how the product is used (see Cookies below).',
+    vi: '• Khi bạn tạo tài khoản, Biveit thu thập địa chỉ email, tên, mật khẩu, ngôn ngữ bạn chọn và ảnh đại diện nếu bạn tải lên. Chúng tôi chỉ lưu giá trị băm một chiều của mật khẩu.\n• Nếu bạn đăng nhập bằng Google, Biveit nhận mã định danh, tên và địa chỉ email của tài khoản Google. Chúng tôi không nhận hay lưu mật khẩu hoặc quyền truy cập vào tài khoản Google của bạn.\n• Biveit tạo một tài khoản ẩn danh tạm thời để bạn không mất phần việc đã thực hiện trước khi đăng ký.\n• Biveit lưu thông tin bạn cung cấp về hoạt động kinh doanh, nội dung trò chuyện với trợ lý, các tệp bạn tải lên và website chúng tôi tạo cho bạn.\n• Khi bạn mua dịch vụ, Biveit lưu tên dịch vụ, thời điểm mua và số tiền bạn đã thanh toán. Nếu bạn mua tên miền, chúng tôi thu thập thêm tên, địa chỉ, email và số điện thoại của chủ sở hữu theo yêu cầu của nhà đăng ký tên miền.\n• Để duy trì dịch vụ ổn định và an toàn, máy chủ ghi lại địa chỉ IP, loại trình duyệt và thời điểm nhận từng yêu cầu. Nếu bạn cho phép, Biveit cũng thu thập dữ liệu để phân tích cách bạn sử dụng dịch vụ. Bạn có thể xem thêm ở mục Cookie.',
+    zh: '• 你的账户：邮箱地址、姓名、密码（仅以不可逆的哈希形式保存）、你添加的头像，以及你选择的语言。\n• 如果你使用 Google 登录：你的 Google 账户 ID、姓名和邮箱。我们不会获取或保存你的 Google 密码，也无法访问你的 Google 账户。\n• 注册之前：一个临时的匿名账户，这样你注册正式账户时，之前开始的内容不会丢失。\n• 你的项目：你介绍的业务情况、你与助手的对话、你上传的文件，以及我们为你搭建的网站。\n• 当你购买时：购买的内容、时间和金额。如果是域名，还包括域名所有者的姓名、地址、邮箱和电话号码，域名注册商需要这些信息来完成注册。\n• 使用和技术信息：和大多数网站一样，我们的服务器会记录一些基本信息，例如 IP 地址、浏览器类型和每次请求的时间，以保障服务安全和正常运行。在你允许的情况下，我们还会收集产品使用情况的分析数据（见下方 Cookie 部分）。',
+    ja: '• アカウント：メールアドレス、お名前、パスワード（復元できないハッシュ形式でのみ保存）、設定した場合はプロフィール画像、そして言語設定。\n• Google でログインした場合：Google アカウントの ID、お名前、メールアドレス。Google のパスワードや、Google アカウントへのアクセス権を受け取ったり保存したりすることはありません。\n• 登録前：一時的な匿名アカウント。正式なアカウントを作ったときに、それまでの内容が失われないようにするためです。\n• プロジェクト：お客様のビジネスについて教えていただいた内容、アシスタントとのチャット、アップロードしたファイル、そして私たちが作るウェブサイト。\n• 購入時：購入した内容、日時、金額。ドメインの場合は、登録に必要な所有者のお名前、住所、メールアドレス、電話番号も含まれ、ドメイン登録事業者に提供されます。\n• 利用・技術情報：多くのウェブサイトと同様に、サービスを安全かつ正常に動かすため、IP アドレス、ブラウザの種類、各リクエストの日時などの基本的な情報をサーバーが記録します。許可をいただいた場合は、製品の使われ方に関する分析データも収集します（下記「Cookie」を参照）。',
+    ru: '• Ваш аккаунт: адрес электронной почты, имя, пароль (хранится только в зашифрованном виде — как необратимый хеш), фото профиля, если вы его добавили, и выбранный язык.\n• Если вы входите через Google: ID вашего аккаунта Google, имя и адрес почты. Мы не получаем и не храним ваш пароль Google и не имеем доступа к вашему аккаунту Google.\n• До регистрации: временный анонимный аккаунт, чтобы начатое не пропало, когда вы создадите настоящий.\n• Ваши проекты: то, что вы рассказываете о своём бизнесе, переписка с ассистентом, загруженные файлы и сайт, который мы для вас создаём.\n• Когда вы что-то покупаете: что, когда и за сколько. Если это домен, то также имя, адрес, электронная почта и телефон владельца: они нужны регистратору доменов для регистрации.\n• Данные об использовании и технические данные: как и большинство сайтов, наши серверы записывают базовые сведения — IP-адрес, тип браузера и время каждого запроса, — чтобы сервис работал надёжно и безопасно. С вашего разрешения мы также собираем аналитику о том, как используется продукт (см. раздел «Cookie» ниже).',
+    ko: '• 계정: 이메일 주소, 이름, 비밀번호(복원할 수 없는 해시 형태로만 저장), 추가한 경우 프로필 사진, 그리고 선택한 언어.\n• Google로 로그인하는 경우: Google 계정의 ID, 이름, 이메일. Google 비밀번호나 Google 계정에 대한 접근 권한은 받거나 보관하지 않습니다.\n• 가입 전: 임시 익명 계정. 정식 계정을 만들 때 그동안 시작한 작업이 사라지지 않도록 하기 위해서입니다.\n• 프로젝트: 여러분이 알려주신 비즈니스 정보, 어시스턴트와의 대화, 업로드한 파일, 그리고 저희가 만들어 드리는 웹사이트.\n• 구매할 때: 구매한 항목, 시기, 금액. 도메인이라면 소유자의 이름, 주소, 이메일, 전화번호도 포함되며, 도메인 등록 기관이 등록하는 데 필요합니다.\n• 이용 및 기술 정보: 대부분의 웹사이트처럼, 서비스를 안전하고 원활하게 운영하기 위해 서버가 IP 주소, 브라우저 종류, 각 요청 시각 같은 기본 정보를 기록합니다. 허락하신 경우에는 제품 사용 방식에 대한 분석 데이터도 수집합니다(아래 \'쿠키\' 참고).',
   },
   privacy_policy_use_title: {
     en: 'How we use it',
-    vi: 'Chúng tôi dùng thông tin vào việc gì',
+    vi: 'Biveit dùng thông tin của bạn để làm gì?',
     zh: '我们如何使用这些信息',
     ja: '情報の使い道',
     ru: 'Как мы используем данные',
@@ -2801,7 +3145,7 @@ export default {
   },
   privacy_policy_use_body: {
     en: '• To create and run your account, and to sign you in.\n• To design, build, host and publish your website, and to remember your project so you can keep working on it.\n• To send you emails you need, such as a password reset link.\n• To keep the service secure, prevent abuse and fix problems.\n• To understand how the product is used and improve it (analytics only if you allow it).\n• To meet our legal obligations.',
-    vi: '• Để tạo và vận hành tài khoản của bạn, và để bạn đăng nhập.\n• Để thiết kế, xây dựng, lưu trữ và đưa website của bạn lên mạng, đồng thời ghi nhớ dự án để bạn tiếp tục làm.\n• Để gửi cho bạn những email cần thiết, chẳng hạn như đường dẫn đặt lại mật khẩu.\n• Để giữ dịch vụ an toàn, ngăn chặn lạm dụng và khắc phục sự cố.\n• Để hiểu cách sản phẩm được sử dụng và cải thiện nó (chỉ phân tích khi bạn cho phép).\n• Để tuân thủ các nghĩa vụ pháp lý.',
+    vi: '• Tạo và quản lý tài khoản để bạn có thể đăng nhập.\n• Thiết kế, xây dựng, lưu trữ và xuất bản website, đồng thời lưu dự án để bạn có thể tiếp tục công việc.\n• Gửi các email cần thiết, chẳng hạn như email có liên kết đặt lại mật khẩu.\n• Bảo vệ dịch vụ, ngăn chặn hành vi lạm dụng và khắc phục sự cố.\n• Phân tích cách bạn sử dụng Biveit để cải thiện dịch vụ, chỉ khi bạn cho phép.\n• Thực hiện các nghĩa vụ pháp lý.',
     zh: '• 创建和运行你的账户，并让你登录。\n• 设计、搭建、托管和发布你的网站，并保存你的项目，方便你继续完善。\n• 向你发送必要的邮件，例如重置密码的链接。\n• 保障服务安全、防止滥用并修复问题。\n• 了解产品的使用情况并加以改进（仅在你允许时进行分析）。\n• 履行我们的法律义务。',
     ja: '• アカウントの作成と運用、ログインのため。\n• ウェブサイトのデザイン、作成、ホスティング、公開のため。また、続きの作業ができるようプロジェクトを保存するため。\n• パスワード再設定リンクなど、必要なメールをお送りするため。\n• サービスの安全を守り、不正利用を防ぎ、問題を修正するため。\n• 製品の使われ方を把握し、改善するため（分析は許可いただいた場合のみ）。\n• 法的義務を果たすため。',
     ru: '• Чтобы создать и вести ваш аккаунт и обеспечить вход.\n• Чтобы спроектировать, создать, разместить и опубликовать ваш сайт и сохранить проект, чтобы вы могли продолжить работу.\n• Чтобы отправлять нужные вам письма, например ссылку для сброса пароля.\n• Чтобы защищать сервис, предотвращать злоупотребления и исправлять ошибки.\n• Чтобы понимать, как используется продукт, и улучшать его (аналитика — только с вашего разрешения).\n• Чтобы выполнять требования закона.',
@@ -2809,7 +3153,7 @@ export default {
   },
   privacy_policy_ai_title: {
     en: 'The AI that builds your site',
-    vi: 'AI xây dựng website của bạn',
+    vi: 'Cách trợ lý AI tạo website',
     zh: '为你搭建网站的 AI',
     ja: 'サイトを作る AI について',
     ru: 'ИИ, который создаёт ваш сайт',
@@ -2817,7 +3161,7 @@ export default {
   },
   privacy_policy_ai_body: {
     en: 'Your site is built by an AI assistant. To do that, what you write in the chat, your project details and the files you share are sent to our AI provider to be processed. The provider handles them under its business terms and doesn\'t use them to train its AI models. Please don\'t put information in the chat that the website doesn\'t need, such as passwords or payment card numbers.',
-    vi: 'Website của bạn được xây bởi một trợ lý AI. Để làm việc đó, những gì bạn viết trong cuộc trò chuyện, thông tin dự án và các tệp bạn chia sẻ sẽ được gửi đến nhà cung cấp AI của chúng tôi để xử lý. Nhà cung cấp xử lý chúng theo điều khoản thương mại của họ và không dùng chúng để huấn luyện mô hình AI. Vui lòng đừng đưa vào cuộc trò chuyện những thông tin website không cần, chẳng hạn như mật khẩu hay số thẻ thanh toán.',
+    vi: 'Để trợ lý AI tạo website, Biveit gửi nội dung trò chuyện, thông tin dự án và các tệp bạn chia sẻ cho nhà cung cấp AI xử lý. Nhà cung cấp xử lý dữ liệu theo các điều khoản thương mại của họ và không dùng dữ liệu này để huấn luyện mô hình AI. Vui lòng không nhập những thông tin không cần thiết cho việc tạo website, chẳng hạn như mật khẩu hoặc số thẻ thanh toán.',
     zh: '你的网站由 AI 助手搭建。为此，你在对话中写的内容、项目信息以及你分享的文件会发送给我们的 AI 服务商进行处理。该服务商依据其商业条款处理这些内容，不会用它们训练 AI 模型。请不要在对话中填写网站不需要的信息，例如密码或银行卡号。',
     ja: 'サイトは AI アシスタントが作ります。そのため、チャットに書いた内容、プロジェクトの情報、共有したファイルは、処理のために当社の AI 事業者に送られます。事業者はこれらを同社の商用規約に基づいて取り扱い、AI モデルの学習には使用しません。パスワードやクレジットカード番号など、サイトに必要のない情報はチャットに書かないでください。',
     ru: 'Ваш сайт создаёт ИИ-ассистент. Для этого то, что вы пишете в чате, сведения о проекте и файлы, которыми вы делитесь, передаются нашему поставщику ИИ для обработки. Поставщик обрабатывает их по своим коммерческим условиям и не использует для обучения моделей ИИ. Пожалуйста, не пишите в чате то, что сайту не нужно, например пароли или номера банковских карт.',
@@ -2825,7 +3169,7 @@ export default {
   },
   privacy_policy_share_title: {
     en: 'Who we share it with',
-    vi: 'Chúng tôi chia sẻ với ai',
+    vi: 'Biveit chia sẻ thông tin với ai?',
     zh: '我们与谁共享',
     ja: '情報の共有先',
     ru: 'С кем мы делимся данными',
@@ -2833,7 +3177,7 @@ export default {
   },
   privacy_policy_share_body: {
     en: 'We don\'t sell your personal information. We share it only with the service providers that help us run Biveit, and only what each one needs:\n• Our AI provider: the AI that builds your site (see above).\n• Amazon Web Services: stores uploaded files and sends our emails.\n• Google: only if you choose to sign in with Google.\n• PostHog: product analytics and session recordings, only if you allow it.\n• The hosting, domain and payment providers we use when you publish your site. Payment card details go straight to the payment provider; we never see or store your full card number.\n\nWe may also share information if the law requires it, or to protect the safety and rights of our users and of Biveit.',
-    vi: 'Chúng tôi không bán thông tin cá nhân của bạn. Chúng tôi chỉ chia sẻ với các nhà cung cấp dịch vụ giúp vận hành Biveit, và chỉ phần mỗi bên cần:\n• Nhà cung cấp AI của chúng tôi: AI xây dựng website của bạn (xem ở trên).\n• Amazon Web Services: lưu trữ tệp tải lên và gửi email của chúng tôi.\n• Google: chỉ khi bạn chọn đăng nhập bằng Google.\n• PostHog: phân tích sản phẩm và ghi lại phiên sử dụng, chỉ khi bạn cho phép.\n• Các nhà cung cấp lưu trữ, tên miền và thanh toán mà chúng tôi dùng khi bạn đưa website lên mạng. Thông tin thẻ thanh toán được gửi thẳng đến nhà cung cấp thanh toán; chúng tôi không bao giờ thấy hay lưu số thẻ đầy đủ của bạn.\n\nChúng tôi cũng có thể chia sẻ thông tin khi pháp luật yêu cầu, hoặc để bảo vệ sự an toàn và quyền lợi của người dùng và của Biveit.',
+    vi: 'Biveit không bán thông tin cá nhân của bạn. Mỗi đối tác hỗ trợ vận hành Biveit chỉ nhận thông tin cần thiết để thực hiện công việc của mình.\n• Nhà cung cấp AI xử lý thông tin để tạo website như đã nêu ở trên.\n• Amazon Web Services lưu trữ các tệp bạn tải lên và gửi email của Biveit.\n• Google chỉ nhận thông tin khi bạn chọn đăng nhập bằng Google.\n• PostHog phân tích cách bạn sử dụng dịch vụ và ghi lại phiên sử dụng khi bạn cho phép.\n• Khi bạn xuất bản website, Biveit chia sẻ thông tin cần thiết với các đối tác cung cấp dịch vụ lưu trữ, tên miền và thanh toán. Thông tin thẻ được gửi thẳng đến đối tác thanh toán. Biveit không bao giờ xem hoặc lưu số thẻ đầy đủ của bạn.\n\nBiveit cũng có thể chia sẻ thông tin khi pháp luật yêu cầu hoặc để bảo vệ sự an toàn và quyền lợi của người dùng và Biveit.',
     zh: '我们不会出售你的个人信息。我们只与协助我们运营 Biveit 的服务商共享，而且只提供各自需要的部分：\n• 我们的 AI 服务商：为你搭建网站的 AI（见上文）。\n• Amazon Web Services：存储上传的文件并发送我们的邮件。\n• Google：仅在你选择使用 Google 登录时。\n• PostHog：产品分析和会话录制，仅在你允许时。\n• 你发布网站时我们使用的托管、域名和支付服务商。银行卡信息直接提交给支付服务商，我们不会看到或保存你的完整卡号。\n\n在法律要求时，或为保护用户和 Biveit 的安全与权益，我们也可能共享信息。',
     ja: 'お客様の個人情報を販売することはありません。共有するのは Biveit の運営を支える委託先だけで、それぞれに必要な情報に限ります：\n• 当社の AI 事業者：サイトを作る AI（上記参照）。\n• Amazon Web Services：アップロードされたファイルの保存とメールの送信。\n• Google：Google でのログインを選んだ場合のみ。\n• PostHog：製品の分析とセッション録画。許可いただいた場合のみ。\n• サイト公開時に利用するホスティング、ドメイン、決済の各事業者。カード情報は決済事業者に直接送られ、私たちがカード番号全体を見たり保存したりすることはありません。\n\nまた、法律で求められた場合や、ユーザーと Biveit の安全・権利を守るために情報を共有することがあります。',
     ru: 'Мы не продаём ваши личные данные. Мы передаём их только сервисам, которые помогают нам работать, и только то, что нужно каждому из них:\n• Наш поставщик ИИ — ИИ, который создаёт ваш сайт (см. выше).\n• Amazon Web Services — хранение загруженных файлов и отправка наших писем.\n• Google — только если вы решили входить через Google.\n• PostHog — аналитика продукта и записи сеансов, только с вашего разрешения.\n• Сервисы хостинга, доменов и оплаты, которые мы используем при публикации вашего сайта. Данные банковской карты передаются напрямую платёжному сервису; мы никогда не видим и не храним полный номер карты.\n\nМы также можем передать данные, если этого требует закон, или чтобы защитить безопасность и права пользователей и Biveit.',
@@ -2849,7 +3193,7 @@ export default {
   },
   privacy_policy_cookies_body: {
     en: 'We use a small number of cookies and browser storage to keep you signed in and remember your settings, and, only with your permission, for analytics. No advertising cookies. The details, and how to change your choice, are in our Cookie Policy.',
-    vi: 'Chúng tôi dùng một số ít cookie và bộ nhớ trình duyệt để giữ bạn đăng nhập và ghi nhớ cài đặt của bạn, và chỉ khi bạn cho phép, để phân tích. Không có cookie quảng cáo. Chi tiết và cách thay đổi lựa chọn của bạn có trong Chính sách cookie.',
+    vi: 'Biveit sử dụng cookie và bộ nhớ trình duyệt để duy trì phiên đăng nhập và ghi nhớ cài đặt của bạn. Chúng tôi chỉ phân tích cách bạn sử dụng dịch vụ khi bạn cho phép và không dùng cookie quảng cáo. Xem Chính sách cookie để biết thêm chi tiết và thay đổi lựa chọn của bạn.',
     zh: '我们使用少量 Cookie 和浏览器存储来保持你的登录状态、记住你的设置，并在你允许的情况下用于分析。我们不使用广告 Cookie。详细信息以及如何更改你的选择，请查看我们的 Cookie 政策。',
     ja: 'ログイン状態の維持と設定の保存のために、少数の Cookie とブラウザのストレージを使用します。分析に使うのは、許可いただいた場合のみです。広告用の Cookie は使いません。詳細と設定の変更方法は Cookie ポリシーをご覧ください。',
     ru: 'Мы используем небольшое количество cookie и хранилище браузера, чтобы вы оставались в аккаунте и ваши настройки сохранялись, а с вашего разрешения — для аналитики. Рекламных cookie нет. Подробности и то, как изменить свой выбор, — в нашей Политике cookie.',
@@ -2857,7 +3201,7 @@ export default {
   },
   privacy_policy_security_title: {
     en: 'How we protect it',
-    vi: 'Chúng tôi bảo vệ thông tin như thế nào',
+    vi: 'Biveit bảo vệ thông tin của bạn như thế nào?',
     zh: '我们如何保护信息',
     ja: '情報の保護',
     ru: 'Как мы защищаем данные',
@@ -2865,7 +3209,7 @@ export default {
   },
   privacy_policy_security_body: {
     en: 'Your connection to Biveit is encrypted (HTTPS). Passwords are stored only as hashes, never as plain text. The cookie that keeps you signed in can\'t be read by scripts on the page. Access to our systems is limited to the people and services that need it. No system is perfectly secure, but we work to protect your information and will tell you if a breach affects you.',
-    vi: 'Kết nối của bạn tới Biveit được mã hóa (HTTPS). Mật khẩu chỉ được lưu ở dạng mã hóa một chiều, không bao giờ ở dạng văn bản thường. Cookie giữ bạn đăng nhập không thể bị các đoạn mã trên trang đọc được. Quyền truy cập vào hệ thống của chúng tôi chỉ giới hạn cho những người và dịch vụ cần thiết. Không hệ thống nào an toàn tuyệt đối, nhưng chúng tôi luôn nỗ lực bảo vệ thông tin của bạn và sẽ thông báo nếu có sự cố rò rỉ ảnh hưởng đến bạn.',
+    vi: 'Biveit mã hóa kết nối bằng HTTPS và chỉ lưu giá trị băm một chiều của mật khẩu. Chúng tôi không bao giờ lưu mật khẩu ở dạng văn bản thuần túy. Các đoạn mã trên trang không thể đọc cookie duy trì phiên đăng nhập. Chỉ những người và dịch vụ cần truy cập hệ thống để làm việc mới được cấp quyền. Không hệ thống nào an toàn tuyệt đối. Biveit luôn nỗ lực bảo vệ thông tin của bạn và sẽ thông báo nếu xảy ra sự cố rò rỉ dữ liệu ảnh hưởng đến bạn.',
     zh: '你与 Biveit 的连接经过加密（HTTPS）。密码仅以哈希形式保存，绝不以明文保存。保持登录状态的 Cookie 无法被页面上的脚本读取。只有需要的人员和服务才能访问我们的系统。没有绝对安全的系统，但我们会尽力保护你的信息，如发生影响你的数据泄露，我们会通知你。',
     ja: 'Biveit との通信は暗号化されています（HTTPS）。パスワードはハッシュとしてのみ保存し、平文で保存することはありません。ログイン状態を保つ Cookie は、ページ上のスクリプトから読み取れません。システムへのアクセスは、必要な人とサービスに限定しています。完全に安全なシステムはありませんが、お客様の情報を守るよう努め、影響のある漏えいが起きた場合はお知らせします。',
     ru: 'Соединение с Biveit зашифровано (HTTPS). Пароли хранятся только в виде хешей, никогда открытым текстом. Cookie, благодаря которой вы остаётесь в аккаунте, недоступна скриптам на странице. Доступ к нашим системам есть только у тех людей и сервисов, которым он нужен. Абсолютно защищённых систем не бывает, но мы делаем всё, чтобы защитить ваши данные, и сообщим вам, если утечка вас затронет.',
@@ -2873,7 +3217,7 @@ export default {
   },
   privacy_policy_keep_title: {
     en: 'How long we keep it',
-    vi: 'Chúng tôi lưu giữ trong bao lâu',
+    vi: 'Biveit lưu thông tin trong bao lâu?',
     zh: '我们保存多久',
     ja: '保存期間',
     ru: 'Как долго мы храним данные',
@@ -2881,7 +3225,7 @@ export default {
   },
   privacy_policy_keep_body: {
     en: 'We keep your account and projects for as long as your account is open, so your site keeps working and you can come back to it. If you ask us to delete your account, we\'ll delete or anonymise your personal information, except anything we must keep by law (for example, payment records).',
-    vi: 'Chúng tôi lưu tài khoản và dự án của bạn trong suốt thời gian tài khoản còn hoạt động, để website của bạn tiếp tục chạy và bạn có thể quay lại bất cứ lúc nào. Nếu bạn yêu cầu xóa tài khoản, chúng tôi sẽ xóa hoặc ẩn danh hóa thông tin cá nhân của bạn, trừ những gì pháp luật buộc phải giữ lại (ví dụ: hồ sơ thanh toán).',
+    vi: 'Biveit lưu thông tin tài khoản và dự án trong suốt thời gian tài khoản còn hoạt động để duy trì website và cho phép bạn tiếp tục công việc bất cứ lúc nào. Nếu bạn yêu cầu xóa tài khoản, chúng tôi sẽ xóa hoặc ẩn danh hóa thông tin cá nhân, trừ những dữ liệu phải lưu theo quy định pháp luật, chẳng hạn như hồ sơ thanh toán.',
     zh: '只要你的账户仍在使用，我们就会保存你的账户和项目，让你的网站持续运行，你也可以随时回来继续。如果你要求删除账户，我们会删除或匿名化你的个人信息，法律要求保留的内容除外（例如付款记录）。',
     ja: 'アカウントが有効な間は、サイトが動き続け、いつでも戻って作業できるよう、アカウントとプロジェクトを保存します。アカウントの削除をご依頼いただいた場合は、法律で保存が義務付けられているもの（支払い記録など）を除き、個人情報を削除または匿名化します。',
     ru: 'Мы храним ваш аккаунт и проекты, пока аккаунт открыт, чтобы ваш сайт продолжал работать и вы могли к нему вернуться. Если вы попросите удалить аккаунт, мы удалим или обезличим ваши личные данные, кроме тех, что обязаны хранить по закону (например, записи о платежах).',
@@ -2889,23 +3233,23 @@ export default {
   },
   privacy_policy_rights_title: {
     en: 'Your choices and rights',
-    vi: 'Lựa chọn và quyền của bạn',
+    vi: 'Quyền và lựa chọn của bạn',
     zh: '你的选择和权利',
     ja: 'お客様の選択と権利',
     ru: 'Ваш выбор и права',
     ko: '여러분의 선택과 권리',
   },
   privacy_policy_rights_body: {
-    en: '• You can see and change your name, picture and language on your profile page at any time.\n• You can turn analytics on or off at any time from the Cookie Policy page.\n• You can ask us for a copy of your personal information, to correct it, or to delete your account, by emailing {{email}}. We\'ll reply within 30 days.',
-    vi: '• Bạn có thể xem và thay đổi tên, ảnh và ngôn ngữ trên trang hồ sơ của mình bất cứ lúc nào.\n• Bạn có thể bật hoặc tắt phân tích bất cứ lúc nào từ trang Chính sách cookie.\n• Bạn có thể yêu cầu chúng tôi gửi bản sao thông tin cá nhân của bạn, sửa thông tin, hoặc xóa tài khoản bằng cách gửi email tới {{email}}. Chúng tôi sẽ phản hồi trong vòng 30 ngày.',
-    zh: '• 你可以随时在个人资料页面查看和修改你的姓名、头像和语言。\n• 你可以随时在 Cookie 政策页面开启或关闭分析。\n• 如需获取你的个人信息副本、更正信息或删除账户，请发送邮件至 {{email}}。我们会在 30 天内回复。',
-    ja: '• プロフィールページで、お名前、画像、言語をいつでも確認・変更できます。\n• 分析のオン・オフは、Cookie ポリシーのページからいつでも切り替えられます。\n• 個人情報のコピーの請求、訂正、アカウントの削除は、{{email}} までメールでご依頼ください。30 日以内にご返信します。',
-    ru: '• Вы можете в любой момент посмотреть и изменить своё имя, фото и язык на странице профиля.\n• Вы можете в любой момент включить или выключить аналитику на странице Политики cookie.\n• Чтобы получить копию своих личных данных, исправить их или удалить аккаунт, напишите нам на {{email}}. Мы ответим в течение 30 дней.',
-    ko: '• 프로필 페이지에서 이름, 사진, 언어를 언제든 확인하고 바꿀 수 있습니다.\n• 쿠키 정책 페이지에서 분석을 언제든 켜거나 끌 수 있습니다.\n• 개인정보 사본 요청, 정정, 계정 삭제는 {{email}}로 이메일을 보내 주세요. 30일 이내에 답변드리겠습니다.',
+    en: '• You can see and change your name, picture and language on your profile page at any time.\n• You can turn analytics on or off at any time from the Cookie Policy page.\n• You can ask us for a copy of your personal information, to correct it, or to delete your account, by emailing {{email}}. We\'ll reply within 30 days.\n• If you\'re unhappy with how we handle your information, email {{email}}. We\'ll reply within 24 hours and resolve it within 7 days.',
+    vi: '• Bạn có thể xem và thay đổi tên, ảnh đại diện và ngôn ngữ bất cứ lúc nào trên trang Hồ sơ.\n• Bạn có thể bật hoặc tắt tính năng phân tích bất cứ lúc nào trên trang Chính sách cookie.\n• Để yêu cầu bản sao thông tin cá nhân, chỉnh sửa thông tin hoặc xóa tài khoản, hãy gửi email đến {{email}}. Biveit sẽ phản hồi trong vòng 30 ngày.\n• Nếu không hài lòng với cách Biveit xử lý thông tin cá nhân, bạn có thể gửi khiếu nại đến {{email}}. Biveit sẽ phản hồi trong vòng 24 giờ và giải quyết khiếu nại trong vòng 7 ngày.',
+    zh: '• 你可以随时在个人资料页面查看和修改你的姓名、头像和语言。\n• 你可以随时在 Cookie 政策页面开启或关闭分析。\n• 如需获取你的个人信息副本、更正信息或删除账户，请发送邮件至 {{email}}。我们会在 30 天内回复。\n• 如果你对我们处理你信息的方式不满意，请发送邮件至 {{email}}。我们会在 24 小时内回复，并在 7 天内解决。',
+    ja: '• プロフィールページで、お名前、画像、言語をいつでも確認・変更できます。\n• 分析のオン・オフは、Cookie ポリシーのページからいつでも切り替えられます。\n• 個人情報のコピーの請求、訂正、アカウントの削除は、{{email}} までメールでご依頼ください。30 日以内にご返信します。\n• 情報の取り扱いにご不満がある場合は、{{email}} までメールでご連絡ください。24 時間以内にご返信し、7 日以内に解決します。',
+    ru: '• Вы можете в любой момент посмотреть и изменить своё имя, фото и язык на странице профиля.\n• Вы можете в любой момент включить или выключить аналитику на странице Политики cookie.\n• Чтобы получить копию своих личных данных, исправить их или удалить аккаунт, напишите нам на {{email}}. Мы ответим в течение 30 дней.\n• Если вас не устраивает, как мы обращаемся с вашими данными, напишите на {{email}}. Мы ответим в течение 24 часов и решим вопрос в течение 7 дней.',
+    ko: '• 프로필 페이지에서 이름, 사진, 언어를 언제든 확인하고 바꿀 수 있습니다.\n• 쿠키 정책 페이지에서 분석을 언제든 켜거나 끌 수 있습니다.\n• 개인정보 사본 요청, 정정, 계정 삭제는 {{email}}로 이메일을 보내 주세요. 30일 이내에 답변드리겠습니다.\n• 정보 처리 방식이 만족스럽지 않다면 {{email}}로 이메일을 보내 주세요. 24시간 이내에 답변하고 7일 이내에 해결하겠습니다.',
   },
   privacy_policy_children_title: {
     en: 'Children',
-    vi: 'Trẻ em',
+    vi: 'Thông tin của trẻ em',
     zh: '儿童',
     ja: 'お子様について',
     ru: 'Дети',
@@ -2913,7 +3257,7 @@ export default {
   },
   privacy_policy_children_body: {
     en: 'Biveit is meant for people running a business and isn\'t intended for children under 16. We don\'t knowingly collect information from children. If you believe a child has given us their information, contact us and we\'ll delete it.',
-    vi: 'Biveit dành cho những người đang kinh doanh và không dành cho trẻ em dưới 16 tuổi. Chúng tôi không cố ý thu thập thông tin từ trẻ em. Nếu bạn cho rằng một đứa trẻ đã cung cấp thông tin cho chúng tôi, hãy liên hệ và chúng tôi sẽ xóa thông tin đó.',
+    vi: 'Biveit phục vụ nhu cầu kinh doanh và không dành cho trẻ em dưới 16 tuổi. Chúng tôi không cố ý thu thập thông tin của trẻ em. Nếu bạn cho rằng trẻ em đã cung cấp thông tin cho Biveit, vui lòng thông báo cho chúng tôi. Chúng tôi sẽ xóa thông tin đó.',
     zh: 'Biveit 面向经营业务的人士，不适用于 16 岁以下的儿童。我们不会有意收集儿童的信息。如果你认为有儿童向我们提供了信息，请联系我们，我们会将其删除。',
     ja: 'Biveit はビジネスを営む方向けのサービスで、16 歳未満のお子様を対象としていません。お子様の情報を意図的に収集することはありません。お子様が情報を提供したと思われる場合はご連絡ください。削除いたします。',
     ru: 'Biveit предназначен для тех, кто ведёт бизнес, и не рассчитан на детей младше 16 лет. Мы сознательно не собираем данные детей. Если вы считаете, что ребёнок передал нам свои данные, свяжитесь с нами, и мы их удалим.',
@@ -2929,7 +3273,7 @@ export default {
   },
   privacy_policy_changes_body: {
     en: 'If we change this policy, we\'ll update the date at the top of this page. If a change matters, for example a new way we use your information, we\'ll let you know in the app or by email before it takes effect.',
-    vi: 'Nếu chúng tôi thay đổi chính sách này, chúng tôi sẽ cập nhật ngày ở đầu trang. Nếu thay đổi quan trọng, chẳng hạn một cách mới dùng thông tin của bạn, chúng tôi sẽ báo cho bạn trong ứng dụng hoặc qua email trước khi áp dụng.',
+    vi: 'Khi sửa đổi chính sách này, Biveit sẽ cập nhật ngày ở đầu trang. Nếu có thay đổi quan trọng, chẳng hạn như sử dụng thông tin của bạn theo cách mới, chúng tôi sẽ thông báo trong ứng dụng hoặc qua email trước khi áp dụng.',
     zh: '如果我们修改本政策，会更新本页顶部的日期。如果改动比较重要，例如以新的方式使用你的信息，我们会在生效前通过应用内通知或邮件告诉你。',
     ja: 'このポリシーを変更した場合は、ページ上部の日付を更新します。情報の新しい使い方など重要な変更の場合は、適用前にアプリ内またはメールでお知らせします。',
     ru: 'Если мы изменим эту политику, мы обновим дату вверху страницы. Если изменение существенное — например, новый способ использования ваших данных, — мы сообщим вам в приложении или по почте до того, как оно вступит в силу.',
@@ -2945,7 +3289,7 @@ export default {
   },
   privacy_policy_contact_body: {
     en: 'Questions about your privacy or this policy? Email us at {{email}}.',
-    vi: 'Bạn có câu hỏi về quyền riêng tư hoặc chính sách này? Hãy gửi email cho chúng tôi tại {{email}}.',
+    vi: 'Nếu có câu hỏi về quyền riêng tư hoặc chính sách này, hãy gửi email đến {{email}}.',
     zh: '对隐私或本政策有疑问？请发送邮件至 {{email}}。',
     ja: 'プライバシーやこのポリシーについてのご質問は、{{email}} までメールでお問い合わせください。',
     ru: 'Вопросы о конфиденциальности или этой политике? Напишите нам на {{email}}.',
@@ -2961,7 +3305,7 @@ export default {
   },
   terms_intro: {
     en: 'These terms are the agreement between you and Biveit for using Biveit, the service that designs, builds and hosts websites for you through a chat. By creating an account or using Biveit, you agree to them. If you don\'t agree, please don\'t use the service.',
-    vi: 'Các điều khoản này là thỏa thuận giữa bạn và Biveit khi bạn sử dụng Biveit, dịch vụ thiết kế, xây dựng và lưu trữ website cho bạn thông qua trò chuyện. Khi tạo tài khoản hoặc sử dụng Biveit, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không sử dụng dịch vụ.',
+    vi: 'Biveit là dịch vụ thiết kế, xây dựng và lưu trữ website. Bạn có thể tạo website bằng cách trò chuyện với trợ lý AI. Các điều khoản dưới đây là thỏa thuận giữa bạn và Biveit. Khi tạo tài khoản hoặc sử dụng dịch vụ, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không sử dụng Biveit.',
     zh: '本条款是你与 Biveit 之间关于使用 Biveit 的协议。Biveit 是一项通过聊天为你设计、搭建并托管网站的服务。创建账户或使用 Biveit，即表示你同意本条款。如果你不同意，请不要使用本服务。',
     ja: '本規約は、チャットを通じてウェブサイトの設計・構築・ホスティングを行うサービス Biveit の利用について、あなたと Biveit の間で交わされる契約です。アカウントを作成するか Biveit を利用することで、本規約に同意したものとみなされます。同意いただけない場合は、本サービスを利用しないでください。',
     ru: 'Эти условия являются соглашением между вами и Biveit об использовании Biveit, сервиса, который проектирует, создаёт и размещает сайты для вас в формате чата. Создавая аккаунт или пользуясь Biveit, вы принимаете эти условия. Если вы не согласны с ними, пожалуйста, не пользуйтесь сервисом.',
@@ -2977,7 +3321,7 @@ export default {
   },
   terms_account_body: {
     en: '• You need to be at least 16 to use Biveit.\n• Give us accurate information when you sign up, and keep your password to yourself. You\'re responsible for what happens under your account.\n• If you use Biveit for a business, you confirm you\'re allowed to accept these terms for it.\n• Tell us straight away at {{email}} if you think someone else is using your account.',
-    vi: '• Bạn cần từ 16 tuổi trở lên để sử dụng Biveit.\n• Hãy cung cấp thông tin chính xác khi đăng ký và giữ kín mật khẩu của bạn. Bạn chịu trách nhiệm về mọi hoạt động trong tài khoản của mình.\n• Nếu bạn dùng Biveit cho một doanh nghiệp, bạn xác nhận mình có quyền chấp nhận các điều khoản này thay cho doanh nghiệp đó.\n• Hãy báo ngay cho chúng tôi qua {{email}} nếu bạn nghĩ người khác đang dùng tài khoản của bạn.',
+    vi: '• Bạn phải từ 16 tuổi trở lên để sử dụng Biveit.\n• Bạn cần cung cấp thông tin chính xác khi đăng ký và giữ bí mật mật khẩu. Bạn chịu trách nhiệm về mọi hoạt động trên tài khoản của mình.\n• Nếu sử dụng Biveit thay mặt một doanh nghiệp, bạn xác nhận mình có quyền đại diện cho doanh nghiệp đó chấp nhận các điều khoản này.\n• Nếu nghi ngờ người khác đang sử dụng tài khoản của bạn, hãy báo ngay cho Biveit qua {{email}}.',
     zh: '• 你需要年满 16 岁才能使用 Biveit。\n• 注册时请提供准确的信息，并妥善保管你的密码。你需要对自己账户下发生的一切负责。\n• 如果你代表企业使用 Biveit，即表示你有权代表该企业接受本条款。\n• 如果你认为有人在使用你的账户，请立即发邮件至 {{email}} 告诉我们。',
     ja: '• Biveit を利用するには 16 歳以上である必要があります。\n• 登録時には正確な情報を入力し、パスワードは他人に教えないでください。アカウントで行われたことについては、あなたが責任を負います。\n• 事業のために Biveit を利用する場合、その事業者に代わって本規約に同意する権限があることを確認したものとします。\n• 第三者があなたのアカウントを使っていると思われる場合は、すぐに {{email}} までご連絡ください。',
     ru: '• Чтобы пользоваться Biveit, вам должно быть не меньше 16 лет.\n• Указывайте при регистрации достоверные данные и никому не сообщайте свой пароль. Вы отвечаете за всё, что происходит в вашем аккаунте.\n• Если вы пользуетесь Biveit от имени компании, вы подтверждаете, что вправе принять эти условия от её имени.\n• Если вам кажется, что вашим аккаунтом пользуется кто-то другой, сразу напишите нам на {{email}}.',
@@ -2985,7 +3329,7 @@ export default {
   },
   terms_service_title: {
     en: 'What Biveit does',
-    vi: 'Biveit làm gì',
+    vi: 'Cách Biveit hoạt động',
     zh: 'Biveit 提供什么',
     ja: 'Biveit のサービス内容',
     ru: 'Что делает Biveit',
@@ -2993,7 +3337,7 @@ export default {
   },
   terms_service_body: {
     en: 'You describe the website you want, plan it together with Biveit\'s AI assistant, and it builds the site for you. You can keep changing it by chatting, then publish it online when you\'re happy with it. We keep improving Biveit, so features may change over time. If we remove something important that you rely on, we\'ll tell you ahead of time.',
-    vi: 'Bạn mô tả website mình muốn, cùng trợ lý AI của Biveit lên kế hoạch, rồi trợ lý sẽ xây dựng website cho bạn. Bạn có thể tiếp tục chỉnh sửa bằng cách trò chuyện, và đưa website lên mạng khi đã ưng ý. Chúng tôi liên tục cải tiến Biveit nên các tính năng có thể thay đổi theo thời gian. Nếu chúng tôi bỏ đi một tính năng quan trọng mà bạn đang dùng, chúng tôi sẽ báo trước cho bạn.',
+    vi: 'Bạn mô tả website mình cần và cùng trợ lý AI của Biveit lập kế hoạch. Trợ lý sẽ tạo website theo kế hoạch đó. Bạn có thể yêu cầu chỉnh sửa trong cuộc trò chuyện và xuất bản website khi đã ưng ý. Biveit thường xuyên cải tiến dịch vụ nên các tính năng có thể thay đổi. Nếu ngừng cung cấp một tính năng quan trọng bạn đang dùng, chúng tôi sẽ thông báo trước.',
     zh: '你描述想要的网站，与 Biveit 的 AI 助手一起规划，然后由它为你搭建网站。你可以继续通过聊天修改，满意后再将网站发布上线。我们会持续改进 Biveit，因此功能可能会随时间变化。如果我们要移除你依赖的重要功能，会提前告知你。',
     ja: '作りたいウェブサイトを説明し、Biveit の AI アシスタントと一緒に計画を立てると、AI アシスタントがサイトを構築します。チャットでいつでも変更でき、納得できたら公開できます。Biveit は改善を続けているため、機能は今後変わることがあります。あなたが頼りにしている重要な機能を廃止する場合は、事前にお知らせします。',
     ru: 'Вы описываете сайт, который вам нужен, планируете его вместе с ИИ-ассистентом Biveit, и ассистент создаёт сайт. Вы можете продолжать менять его в чате, а когда всё понравится, опубликовать. Мы постоянно улучшаем Biveit, поэтому со временем функции могут меняться. Если мы уберём что-то важное, на что вы опираетесь, мы предупредим вас заранее.',
@@ -3001,7 +3345,7 @@ export default {
   },
   terms_content_title: {
     en: 'Your content and your website',
-    vi: 'Nội dung và website của bạn',
+    vi: 'Quyền đối với nội dung và website',
     zh: '你的内容和网站',
     ja: 'あなたのコンテンツとウェブサイト',
     ru: 'Ваши материалы и ваш сайт',
@@ -3009,7 +3353,7 @@ export default {
   },
   terms_content_body: {
     en: '• What you give us (your words, images, logos and other files) stays yours.\n• You let us store, process and display it only as needed to build, host and run your website and to provide Biveit.\n• The website built for you, including its text, design and code, is yours to use for your business.\n• You confirm you have the right to use everything you give us, and that it doesn\'t break anyone else\'s rights.',
-    vi: '• Những gì bạn cung cấp cho chúng tôi (lời mô tả, hình ảnh, logo và các tệp khác) vẫn thuộc về bạn.\n• Bạn cho phép chúng tôi lưu trữ, xử lý và hiển thị chúng chỉ trong phạm vi cần thiết để xây dựng, lưu trữ và vận hành website của bạn và để cung cấp Biveit.\n• Website được xây dựng cho bạn, bao gồm nội dung, thiết kế và mã nguồn, là của bạn để sử dụng cho công việc kinh doanh.\n• Bạn xác nhận mình có quyền sử dụng mọi thứ bạn cung cấp và chúng không vi phạm quyền của bất kỳ ai.',
+    vi: '• Bạn vẫn sở hữu nội dung mô tả, hình ảnh, logo và các tệp khác mà bạn cung cấp cho Biveit.\n• Bạn cho phép Biveit lưu trữ, xử lý và hiển thị các tài liệu này trong phạm vi cần thiết để xây dựng, lưu trữ, vận hành website của bạn và cung cấp dịch vụ Biveit.\n• Website được tạo cho bạn, bao gồm nội dung, thiết kế và mã nguồn, thuộc về bạn để sử dụng cho hoạt động kinh doanh của mình.\n• Bạn xác nhận mình có quyền sử dụng mọi tài liệu đã cung cấp và việc sử dụng các tài liệu đó không xâm phạm quyền của bất kỳ ai.',
     zh: '• 你提供给我们的内容（文字、图片、标志和其他文件）仍归你所有。\n• 你允许我们仅在搭建、托管和运行你的网站以及提供 Biveit 所需的范围内，存储、处理和展示这些内容。\n• 为你搭建的网站，包括其文字、设计和代码，归你用于自己的业务。\n• 你确认自己有权使用你提供的所有内容，且这些内容不侵犯任何他人的权利。',
     ja: '• あなたが提供するもの（文章、画像、ロゴ、その他のファイル）は、引き続きあなたのものです。\n• あなたは、ウェブサイトの構築・ホスティング・運営および Biveit の提供に必要な範囲に限り、それらを保存・処理・表示することを私たちに許可します。\n• あなたのために構築されたウェブサイト（文章、デザイン、コードを含む）は、あなたの事業のために自由に使えます。\n• あなたは、提供するすべてのものを使う権利があり、それが他者の権利を侵害しないことを確認したものとします。',
     ru: '• Всё, что вы нам передаёте (тексты, изображения, логотипы и другие файлы), остаётся вашим.\n• Вы разрешаете нам хранить, обрабатывать и показывать эти материалы только в той мере, в какой это нужно, чтобы создавать, размещать и поддерживать ваш сайт и предоставлять Biveit.\n• Созданный для вас сайт, включая тексты, дизайн и код, принадлежит вам и может использоваться в вашем бизнесе.\n• Вы подтверждаете, что вправе использовать всё, что нам передаёте, и что это не нарушает чужих прав.',
@@ -3017,7 +3361,7 @@ export default {
   },
   terms_ai_title: {
     en: 'Working with AI',
-    vi: 'Làm việc cùng AI',
+    vi: 'Trách nhiệm khi sử dụng AI',
     zh: '与 AI 协作',
     ja: 'AI の利用について',
     ru: 'Работа с ИИ',
@@ -3025,7 +3369,7 @@ export default {
   },
   terms_ai_body: {
     en: 'Your site is built by an AI assistant. AI can make mistakes, so please check your site, its text, its prices and any claims on it before you publish. You\'re responsible for your website and what it says, including following the laws that apply to your business, such as having your own privacy policy for your site\'s visitors if it collects their information. How we handle your own information is explained in our Privacy Policy.',
-    vi: 'Website của bạn được xây dựng bởi một trợ lý AI. AI có thể mắc lỗi, vì vậy hãy kiểm tra website, nội dung, giá cả và mọi khẳng định trên đó trước khi đưa lên mạng. Bạn chịu trách nhiệm về website và nội dung của nó, bao gồm việc tuân thủ các quy định pháp luật áp dụng cho việc kinh doanh của bạn, chẳng hạn có chính sách bảo mật riêng cho khách truy cập nếu website thu thập thông tin của họ. Cách chúng tôi xử lý thông tin của chính bạn được trình bày trong Chính sách bảo mật.',
+    vi: 'Trợ lý AI của Biveit có thể mắc lỗi khi tạo website. Trước khi xuất bản, hãy kiểm tra kỹ website, bao gồm nội dung, giá cả và mọi thông tin bạn công bố. Bạn chịu trách nhiệm về website, nội dung trên đó và việc tuân thủ các quy định pháp luật áp dụng cho hoạt động kinh doanh của mình. Chẳng hạn, nếu website thu thập thông tin của khách truy cập, bạn cần có chính sách bảo mật riêng cho họ. Xem Chính sách bảo mật để biết Biveit xử lý thông tin của bạn như thế nào.',
     zh: '你的网站由 AI 助手搭建。AI 可能会出错，因此请在发布前检查你的网站、文字、价格以及其中的任何说法。你需要对自己的网站及其内容负责，包括遵守适用于你业务的法律，例如当网站收集访客信息时，为访客提供你自己的隐私政策。我们如何处理你本人的信息，请参阅我们的隐私政策。',
     ja: 'あなたのサイトは AI アシスタントが構築します。AI は間違えることがあるため、公開前にサイトの内容、文章、価格、記載されている主張を確認してください。ウェブサイトとその内容についてはあなたが責任を負い、事業に適用される法律を守る必要があります。たとえば、サイトが訪問者の情報を収集する場合は、訪問者向けに独自のプライバシーポリシーを用意してください。あなた自身の情報の取り扱いについては、プライバシーポリシーをご覧ください。',
     ru: 'Ваш сайт создаёт ИИ-ассистент. ИИ может ошибаться, поэтому перед публикацией проверьте сайт, тексты, цены и любые утверждения на нём. Вы отвечаете за свой сайт и его содержание, в том числе за соблюдение законов, которые касаются вашего бизнеса: например, если сайт собирает данные посетителей, у него должна быть своя политика конфиденциальности. Как мы обращаемся с вашими собственными данными, описано в нашей Политике конфиденциальности.',
@@ -3033,7 +3377,7 @@ export default {
   },
   terms_use_title: {
     en: 'Acceptable use',
-    vi: 'Sử dụng hợp lệ',
+    vi: 'Quy định sử dụng',
     zh: '可接受的使用',
     ja: '禁止事項',
     ru: 'Допустимое использование',
@@ -3041,7 +3385,7 @@ export default {
   },
   terms_use_body: {
     en: 'Please don\'t use Biveit to:\n• break the law, or build a site that does;\n• infringe someone else\'s copyright, trademark or other rights;\n• make sites for scams, phishing, malware or impersonation;\n• publish hateful, violent, sexually explicit or harassing content, or anything that exploits children;\n• send spam, or overload, probe or attack our systems, or try to get around their limits;\n• copy, resell or reverse engineer Biveit itself.\nIf a site or account breaks these rules, we may take the site offline or suspend the account. Where we can, we\'ll tell you first and give you a chance to fix it.',
-    vi: 'Vui lòng không dùng Biveit để:\n• vi phạm pháp luật, hoặc xây dựng website vi phạm pháp luật;\n• xâm phạm bản quyền, nhãn hiệu hoặc các quyền khác của người khác;\n• tạo website lừa đảo, giả mạo, đánh cắp thông tin hoặc phát tán mã độc;\n• đăng nội dung thù ghét, bạo lực, khiêu dâm, quấy rối, hoặc bất cứ điều gì bóc lột trẻ em;\n• gửi thư rác, làm quá tải, dò quét hoặc tấn công hệ thống của chúng tôi, hoặc tìm cách vượt qua các giới hạn của hệ thống;\n• sao chép, bán lại hoặc dịch ngược chính Biveit.\nNếu một website hoặc tài khoản vi phạm các quy định này, chúng tôi có thể gỡ website xuống hoặc tạm khóa tài khoản. Khi có thể, chúng tôi sẽ báo trước và cho bạn cơ hội khắc phục.',
+    vi: 'Khi sử dụng Biveit, bạn không được thực hiện các hành vi sau.\n• Vi phạm pháp luật hoặc tạo website vi phạm pháp luật.\n• Xâm phạm bản quyền, nhãn hiệu hoặc các quyền khác của người khác.\n• Tạo website để lừa đảo, giả mạo, đánh cắp thông tin hoặc phát tán mã độc.\n• Đăng nội dung thù ghét, bạo lực, khiêu dâm, quấy rối hoặc bóc lột trẻ em dưới bất kỳ hình thức nào.\n• Gửi thư rác, gây quá tải, dò quét, tấn công hoặc tìm cách vượt qua các giới hạn của hệ thống Biveit.\n• Sao chép, bán lại hoặc dịch ngược Biveit.\nNếu website hoặc tài khoản vi phạm các quy định trên, Biveit có thể gỡ website hoặc tạm khóa tài khoản. Khi có thể, chúng tôi sẽ thông báo trước và cho bạn cơ hội khắc phục.',
     zh: '请不要使用 Biveit：\n• 违反法律，或搭建违法的网站；\n• 侵犯他人的版权、商标或其他权利；\n• 制作用于诈骗、网络钓鱼、恶意软件或冒充他人的网站；\n• 发布仇恨、暴力、色情或骚扰内容，或任何剥削儿童的内容；\n• 发送垃圾信息，或使我们的系统过载、对其进行探测或攻击，或试图绕过其限制；\n• 复制、转售或反向工程 Biveit 本身。\n如果某个网站或账户违反这些规则，我们可能会将网站下线或暂停该账户。在可能的情况下，我们会先通知你并给你改正的机会。',
     ja: '次の目的で Biveit を利用しないでください：\n• 法律に違反すること、または法律に違反するサイトを作ること\n• 他者の著作権、商標、その他の権利を侵害すること\n• 詐欺、フィッシング、マルウェア、なりすましのためのサイトを作ること\n• 憎悪、暴力、性的に露骨な内容、嫌がらせ、または児童を搾取する内容を公開すること\n• スパムを送ること、当社のシステムに過大な負荷をかけたり、探査や攻撃をしたり、制限を回避しようとしたりすること\n• Biveit 自体を複製、再販、リバースエンジニアリングすること\nサイトやアカウントがこれらのルールに違反した場合、サイトを非公開にしたりアカウントを停止したりすることがあります。可能な場合は事前にお知らせし、修正の機会を設けます。',
     ru: 'Пожалуйста, не используйте Biveit, чтобы:\n• нарушать закон или создавать сайты, которые его нарушают;\n• нарушать чужие авторские права, права на товарные знаки или другие права;\n• делать сайты для мошенничества, фишинга, вредоносных программ или выдачи себя за другого;\n• публиковать материалы, разжигающие ненависть, жестокие, откровенно сексуальные или оскорбительные, а также всё, что связано с эксплуатацией детей;\n• рассылать спам, перегружать, сканировать или атаковать наши системы либо пытаться обойти их ограничения;\n• копировать, перепродавать или подвергать обратной разработке сам Biveit.\nЕсли сайт или аккаунт нарушает эти правила, мы можем снять сайт с публикации или заблокировать аккаунт. Когда это возможно, мы сначала предупредим вас и дадим возможность всё исправить.',
@@ -3049,7 +3393,7 @@ export default {
   },
   terms_prohibited_title: {
     en: 'Websites we don\'t build',
-    vi: 'Những website chúng tôi không xây dựng',
+    vi: 'Các loại website bị cấm',
     zh: '我们不搭建的网站',
     ja: '作成できないウェブサイト',
     ru: 'Сайты, которые мы не создаём',
@@ -3057,7 +3401,7 @@ export default {
   },
   terms_prohibited_body: {
     en: 'Biveit can\'t be used to build, host or promote websites about the following, even where they\'re legal in your country:\n• pornography or other sexually explicit content, escort or sex services, and anything sexual involving minors;\n• gambling of any kind, including casinos, betting, lotteries and paid sweepstakes;\n• illegal drugs, or selling prescription drugs, steroids or unproven "miracle cure" medicines without a licence;\n• weapons, ammunition or explosives, including their parts and instructions for making them;\n• smuggling, or selling goods that are illegal or need a licence you don\'t have, such as protected wildlife, stolen goods, counterfeits and fake documents (IDs, diplomas, licences);\n• pyramid or Ponzi schemes, fake investments, unlicensed crypto or forex trading, and other scams;\n• hacking services, malware, stolen accounts or data, card fraud or money laundering;\n• hate, terrorism or extremism, or content that encourages violence, self-harm or harassment;\n• human trafficking or the exploitation of people;\n• pirated software, films, music, books or courses.\nOur AI assistant will decline to work on these sites. If one is built or published anyway, we\'ll take it offline, and we may close the account without a refund. If you\'re not sure whether your idea is allowed, ask us at {{email}} before you start.',
-    vi: 'Không được dùng Biveit để xây dựng, lưu trữ hoặc quảng bá các website về những nội dung sau, kể cả khi chúng hợp pháp ở quốc gia của bạn:\n• nội dung khiêu dâm hoặc nội dung tình dục lộ liễu, dịch vụ gái gọi hoặc mại dâm, và bất cứ nội dung tình dục nào liên quan đến trẻ vị thành niên;\n• cờ bạc dưới mọi hình thức, bao gồm sòng bạc, cá cược, xổ số và các chương trình rút thăm trả phí;\n• ma túy, hoặc bán thuốc kê đơn, steroid hay các loại "thần dược" chưa được kiểm chứng khi không có giấy phép;\n• vũ khí, đạn dược hoặc chất nổ, bao gồm linh kiện và hướng dẫn chế tạo;\n• buôn lậu, hoặc bán hàng hóa bị cấm hay cần giấy phép mà bạn không có, như động vật hoang dã được bảo vệ, hàng ăn cắp, hàng giả và giấy tờ giả (căn cước, bằng cấp, giấy phép);\n• mô hình kim tự tháp hoặc Ponzi, đầu tư ma, giao dịch tiền mã hóa hoặc ngoại hối không phép, và các hình thức lừa đảo khác;\n• dịch vụ hack, mã độc, tài khoản hoặc dữ liệu bị đánh cắp, gian lận thẻ hoặc rửa tiền;\n• thù ghét, khủng bố hoặc cực đoan, hoặc nội dung cổ vũ bạo lực, tự làm hại bản thân hay quấy rối;\n• mua bán người hoặc bóc lột con người;\n• phần mềm, phim, nhạc, sách hoặc khóa học vi phạm bản quyền.\nTrợ lý AI của chúng tôi sẽ từ chối làm những website này. Nếu một website như vậy vẫn được xây dựng hoặc đưa lên mạng, chúng tôi sẽ gỡ nó xuống và có thể đóng tài khoản mà không hoàn tiền. Nếu bạn không chắc ý tưởng của mình có được phép hay không, hãy hỏi chúng tôi qua {{email}} trước khi bắt đầu.',
+    vi: 'Bạn không được dùng Biveit để xây dựng, lưu trữ hoặc quảng bá website có nội dung thuộc các nhóm dưới đây, kể cả khi nội dung đó hợp pháp tại quốc gia của bạn.\n• Nội dung khiêu dâm hoặc tình dục lộ liễu, dịch vụ gái gọi hoặc mại dâm và mọi nội dung tình dục liên quan đến người chưa thành niên.\n• Cờ bạc dưới mọi hình thức, bao gồm sòng bạc, cá cược, xổ số và các chương trình rút thăm có thu phí.\n• Ma túy trái phép hoặc việc bán thuốc kê đơn, steroid hay các loại “thần dược” chưa được kiểm chứng khi không có giấy phép.\n• Vũ khí, đạn dược hoặc chất nổ, bao gồm cả linh kiện và hướng dẫn chế tạo.\n• Buôn lậu, bán hàng cấm hoặc bán hàng cần giấy phép khi bạn không có giấy phép đó. Ví dụ gồm động vật hoang dã được bảo vệ, hàng trộm cắp, hàng giả và giấy tờ giả như thẻ căn cước, bằng cấp hoặc giấy phép.\n• Mô hình kim tự tháp hoặc Ponzi, dự án đầu tư ma, giao dịch tiền mã hóa hoặc ngoại hối không phép và các hình thức lừa đảo khác.\n• Dịch vụ xâm nhập hệ thống trái phép, mã độc, tài khoản hoặc dữ liệu bị đánh cắp, gian lận thẻ hoặc rửa tiền.\n• Nội dung thù ghét, khủng bố, cực đoan hoặc cổ vũ bạo lực, tự làm hại bản thân hay quấy rối.\n• Mua bán người hoặc bóc lột con người.\n• Phần mềm, phim, nhạc, sách hoặc khóa học vi phạm bản quyền.\nTrợ lý AI sẽ từ chối tạo các website trên. Nếu một website như vậy vẫn được tạo hoặc xuất bản, Biveit sẽ gỡ website và có thể đóng tài khoản mà không hoàn tiền. Nếu chưa chắc ý tưởng của mình có phù hợp hay không, hãy hỏi Biveit qua {{email}} trước khi bắt đầu.',
     zh: '不得使用 Biveit 搭建、托管或推广涉及以下内容的网站，即使这些内容在你所在的国家合法：\n• 色情或其他露骨的性内容、陪侍或性服务，以及任何涉及未成年人的性内容；\n• 任何形式的赌博，包括赌场、投注、彩票和付费抽奖；\n• 毒品，或在没有许可证的情况下销售处方药、类固醇或未经证实的"神药"；\n• 武器、弹药或爆炸物，包括其零部件和制作方法；\n• 走私，或销售违禁商品或你没有所需许可证的商品，例如受保护的野生动物、赃物、假冒商品和伪造证件（身份证、文凭、执照）；\n• 传销或庞氏骗局、虚假投资、无牌加密货币或外汇交易，以及其他诈骗；\n• 黑客服务、恶意软件、被盗账户或数据、银行卡欺诈或洗钱；\n• 仇恨、恐怖主义或极端主义，或煽动暴力、自残或骚扰的内容；\n• 人口贩卖或对他人的剥削；\n• 盗版软件、电影、音乐、书籍或课程。\n我们的 AI 助手会拒绝搭建这类网站。如果此类网站仍被搭建或发布，我们会将其下线，并可能关闭账户且不予退款。如果你不确定自己的想法是否被允许，请在开始前发邮件至 {{email}} 询问我们。',
     ja: '次の内容に関するウェブサイトを、Biveit で作成、ホスティング、宣伝することはできません。お住まいの国で合法な場合も同様です：\n• ポルノなどの性的に露骨な内容、エスコートや性的サービス、未成年者が関わる性的な内容\n• あらゆる形態のギャンブル（カジノ、賭け事、宝くじ、有料の懸賞を含む）\n• 違法薬物、または許可なく処方薬、ステロイド、効果が証明されていない「万能薬」を販売すること\n• 武器、弾薬、爆発物（部品や製造方法を含む）\n• 密輸、または違法な商品や必要な許可を持たない商品の販売（保護された野生動物、盗品、偽造品、偽造書類〔身分証、卒業証書、免許〕など）\n• ねずみ講やポンジ・スキーム、架空の投資、無登録の暗号資産・FX 取引、その他の詐欺\n• ハッキングサービス、マルウェア、盗まれたアカウントやデータ、カード詐欺、マネーロンダリング\n• 憎悪、テロ、過激主義、または暴力、自傷行為、嫌がらせを助長する内容\n• 人身売買や人の搾取\n• 海賊版のソフトウェア、映画、音楽、書籍、講座\n当社の AI アシスタントは、これらのサイトの作成をお断りします。それでも作成・公開された場合は、サイトを非公開にし、返金なしでアカウントを停止することがあります。アイデアが認められるかわからない場合は、始める前に {{email}} までお問い合わせください。',
     ru: 'Biveit нельзя использовать, чтобы создавать, размещать или продвигать сайты на следующие темы, даже если в вашей стране это законно:\n• порнография и другие откровенно сексуальные материалы, эскорт и интимные услуги, а также всё сексуальное с участием несовершеннолетних;\n• азартные игры в любом виде, включая казино, ставки, лотереи и платные розыгрыши;\n• запрещённые наркотики, а также продажа рецептурных препаратов, стероидов или непроверенных «чудо-лекарств» без лицензии;\n• оружие, боеприпасы и взрывчатые вещества, включая их детали и инструкции по изготовлению;\n• контрабанда или продажа товаров, которые запрещены или требуют лицензии, которой у вас нет: охраняемые животные, краденое, подделки и поддельные документы (удостоверения, дипломы, лицензии);\n• финансовые пирамиды и схемы Понци, фиктивные инвестиции, нелицензированная торговля криптовалютой или на форексе и другое мошенничество;\n• услуги взлома, вредоносные программы, украденные аккаунты или данные, мошенничество с картами и отмывание денег;\n• ненависть, терроризм или экстремизм, а также материалы, призывающие к насилию, самоповреждению или травле;\n• торговля людьми и эксплуатация людей;\n• пиратские программы, фильмы, музыка, книги или курсы.\nНаш ИИ-ассистент откажется работать над такими сайтами. Если такой сайт всё же будет создан или опубликован, мы снимем его с публикации и можем закрыть аккаунт без возврата денег. Если вы не уверены, допустима ли ваша идея, спросите нас по адресу {{email}}, прежде чем начинать.',
@@ -3072,12 +3416,12 @@ export default {
     ko: '가격과 결제',
   },
   terms_payments_body: {
-    en: '• Building your site by chatting is free. You pay when it\'s ready: either once, to get its code (which you host yourself), or with a monthly or yearly subscription, for us to host it. A domain bought from us is billed on its own, at its yearly price. Current prices are on our Pricing page.\n• Prices are in US dollars. Taxes may be added depending on where you are.\n• Payments are handled by our payment provider, which processes your card. We never see or store your full card details.\n• Subscriptions, and domains bought from us, renew automatically until you cancel. If a payment fails, we\'ll let you know, and if it isn\'t sorted out, your site may be taken offline until it is.\n• If we change our prices, we\'ll tell you at least 30 days before the change affects you.',
-    vi: '• Xây dựng website bằng cách trò chuyện là miễn phí. Bạn trả tiền khi website đã sẵn sàng: hoặc trả một lần để nhận mã nguồn (bạn tự lo hosting), hoặc đăng ký theo tháng hay theo năm để chúng tôi host. Tên miền mua từ chúng tôi được tính riêng, theo giá hằng năm của nó. Giá hiện tại có trên trang Bảng giá.\n• Giá tính bằng đô la Mỹ. Tùy nơi bạn ở, có thể cộng thêm thuế.\n• Việc thanh toán do đơn vị thanh toán của chúng tôi xử lý. Chúng tôi không bao giờ xem hay lưu đầy đủ thông tin thẻ của bạn.\n• Gói đăng ký và tên miền mua từ chúng tôi sẽ tự động gia hạn cho đến khi bạn hủy. Nếu thanh toán không thành công, chúng tôi sẽ báo cho bạn, và nếu vẫn chưa được xử lý, website có thể tạm ngừng hoạt động cho đến khi thanh toán xong.\n• Nếu thay đổi giá, chúng tôi sẽ báo cho bạn ít nhất 30 ngày trước khi thay đổi ảnh hưởng đến bạn.',
-    zh: '• 通过聊天搭建网站是免费的。网站做好后再付费：一次性付费获取代码（自行托管），或者按月或按年订阅，由我们托管。向我们购买的域名单独按年计费。当前价格见我们的价格页面。\n• 价格以美元计。根据你所在的地区，可能会另加税费。\n• 付款由我们的支付服务商处理。我们不会看到或保存你完整的银行卡信息。\n• 订阅以及向我们购买的域名会自动续订，直到你取消。如果付款失败，我们会通知你；如果问题未解决，你的网站可能会暂时下线，直到付款完成。\n• 如果我们调整价格，会在变动影响你之前至少 30 天通知你。',
-    ja: '• チャットでサイトを作るのは無料です。料金はサイトが完成したときにお支払いいただきます。1 回払いでコードを受け取る（ホスティングはご自身で）か、月額または年額のサブスクリプションで私たちがホスティングします。当社から購入したドメインは、その年額料金で別途請求されます。現在の料金は料金ページをご覧ください。\n• 料金は米ドル建てです。お住まいの地域によっては税金が加算されます。\n• お支払いは当社の決済代行会社が処理します。当社がカード情報の全体を見たり保存したりすることはありません。\n• サブスクリプションと当社から購入したドメインは、解約するまで自動で更新されます。お支払いに失敗した場合はお知らせします。解決されない場合、解決するまでサイトを非公開にすることがあります。\n• 料金を変更する場合は、変更があなたに適用される少なくとも 30 日前にお知らせします。',
-    ru: '• Создавать сайт в чате бесплатно. Платить нужно, когда он готов: либо единоразово, чтобы получить код (размещаете его сами), либо по месячной или годовой подписке, и тогда сайт размещаем мы. Домен, купленный у нас, оплачивается отдельно по его годовой цене. Актуальные цены указаны на странице «Цены».\n• Цены указаны в долларах США. В зависимости от вашего местонахождения может добавляться налог.\n• Платежи обрабатывает наш платёжный провайдер. Мы никогда не видим и не храним полные данные вашей карты.\n• Подписки и купленные у нас домены продлеваются автоматически, пока вы их не отмените. Если платёж не прошёл, мы сообщим вам, а если вопрос не решится, сайт может быть снят с публикации до оплаты.\n• Если мы изменим цены, мы сообщим об этом минимум за 30 дней до того, как изменение вас коснётся.',
-    ko: '• 채팅으로 사이트를 만드는 건 무료예요. 사이트가 완성되면 결제해요: 한 번 결제하고 코드를 받거나(호스팅은 직접), 월간 또는 연간 구독으로 저희가 호스팅해요. 저희에게서 산 도메인은 그 도메인의 연간 가격으로 따로 청구돼요. 현재 가격은 요금 페이지에서 볼 수 있어요.\n• 가격은 미국 달러 기준이에요. 지역에 따라 세금이 추가될 수 있어요.\n• 결제는 저희 결제 대행사가 처리해요. 저희는 카드 전체 정보를 보거나 저장하지 않아요.\n• 구독과 저희에게서 산 도메인은 해지할 때까지 자동으로 갱신돼요. 결제가 실패하면 알려 드리고, 해결되지 않으면 해결될 때까지 사이트가 내려갈 수 있어요.\n• 가격을 바꾸게 되면 변경이 적용되기 최소 30일 전에 알려 드려요.',
+    en: '• Building your site by chatting is free. You pay when you\'re happy with it and want to publish it or get its code. First comes the design, paid once, which includes the site\'s code. Then, if you want us to host the site, a monthly or yearly subscription. A domain bought from us is billed on its own, at its yearly price. Current prices are on our Pricing page.\n• Prices are in Vietnamese dong for customers in Vietnam, and in US dollars everywhere else. They don\'t include tax. Any tax is shown before you pay.\n• Payments are handled by our payment provider. We never see or store your full card details.\n• Subscriptions, and domains bought from us, renew automatically when you pay by card, until you cancel. If a payment fails, we\'ll let you know, and if it isn\'t sorted out, your site may be taken offline until it is.\n• If we change our prices, we\'ll tell you at least 30 days before the change affects you.',
+    vi: '• Bạn có thể tạo website miễn phí bằng cách trò chuyện với Biveit. Khi đã ưng ý và muốn xuất bản website hoặc tải mã nguồn, bạn thanh toán phí thiết kế một lần. Phí này đã bao gồm toàn bộ mã nguồn. Nếu muốn Biveit lưu trữ website, bạn đăng ký thêm gói tháng hoặc gói năm. Tên miền mua qua Biveit được tính phí riêng theo năm. Xem mức phí hiện hành tại Bảng giá.\n• Biveit niêm yết giá bằng đồng Việt Nam cho khách hàng tại Việt Nam và bằng đô la Mỹ cho khách hàng ở các quốc gia khác. Giá chưa bao gồm thuế. Mọi khoản thuế phát sinh sẽ hiển thị trước khi bạn thanh toán.\n• Đối tác thanh toán của Biveit xử lý giao dịch. Biveit không bao giờ xem hoặc lưu đầy đủ thông tin thẻ của bạn.\n• Nếu bạn thanh toán bằng thẻ, gói đăng ký và tên miền mua qua Biveit sẽ tự động gia hạn cho đến khi bạn hủy. Nếu giao dịch không thành công, Biveit sẽ thông báo cho bạn. Website có thể tạm ngừng hoạt động nếu khoản phí vẫn chưa được thanh toán và sẽ hoạt động trở lại khi bạn thanh toán xong.\n• Nếu điều chỉnh giá, Biveit sẽ thông báo cho bạn ít nhất 30 ngày trước khi mức giá mới áp dụng cho bạn.',
+    zh: '• 通过聊天搭建网站是免费的。当你满意并想发布网站或获取代码时再付费。首先是一次性的设计费，其中包含网站代码。之后，如果想由我们托管网站，可按月或按年订阅。向我们购买的域名单独按年计费。当前价格见我们的价格页面。\n• 越南客户的价格以越南盾计，其他地区以美元计。价格不含税，如有税费会在付款前显示。\n• 付款由我们的支付服务商处理。我们不会看到或保存你完整的银行卡信息。\n• 使用银行卡付款时，订阅以及向我们购买的域名会自动续订，直到你取消。如果付款失败，我们会通知你；如果问题未解决，你的网站可能会暂时下线，直到付款完成。\n• 如果我们调整价格，会在变动影响你之前至少 30 天通知你。',
+    ja: '• チャットでサイトを作るのは無料です。仕上がりに満足し、公開またはコードの受け取りを希望されるときにお支払いいただきます。まずデザイン料金を 1 回お支払いいただきます（サイトのコードを含みます）。当社でのホスティングをご希望の場合は、続いて月額または年額のサブスクリプションをお選びいただきます。当社から購入したドメインは、その年額料金で別途請求されます。現在の料金は料金ページをご覧ください。\n• 料金は、ベトナムのお客様はベトナムドン、それ以外の地域のお客様は米ドル建てです。税金は含まれておらず、かかる場合はお支払い前に表示されます。\n• お支払いは当社の決済代行会社が処理します。当社がカード情報の全体を見たり保存したりすることはありません。\n• カードでお支払いの場合、サブスクリプションと当社から購入したドメインは、解約するまで自動で更新されます。お支払いに失敗した場合はお知らせします。解決されない場合、解決するまでサイトを非公開にすることがあります。\n• 料金を変更する場合は、変更があなたに適用される少なくとも 30 日前にお知らせします。',
+    ru: '• Создавать сайт в чате бесплатно. Вы платите, когда сайт вам нравится и вы хотите опубликовать его или получить код. Сначала один раз оплачивается дизайн, в него входит код сайта. Затем, если вы хотите, чтобы сайт размещали мы, нужна месячная или годовая подписка. Домен, купленный у нас, оплачивается отдельно по его годовой цене. Актуальные цены указаны на странице «Цены».\n• Для клиентов во Вьетнаме цены указаны в донгах, для остальных в долларах США. Налог в цены не входит. Если он есть, вы увидите его до оплаты.\n• Платежи обрабатывает наш платёжный провайдер. Мы никогда не видим и не храним полные данные вашей карты.\n• При оплате картой подписки и купленные у нас домены продлеваются автоматически, пока вы их не отмените. Если платёж не прошёл, мы сообщим вам, а если вопрос не решится, сайт может быть снят с публикации до оплаты.\n• Если мы изменим цены, мы сообщим об этом минимум за 30 дней до того, как изменение вас коснётся.',
+    ko: '• 채팅으로 사이트를 만드는 건 무료예요. 마음에 들어서 공개하거나 코드를 받고 싶을 때 결제해요. 먼저 디자인 비용을 한 번 결제하고, 여기에 사이트 코드가 포함돼요. 그다음 저희가 호스팅하길 원하면 월간 또는 연간 구독을 선택해요. 저희에게서 산 도메인은 그 도메인의 연간 가격으로 따로 청구돼요. 현재 가격은 요금 페이지에서 볼 수 있어요.\n• 가격은 베트남 고객에게는 베트남 동, 그 외 지역에서는 미국 달러로 표시돼요. 세금은 포함되어 있지 않으며, 있으면 결제 전에 보여 드려요.\n• 결제는 저희 결제 대행사가 처리해요. 저희는 카드 전체 정보를 보거나 저장하지 않아요.\n• 카드로 결제하면 구독과 저희에게서 산 도메인은 해지할 때까지 자동으로 갱신돼요. 결제가 실패하면 알려 드리고, 해결되지 않으면 해결될 때까지 사이트가 내려갈 수 있어요.\n• 가격을 바꾸게 되면 변경이 적용되기 최소 30일 전에 알려 드려요.',
   },
   terms_domains_title: {
     en: 'Domains',
@@ -3088,12 +3432,12 @@ export default {
     ko: '도메인',
   },
   terms_domains_body: {
-    en: 'On the yearly plan, we cover a domain\'s price up to the amount shown on our Pricing page; if the domain costs more, you pay the difference. Domains are registered through a domain registrar, whose own terms also apply to them.',
-    vi: 'Với gói năm, chúng tôi trả giúp tiền tên miền tới mức ghi trên trang Bảng giá; nếu tên miền đắt hơn, bạn trả phần chênh lệch. Tên miền được đăng ký thông qua một nhà đăng ký tên miền, và các điều khoản của nhà đăng ký đó cũng được áp dụng.',
-    zh: '按年方案下，我们承担域名费用，最多至价格页面所示金额；如果域名更贵，差额由你支付。域名通过域名注册商注册，注册商自己的条款同样适用。',
-    ja: '年額プランでは、料金ページに記載の金額までドメイン代を当社が負担します。それを超える場合は、差額をお支払いいただきます。ドメインはドメイン登録事業者を通じて登録され、その事業者の規約も適用されます。',
-    ru: 'На годовом тарифе мы оплачиваем стоимость домена до суммы, указанной на странице «Цены»; если домен дороже, разницу оплачиваете вы. Домены регистрируются через регистратора доменов, условия которого также к ним применяются.',
-    ko: '연간 요금제에서는 요금 페이지에 표시된 금액까지 도메인 비용을 저희가 부담하고, 도메인이 더 비싸면 차액을 내시면 돼요. 도메인은 도메인 등록 기관을 통해 등록되며, 해당 기관의 약관도 함께 적용돼요.',
+    en: 'With the yearly plan, a domain bought from us is free for its first year if its yearly price is no more than the amount shown on our Pricing page. This applies once per site. A domain that costs more is charged at its full price from the first year. After a free year, the domain renews at its normal price. The domain is registered in your name and stays yours if you leave Biveit. Domains are registered through a domain registrar, whose own terms also apply to them.',
+    vi: 'Với gói năm, mỗi website được miễn phí năm đầu cho một tên miền mua qua Biveit nếu phí hằng năm không vượt quá mức ghi trên trang Bảng giá. Ưu đãi chỉ áp dụng một lần cho mỗi website. Nếu giá tên miền vượt mức này, bạn trả toàn bộ phí ngay từ năm đầu. Sau năm miễn phí, tên miền được gia hạn theo giá thông thường. Tên miền được đăng ký dưới tên bạn và vẫn thuộc về bạn khi bạn ngừng sử dụng Biveit. Các điều khoản của nhà đăng ký tên miền cũng áp dụng cho tên miền của bạn.',
+    zh: '选择按年方案时，如果向我们购买的域名年费不超过价格页面所示金额，首年免费，每个网站限一次。更贵的域名从第一年起按全价收费。免费年度结束后，域名按正常价格续费。域名以你的名义注册，即使你不再使用 Biveit，它仍归你所有。域名通过域名注册商注册，注册商自己的条款同样适用。',
+    ja: '年額プランでは、当社から購入したドメインの年額料金が料金ページに記載の金額以下の場合、初年度が無料になります（1 サイトにつき 1 回）。それより高いドメインは、初年度から通常の全額がかかります。無料の 1 年が終わると、通常料金で更新されます。ドメインはお客様の名義で登録され、Biveit の利用をやめてもお客様のものです。ドメインはドメイン登録事業者を通じて登録され、その事業者の規約も適用されます。',
+    ru: 'На годовом тарифе первый год домена, купленного у нас, бесплатный, если его годовая цена не превышает сумму, указанную на странице «Цены». Это действует один раз для каждого сайта. Более дорогой домен оплачивается полностью с первого года. После бесплатного года домен продлевается по обычной цене. Домен регистрируется на ваше имя и остаётся вашим, даже если вы перестанете пользоваться Biveit. Домены регистрируются через регистратора доменов, условия которого также к ним применяются.',
+    ko: '연간 요금제에서는 저희에게서 산 도메인의 연간 가격이 요금 페이지에 표시된 금액 이하이면 첫해가 무료예요. 사이트당 한 번 적용돼요. 더 비싼 도메인은 첫해부터 전체 가격을 내요. 무료 1년이 끝나면 일반 가격으로 갱신돼요. 도메인은 회원 이름으로 등록되고, Biveit를 그만 써도 계속 회원의 것이에요. 도메인은 도메인 등록 기관을 통해 등록되며, 해당 기관의 약관도 함께 적용돼요.',
   },
   terms_ending_title: {
     en: 'Cancelling and closing your account',
@@ -3104,12 +3448,12 @@ export default {
     ko: '해지와 계정 삭제',
   },
   terms_ending_body: {
-    en: '• You can take your site offline and cancel the monthly fee at any time. It stops at the end of the month you\'ve already paid for.\n• You can ask us to delete your account by emailing {{email}}.\n• We may suspend or close an account that seriously or repeatedly breaks these terms, or if the law requires it.\n• When an account is closed, its websites go offline. We\'ll give you a reasonable chance to save your content first, unless the law or a serious breach means we can\'t.',
-    vi: '• Bạn có thể gỡ website xuống và hủy phí hằng tháng bất cứ lúc nào. Phí sẽ dừng vào cuối tháng mà bạn đã thanh toán.\n• Bạn có thể yêu cầu xóa tài khoản bằng cách gửi email tới {{email}}.\n• Chúng tôi có thể tạm khóa hoặc đóng tài khoản vi phạm nghiêm trọng hoặc nhiều lần các điều khoản này, hoặc khi pháp luật yêu cầu.\n• Khi một tài khoản bị đóng, các website của tài khoản đó sẽ ngừng hoạt động. Chúng tôi sẽ cho bạn thời gian hợp lý để lưu lại nội dung trước, trừ khi pháp luật hoặc một vi phạm nghiêm trọng khiến chúng tôi không thể làm vậy.',
-    zh: '• 你可以随时将网站下线并取消月费。月费会在你已付费的当月结束时停止。\n• 你可以发邮件至 {{email}} 要求删除你的账户。\n• 如果账户严重或多次违反本条款，或法律要求，我们可能会暂停或关闭该账户。\n• 账户关闭后，其网站将会下线。我们会先给你合理的机会保存你的内容，除非法律或严重违规使我们无法这样做。',
-    ja: '• いつでもサイトを非公開にして月額料金を解約できます。お支払い済みの月の終わりに停止します。\n• {{email}} にメールすれば、アカウントの削除を依頼できます。\n• 本規約に重大または繰り返し違反したアカウントや、法律で求められる場合には、アカウントを停止または削除することがあります。\n• アカウントが削除されると、そのウェブサイトは非公開になります。法律や重大な違反によりできない場合を除き、事前にコンテンツを保存するための妥当な機会を設けます。',
-    ru: '• Вы можете в любой момент снять сайт с публикации и отменить ежемесячную плату. Она прекращается в конце уже оплаченного месяца.\n• Чтобы удалить аккаунт, напишите нам на {{email}}.\n• Мы можем заблокировать или закрыть аккаунт, если он серьёзно или неоднократно нарушает эти условия, либо если этого требует закон.\n• Когда аккаунт закрывается, его сайты перестают быть доступны. Мы дадим вам разумную возможность сначала сохранить свои материалы, если только закон или серьёзное нарушение не делают это невозможным.',
-    ko: '• 언제든지 사이트를 내리고 월 요금을 해지할 수 있어요. 이미 결제한 달이 끝나면 요금이 멈춰요.\n• {{email}}로 이메일을 보내 계정 삭제를 요청할 수 있어요.\n• 이 약관을 심각하게 또는 반복해서 어기거나 법이 요구하는 경우, 계정을 정지하거나 삭제할 수 있어요.\n• 계정이 삭제되면 그 계정의 웹사이트도 내려가요. 법이나 심각한 위반 때문에 불가능한 경우가 아니라면, 먼저 콘텐츠를 저장할 수 있는 충분한 기회를 드릴게요.',
+    en: '• You can cancel a monthly or yearly plan, or a domain, at any time. It stops renewing and runs until the end of the period you\'ve already paid for. Your site stays online for 7 more days after its plan ends.\n• You can ask us to delete your account by emailing {{email}}.\n• We may suspend or close an account that seriously or repeatedly breaks these terms, or if the law requires it.\n• When an account is closed, its websites go offline. We\'ll give you a reasonable chance to save your content first, unless the law or a serious breach means we can\'t.',
+    vi: '• Bạn có thể hủy gia hạn gói tháng, gói năm hoặc tên miền bất cứ lúc nào. Dịch vụ vẫn có hiệu lực đến hết kỳ đã thanh toán và sẽ không gia hạn. Website tiếp tục hoạt động thêm 7 ngày sau khi gói lưu trữ kết thúc.\n• Để yêu cầu xóa tài khoản, hãy gửi email đến {{email}}.\n• Biveit có thể tạm khóa hoặc đóng tài khoản nếu bạn vi phạm nghiêm trọng hoặc nhiều lần các điều khoản này, hoặc khi pháp luật yêu cầu.\n• Khi tài khoản bị đóng, các website thuộc tài khoản đó sẽ ngừng hoạt động. Biveit sẽ dành cho bạn một khoảng thời gian hợp lý để sao lưu nội dung trước khi đóng tài khoản, trừ khi quy định pháp luật hoặc tính chất nghiêm trọng của vi phạm khiến chúng tôi không thể làm vậy.',
+    zh: '• 你可以随时取消按月或按年方案，或取消域名。取消后不再续订，并持续到已付费周期结束。方案结束后，你的网站会再保持在线 7 天。\n• 你可以发邮件至 {{email}} 要求删除你的账户。\n• 如果账户严重或多次违反本条款，或法律要求，我们可能会暂停或关闭该账户。\n• 账户关闭后，其网站将会下线。我们会先给你合理的机会保存你的内容，除非法律或严重违规使我们无法这样做。',
+    ja: '• 月額・年額プランやドメインは、いつでも解約できます。以後の更新は行われず、お支払い済みの期間の終わりまで利用できます。プラン終了後も、サイトは 7 日間公開されたままです。\n• {{email}} にメールすれば、アカウントの削除を依頼できます。\n• 本規約に重大または繰り返し違反したアカウントや、法律で求められる場合には、アカウントを停止または削除することがあります。\n• アカウントが削除されると、そのウェブサイトは非公開になります。法律や重大な違反によりできない場合を除き、事前にコンテンツを保存するための妥当な機会を設けます。',
+    ru: '• Вы можете в любой момент отменить месячный или годовой тариф либо домен. Продление прекратится, а услуга будет работать до конца оплаченного периода. После окончания тарифа сайт остаётся в сети ещё 7 дней.\n• Чтобы удалить аккаунт, напишите нам на {{email}}.\n• Мы можем заблокировать или закрыть аккаунт, если он серьёзно или неоднократно нарушает эти условия, либо если этого требует закон.\n• Когда аккаунт закрывается, его сайты перестают быть доступны. Мы дадим вам разумную возможность сначала сохранить свои материалы, если только закон или серьёзное нарушение не делают это невозможным.',
+    ko: '• 월간·연간 요금제나 도메인은 언제든지 해지할 수 있어요. 더 이상 갱신되지 않고, 이미 결제한 기간이 끝날 때까지 유지돼요. 요금제가 끝난 뒤에도 사이트는 7일 동안 더 열려 있어요.\n• {{email}}로 이메일을 보내 계정 삭제를 요청할 수 있어요.\n• 이 약관을 심각하게 또는 반복해서 어기거나 법이 요구하는 경우, 계정을 정지하거나 삭제할 수 있어요.\n• 계정이 삭제되면 그 계정의 웹사이트도 내려가요. 법이나 심각한 위반 때문에 불가능한 경우가 아니라면, 먼저 콘텐츠를 저장할 수 있는 충분한 기회를 드릴게요.',
   },
   terms_availability_title: {
     en: 'Keeping Biveit running',
@@ -3121,7 +3465,7 @@ export default {
   },
   terms_availability_body: {
     en: 'We work hard to keep Biveit and your website online, but we can\'t promise they\'ll never be interrupted, for example during maintenance or an outage at one of our providers. Biveit is provided as is. Please keep your own copies of anything important you give us.',
-    vi: 'Chúng tôi luôn cố gắng để Biveit và website của bạn hoạt động ổn định, nhưng không thể cam kết sẽ không bao giờ bị gián đoạn, chẳng hạn khi bảo trì hoặc khi một nhà cung cấp của chúng tôi gặp sự cố. Biveit được cung cấp theo hiện trạng. Hãy tự lưu bản sao của những gì quan trọng mà bạn gửi cho chúng tôi.',
+    vi: 'Biveit luôn cố gắng duy trì hoạt động ổn định của dịch vụ và website của bạn. Tuy vậy, dịch vụ có thể bị gián đoạn, chẳng hạn trong thời gian bảo trì hoặc khi nhà cung cấp gặp sự cố. Biveit được cung cấp theo hiện trạng. Bạn nên tự lưu bản sao các tài liệu quan trọng đã gửi cho Biveit.',
     zh: '我们会尽力保持 Biveit 和你的网站在线，但无法保证永不中断，例如在维护期间或我们的某个服务商出现故障时。Biveit 按现状提供。请自行保留你提供给我们的重要内容的副本。',
     ja: 'Biveit とあなたのウェブサイトが稼働し続けるよう努めていますが、メンテナンス中や提携事業者の障害時などに中断が一切ないことは約束できません。Biveit は現状のまま提供されます。私たちに渡した重要なものは、ご自身でも控えを保管してください。',
     ru: 'Мы стараемся, чтобы Biveit и ваш сайт всегда работали, но не можем обещать, что не будет перерывов, например во время техобслуживания или сбоя у одного из наших поставщиков. Biveit предоставляется как есть. Пожалуйста, храните у себя копии всего важного, что вы нам передаёте.',
@@ -3137,7 +3481,7 @@ export default {
   },
   terms_liability_body: {
     en: 'As far as the law allows, Biveit isn\'t liable for indirect or consequential losses, such as lost profits, revenue or data. Our total liability to you for anything related to Biveit is limited to the amount you paid us in the 12 months before the claim. Nothing in these terms limits rights you have as a consumer that the law doesn\'t allow to be limited.',
-    vi: 'Trong phạm vi pháp luật cho phép, Biveit không chịu trách nhiệm cho các thiệt hại gián tiếp hoặc hệ quả, chẳng hạn mất lợi nhuận, doanh thu hoặc dữ liệu. Tổng trách nhiệm của chúng tôi đối với bạn về mọi vấn đề liên quan đến Biveit được giới hạn ở số tiền bạn đã trả cho chúng tôi trong 12 tháng trước khi phát sinh yêu cầu. Không điều nào trong các điều khoản này giới hạn những quyền của bạn với tư cách người tiêu dùng mà pháp luật không cho phép giới hạn.',
+    vi: 'Trong phạm vi pháp luật cho phép, Biveit không chịu trách nhiệm đối với thiệt hại gián tiếp hoặc thiệt hại hệ quả, chẳng hạn như mất lợi nhuận, doanh thu hoặc dữ liệu. Tổng trách nhiệm của Biveit đối với bạn về mọi vấn đề liên quan đến dịch vụ không vượt quá số tiền bạn đã trả cho Biveit trong 12 tháng trước khi phát sinh yêu cầu. Các điều khoản này không hạn chế bất kỳ quyền nào của người tiêu dùng mà pháp luật không cho phép hạn chế.',
     zh: '在法律允许的范围内，Biveit 不对间接或附带损失负责，例如利润、收入或数据的损失。对于与 Biveit 相关的任何事项，我们对你的全部责任以你在提出索赔前 12 个月内向我们支付的金额为限。本条款中的任何内容都不会限制你作为消费者依法不可被限制的权利。',
     ja: '法律で認められる範囲で、Biveit は逸失利益、収益やデータの損失などの間接的または派生的な損害について責任を負いません。Biveit に関連するあらゆる事項についての当社の責任の総額は、請求の前 12 か月間にあなたが当社に支払った金額を上限とします。本規約のいかなる内容も、法律上制限できない消費者としての権利を制限するものではありません。',
     ru: 'В пределах, допустимых законом, Biveit не несёт ответственности за косвенные убытки, например упущенную прибыль, потерю дохода или данных. Наша общая ответственность перед вами по всем вопросам, связанным с Biveit, ограничена суммой, которую вы заплатили нам за 12 месяцев до предъявления претензии. Ничто в этих условиях не ограничивает ваши права потребителя, которые по закону ограничивать нельзя.',
@@ -3153,7 +3497,7 @@ export default {
   },
   terms_changes_body: {
     en: 'If we change these terms, we\'ll update the date at the top of this page. If a change matters, we\'ll let you know in the app or by email before it takes effect. If you keep using Biveit after that, you accept the new terms.',
-    vi: 'Nếu thay đổi các điều khoản này, chúng tôi sẽ cập nhật ngày ở đầu trang. Nếu thay đổi quan trọng, chúng tôi sẽ thông báo trong ứng dụng hoặc qua email trước khi có hiệu lực. Nếu bạn tiếp tục sử dụng Biveit sau đó, nghĩa là bạn chấp nhận các điều khoản mới.',
+    vi: 'Khi sửa đổi các điều khoản này, Biveit sẽ cập nhật ngày ở đầu trang. Với những thay đổi quan trọng, chúng tôi sẽ thông báo trong ứng dụng hoặc qua email trước khi thay đổi có hiệu lực. Nếu tiếp tục sử dụng Biveit sau thời điểm đó, bạn đồng ý với các điều khoản mới.',
     zh: '如果我们修改本条款，会更新本页顶部的日期。如有重要变更，我们会在变更生效前通过应用内或电子邮件通知你。此后继续使用 Biveit，即表示你接受新条款。',
     ja: '本規約を変更した場合は、このページ上部の日付を更新します。重要な変更の場合は、適用前にアプリ内またはメールでお知らせします。その後も Biveit を利用し続けた場合、新しい規約に同意したものとみなされます。',
     ru: 'Если мы изменим эти условия, мы обновим дату вверху страницы. О существенных изменениях мы сообщим в приложении или по электронной почте до того, как они вступят в силу. Продолжая пользоваться Biveit после этого, вы принимаете новые условия.',
@@ -3169,11 +3513,459 @@ export default {
   },
   terms_contact_body: {
     en: 'Questions about these terms? Email us at {{email}}.',
-    vi: 'Có thắc mắc về các điều khoản này? Hãy gửi email cho chúng tôi tại {{email}}.',
+    vi: 'Nếu có câu hỏi về Điều khoản dịch vụ, hãy gửi email đến {{email}}.',
     zh: '对本条款有疑问？请发邮件至 {{email}}。',
     ja: '本規約についてご質問があれば、{{email}} までメールでお問い合わせください。',
     ru: 'Есть вопросы об этих условиях? Напишите нам на {{email}}.',
     ko: '약관에 대해 궁금한 점이 있나요? {{email}}로 이메일을 보내 주세요.',
+  },
+  policy_company_title: {
+    en: 'Company information',
+    vi: 'Thông tin công ty',
+    zh: '公司信息',
+    ja: '会社情報',
+    ru: 'О компании',
+    ko: '회사 정보',
+  },
+  policy_company_intro: {
+    en: 'Biveit is owned and run by the company below.',
+    vi: 'Công ty dưới đây sở hữu và vận hành Biveit.',
+  },
+  policy_company_details_title: {
+    en: 'Company details',
+    vi: 'Thông tin doanh nghiệp',
+  },
+  policy_company_details_body: {
+    en: 'Company name: {{companyName}}\nHead office: {{companyAddress}}\nLegal representative: {{companyRepresentative}}\nBusiness registration / tax code: {{companyRegistrationNumber}}\nIssued on: {{companyRegistrationDate}}\nIssued by: {{companyRegistrationIssuer}}',
+    vi: 'Tên công ty: {{companyName}}\nĐịa chỉ trụ sở chính: {{companyAddress}}\nNgười đại diện theo pháp luật: {{companyRepresentative}}\nMã số doanh nghiệp / Mã số thuế: {{companyRegistrationNumber}}\nNgày cấp: {{companyRegistrationDate}}\nNơi cấp: {{companyRegistrationIssuer}}',
+  },
+  policy_company_contact_title: {
+    en: 'How to reach us',
+    vi: 'Thông tin liên hệ',
+  },
+  policy_company_contact_body: {
+    en: 'Email: {{email}}\nPhone: {{companyPhone}}',
+    vi: 'Email: {{email}}\nĐiện thoại: {{companyPhone}}',
+  },
+  policy_pricing_title: {
+    en: 'Price Policy',
+    vi: 'Chính sách giá',
+    zh: '价格政策',
+    ja: '価格ポリシー',
+    ru: 'Ценовая политика',
+    ko: '가격 정책',
+  },
+  policy_pricing_intro: {
+    en: 'This page explains what our prices cover. The amounts themselves are on our Pricing page, and you always see them again before you pay.',
+    vi: 'Chính sách này giải thích các khoản phí khi sử dụng Biveit. Bạn có thể xem mức phí hiện hành tại Bảng giá và kiểm tra lại từng khoản trước khi thanh toán.',
+  },
+  policy_pricing_items_title: {
+    en: 'What you pay for',
+    vi: 'Các khoản phí',
+  },
+  policy_pricing_items_body: {
+    en: '• Building your site by chatting with the AI: free.\n• The design, paid once, when you\'re happy with your site and want to publish it or get its code. You can choose AI design, or design with a specialist.\n• Hosting, if you want us to keep your site online: a monthly or yearly plan, on top of the design.\n• A domain, if you buy one from us: its own yearly price, on top of the plan. On the yearly plan, the first year is free for a domain up to the price shown on our Pricing page, once per site.',
+    vi: '• Tạo website bằng cách trò chuyện với trợ lý AI hoàn toàn miễn phí.\n• Phí thiết kế chỉ trả một lần khi bạn đã ưng ý và muốn xuất bản website hoặc tải mã nguồn. Bạn có thể chọn thiết kế cùng AI hoặc cùng chuyên gia.\n• Nếu muốn Biveit vận hành website, bạn đăng ký thêm gói lưu trữ theo tháng hoặc theo năm. Phí lưu trữ được tính riêng với phí thiết kế.\n• Tên miền mua qua Biveit có phí riêng tính theo năm. Gói năm miễn phí năm đầu cho tên miền có giá không vượt quá mức ghi trên trang Bảng giá. Ưu đãi chỉ áp dụng một lần cho mỗi website.',
+  },
+  policy_pricing_included_title: {
+    en: 'What the price includes',
+    vi: 'Quyền lợi theo từng dịch vụ',
+  },
+  policy_pricing_included_body: {
+    en: '• Design: your website\'s full source code, and changes with the AI assistant for 30 days.\n• Hosting plan: running your site on our servers with a secure connection (HTTPS), and the AI assistant for as long as the plan runs.\n• Domain: registering it in your name for one year.',
+    vi: '• Phí thiết kế bao gồm toàn bộ mã nguồn website và 30 ngày chỉnh sửa với trợ lý AI.\n• Gói lưu trữ bao gồm việc vận hành website trên máy chủ của Biveit, kết nối bảo mật HTTPS và quyền sử dụng trợ lý AI trong suốt thời hạn gói.\n• Phí tên miền bao gồm việc đăng ký tên miền dưới tên bạn trong một năm.',
+  },
+  policy_pricing_excluded_title: {
+    en: 'What the price does not include',
+    vi: 'Các khoản chưa bao gồm trong giá',
+  },
+  policy_pricing_excluded_body: {
+    en: '• Tax. Our prices are shown before tax. Any tax is added when you pay, and you see the total before you confirm.\n• Fees your own bank may charge, for example for paying in a foreign currency.\nThere is nothing to ship, so there are no delivery costs. We don\'t charge set-up fees.',
+    vi: '• Giá niêm yết chưa bao gồm thuế. Nếu có thuế, bạn sẽ thấy tổng tiền đã bao gồm thuế trước khi xác nhận thanh toán.\n• Ngân hàng của bạn có thể thu thêm phí, chẳng hạn như phí giao dịch ngoại tệ.\nBiveit cung cấp dịch vụ trực tuyến nên không có phí vận chuyển. Chúng tôi cũng không thu phí cài đặt ban đầu.',
+  },
+  policy_pricing_currency_title: {
+    en: 'Currency',
+    vi: 'Loại tiền tệ',
+  },
+  policy_pricing_currency_body: {
+    en: 'Customers in Vietnam see and pay prices in Vietnamese dong. Customers elsewhere see and pay prices in US dollars.',
+    vi: 'Khách hàng tại Việt Nam xem giá và thanh toán bằng đồng Việt Nam. Khách hàng ở các quốc gia khác xem giá và thanh toán bằng đô la Mỹ.',
+  },
+  policy_pricing_sales_title: {
+    en: 'Sales',
+    vi: 'Khuyến mại',
+  },
+  policy_pricing_sales_body: {
+    en: 'When something is on sale, we show the usual price crossed out beside the price you pay. The current sale runs from [sale start date] to [sale end date].',
+    vi: 'Khi có khuyến mại, Biveit hiển thị giá gốc có gạch ngang bên cạnh giá ưu đãi. Chương trình khuyến mại hiện tại áp dụng từ [ngày bắt đầu khuyến mại] đến [ngày kết thúc khuyến mại].',
+  },
+  policy_pricing_changes_title: {
+    en: 'If a price changes',
+    vi: 'Thay đổi giá',
+  },
+  policy_pricing_changes_body: {
+    en: 'A new price never changes something you\'ve already paid for. If the price of your plan or domain goes up, we tell you at least 30 days before your next renewal, so you can cancel first.',
+    vi: 'Giá mới không áp dụng cho các khoản bạn đã thanh toán. Nếu tăng phí gói dịch vụ hoặc tên miền, Biveit sẽ thông báo ít nhất 30 ngày trước kỳ gia hạn tiếp theo để bạn có thể hủy gia hạn nếu muốn.',
+  },
+  policy_payment_title: {
+    en: 'Payment Policy',
+    vi: 'Chính sách thanh toán',
+    zh: '付款政策',
+    ja: 'お支払いポリシー',
+    ru: 'Политика оплаты',
+    ko: '결제 정책',
+  },
+  policy_payment_intro: {
+    en: 'How you can pay, when you\'re charged, and how you get your money back.',
+    vi: 'Chính sách này giải thích các phương thức thanh toán, thời điểm thu phí và cách Biveit hoàn tiền.',
+  },
+  policy_payment_methods_title: {
+    en: 'Ways to pay',
+    vi: 'Phương thức thanh toán',
+  },
+  policy_payment_methods_body: {
+    en: '• In US dollars: by card, on the secure page of our payment provider, Polar. Your card details go straight to Polar. We never see or store your full card number.\n• In Vietnamese dong: [payment method in Vietnam, and how to use it].',
+    vi: '• Khi thanh toán bằng đô la Mỹ, bạn dùng thẻ trên trang thanh toán bảo mật của Polar. Thông tin thẻ được gửi trực tiếp đến Polar. Biveit không bao giờ xem hoặc lưu số thẻ đầy đủ của bạn.\n• Thanh toán bằng đồng Việt Nam: [phương thức thanh toán tại Việt Nam và hướng dẫn thực hiện].',
+  },
+  policy_payment_steps_title: {
+    en: 'How an order works',
+    vi: 'Các bước đặt hàng',
+  },
+  policy_payment_steps_body: {
+    en: '1. Choose your design, your plan and your domain.\n2. Check your order: every item, its price, any discount, and what renews and when. You can go back and change it.\n3. Agree to our terms and continue to payment, where you see the total including tax.\n4. Pay for the design, then the plan, then the domain. Each is a separate payment, and you can stop after any of them.\n5. We confirm each payment on screen, and you get a receipt by email. You can look up every order in your account, under Your orders.',
+    vi: '1. Chọn gói thiết kế, gói lưu trữ và tên miền theo nhu cầu.\n2. Kiểm tra từng dịch vụ, giá, ưu đãi (nếu có), các khoản tự động gia hạn và ngày gia hạn. Bạn có thể quay lại để thay đổi lựa chọn.\n3. Đồng ý với các điều khoản và chuyển đến trang thanh toán để xem tổng tiền đã bao gồm thuế.\n4. Thanh toán lần lượt phí thiết kế, phí lưu trữ và phí tên miền. Mỗi khoản là một giao dịch riêng. Bạn có thể dừng sau bất kỳ giao dịch nào.\n5. Biveit xác nhận từng giao dịch trên màn hình và gửi biên nhận qua email. Bạn có thể xem lại tất cả đơn hàng trong mục Đơn hàng của bạn trên trang tài khoản.',
+  },
+  policy_payment_renewals_title: {
+    en: 'Renewals',
+    vi: 'Gia hạn',
+  },
+  policy_payment_renewals_body: {
+    en: '• Paid by card, plans and domains renew automatically at the end of each period until you cancel. You can cancel at any time from your profile page.\n• Paid in Vietnamese dong: [how renewals work for this payment method].\n• The design is paid once and never renews.',
+    vi: '• Nếu bạn thanh toán bằng thẻ, gói lưu trữ và tên miền sẽ tự động gia hạn vào cuối mỗi kỳ cho đến khi bạn hủy. Bạn có thể hủy gia hạn bất cứ lúc nào trên trang Hồ sơ.\n• Nếu bạn thanh toán bằng đồng Việt Nam: [cách gia hạn với phương thức thanh toán này].\n• Bạn chỉ trả phí thiết kế một lần. Khoản phí này không tự động gia hạn.',
+  },
+  policy_payment_failed_title: {
+    en: 'If a payment fails',
+    vi: 'Khi thanh toán không thành công',
+  },
+  policy_payment_failed_body: {
+    en: 'You aren\'t charged for a payment that fails, and you can try again. If a renewal fails, it is tried again and your site stays online in the meantime. If it still can\'t be paid and the plan ends, your site stays online for 7 more days, then goes offline until you start a plan again.',
+    vi: 'Bạn không bị trừ tiền nếu giao dịch không thành công và có thể thanh toán lại. Nếu lần thanh toán khi gia hạn không thành công, hệ thống sẽ thử lại. Website vẫn hoạt động trong thời gian này. Nếu vẫn không thể thu phí và gói lưu trữ kết thúc, website sẽ hoạt động thêm 7 ngày rồi tạm ngừng cho đến khi bạn đăng ký lại.',
+  },
+  policy_payment_refunds_title: {
+    en: 'How refunds are paid',
+    vi: 'Phương thức hoàn tiền',
+  },
+  policy_payment_refunds_body: {
+    en: 'We send refunds back to the same card or account you paid with, in the same currency, within 7 to 14 working days after we approve them. When you can get one is explained in our Cancellation and Refund Policy.',
+    vi: 'Trong vòng 7 đến 14 ngày làm việc kể từ khi chấp thuận yêu cầu, Biveit sẽ hoàn tiền về thẻ hoặc tài khoản bạn đã dùng để thanh toán, bằng loại tiền tệ ban đầu. Xem Chính sách hủy dịch vụ và hoàn tiền để biết các trường hợp được hoàn tiền.',
+  },
+  policy_payment_points_title: {
+    en: 'Points and vouchers',
+    vi: 'Điểm thưởng và phiếu ưu đãi',
+  },
+  policy_payment_points_body: {
+    en: 'We don\'t have a points, cashback or voucher programme.',
+    vi: 'Biveit không có chương trình tích điểm, hoàn tiền khi mua hàng hoặc tặng phiếu ưu đãi.',
+  },
+  policy_service_title: {
+    en: 'Service Delivery Policy',
+    vi: 'Chính sách cung cấp dịch vụ',
+    zh: '服务提供政策',
+    ja: 'サービス提供ポリシー',
+    ru: 'Порядок оказания услуг',
+    ko: '서비스 제공 정책',
+  },
+  policy_service_intro: {
+    en: 'What you get, how and when you get it, and the limits that apply. Biveit is an online service: nothing is shipped.',
+    vi: 'Biveit cung cấp dịch vụ trực tuyến và không giao hàng hóa. Chính sách này nêu rõ nội dung dịch vụ, cách thức cung cấp, thời hạn và các giới hạn áp dụng.',
+  },
+  policy_service_use_title: {
+    en: 'How it works',
+    vi: 'Cách sử dụng dịch vụ',
+  },
+  policy_service_use_body: {
+    en: '1. Describe your business and the website you want.\n2. Plan it with the AI assistant, and approve the plan.\n3. The assistant builds your site. You see it as a preview and ask for changes by chatting.\n4. When you\'re happy with it, choose your design, and a plan if you want us to host it.\n5. We put your site online, or you download its code and host it yourself.',
+    vi: '1. Giới thiệu sản phẩm hoặc dịch vụ của bạn và mô tả website bạn muốn tạo.\n2. Cùng trợ lý AI lập kế hoạch và duyệt kế hoạch.\n3. Trong khi trợ lý tạo website, bạn có thể xem trước và nhắn yêu cầu chỉnh sửa.\n4. Khi đã ưng ý, hãy chọn gói thiết kế. Nếu muốn Biveit vận hành website, hãy chọn thêm gói lưu trữ.\n5. Biveit xuất bản website cho bạn hoặc bạn tải mã nguồn về để tự vận hành.',
+  },
+  policy_service_delivery_title: {
+    en: 'When you get it',
+    vi: 'Thời gian cung cấp dịch vụ',
+  },
+  policy_service_delivery_body: {
+    en: '• AI design: you can download your site\'s code as soon as your payment is confirmed.\n• Design with a specialist: [when the specialist starts, how long it takes, and how many rounds of changes are included].\n• Hosting: we start putting your site online as soon as your payment is confirmed and its domain is ready, and finish within 24 hours.\n• A domain bought from us: we register it as soon as your payment is confirmed, within 24 hours. It can then take a little longer to work everywhere on the internet.\n• A domain you already own: your site goes online once you\'ve pointed the domain to us. We show you how.',
+    vi: '• Thiết kế cùng AI: Bạn có thể tải mã nguồn ngay sau khi giao dịch được xác nhận.\n• Thiết kế cùng chuyên gia: [thời điểm chuyên gia bắt đầu, thời gian thực hiện và số lần chỉnh sửa].\n• Lưu trữ website: Ngay khi giao dịch được xác nhận và tên miền đã sẵn sàng, Biveit sẽ bắt đầu xuất bản website và hoàn tất trong vòng 24 giờ.\n• Tên miền mua qua Biveit: Biveit bắt đầu đăng ký ngay sau khi giao dịch được xác nhận và hoàn tất trong vòng 24 giờ. Sau đó, tên miền có thể cần thêm thời gian để hoạt động trên toàn mạng Internet.\n• Tên miền có sẵn: Website sẽ hoạt động sau khi bạn trỏ tên miền về hệ thống của Biveit. Chúng tôi sẽ hướng dẫn bạn từng bước.',
+  },
+  policy_service_duration_title: {
+    en: 'How long it lasts',
+    vi: 'Thời hạn sử dụng',
+  },
+  policy_service_duration_body: {
+    en: '• Your site\'s code: yours to download for as long as you have your account.\n• Changes with the AI assistant: 30 days from paying for the design, or for as long as a plan runs.\n• Hosting: one month or one year at a time, for as long as you renew it.\n• Domain: one year at a time, for as long as you renew it.',
+    vi: '• Bạn có thể tải mã nguồn website bất cứ lúc nào trong thời gian còn tài khoản Biveit.\n• Bạn có thể chỉnh sửa website với trợ lý AI trong 30 ngày kể từ khi thanh toán phí thiết kế hoặc trong suốt thời gian gói lưu trữ còn hiệu lực.\n• Gói lưu trữ có thời hạn một tháng hoặc một năm và có thể gia hạn theo từng kỳ.\n• Tên miền có thời hạn một năm và có thể gia hạn hằng năm.',
+  },
+  policy_service_devices_title: {
+    en: 'Devices',
+    vi: 'Thiết bị hỗ trợ',
+  },
+  policy_service_devices_body: {
+    en: 'Biveit works in an up-to-date web browser on a computer, tablet or phone, with an internet connection. There is nothing to install, and no limit on how many of your devices you use at the same time.',
+    vi: 'Bạn có thể sử dụng Biveit trên máy tính, máy tính bảng hoặc điện thoại có kết nối Internet và trình duyệt web đã cập nhật. Bạn không cần cài đặt thêm phần mềm và có thể dùng Biveit trên nhiều thiết bị cùng lúc mà không bị giới hạn số lượng.',
+  },
+  policy_service_limits_title: {
+    en: 'Conditions and limits',
+    vi: 'Điều kiện và giới hạn',
+  },
+  policy_service_limits_body: {
+    en: '• Age: you need to be at least 16.\n• Where: Biveit is available online wherever you are, at any time of day, unless the law where you live doesn\'t allow it.\n• What: there are websites we don\'t build. They\'re listed in our Terms of Service.\n• How many: each site has one design, one running plan, and one domain bought from us at a time.\n• AI changes are subject to fair use: we may slow down or pause use far beyond what one website normally needs.',
+    vi: '• Bạn phải từ 16 tuổi trở lên để sử dụng Biveit.\n• Bạn có thể sử dụng Biveit trực tuyến mọi lúc, mọi nơi, trừ khi pháp luật nơi bạn sinh sống không cho phép.\n• Điều khoản dịch vụ liệt kê các loại website mà Biveit không hỗ trợ xây dựng.\n• Tại mỗi thời điểm, mỗi website chỉ được có một gói thiết kế, một gói lưu trữ còn hiệu lực và một tên miền mua qua Biveit.\n• Việc chỉnh sửa bằng AI phải tuân thủ chính sách sử dụng hợp lý. Biveit có thể giảm tốc độ xử lý hoặc tạm dừng tính năng này nếu mức sử dụng vượt xa nhu cầu thông thường của một website.',
+  },
+  policy_service_interruptions_title: {
+    en: 'Interruptions',
+    vi: 'Gián đoạn dịch vụ',
+  },
+  policy_service_interruptions_body: {
+    en: 'Biveit or your site may be unavailable for a while during maintenance, a fault at us or one of our providers, or events outside our control. We fix faults as quickly as we can, and tell you ahead of planned work that would take your site offline.',
+    vi: 'Bạn có thể tạm thời không truy cập được Biveit hoặc website của mình trong thời gian bảo trì, khi hệ thống của Biveit hoặc nhà cung cấp gặp sự cố, hoặc khi xảy ra sự kiện bất khả kháng. Chúng tôi sẽ khắc phục sự cố sớm nhất có thể và thông báo trước nếu kế hoạch bảo trì làm gián đoạn hoạt động của website.',
+  },
+  policy_refund_title: {
+    en: 'Cancellation and Refund Policy',
+    vi: 'Chính sách hủy dịch vụ và hoàn tiền',
+    zh: '取消与退款政策',
+    ja: '解約・返金ポリシー',
+    ru: 'Отмена и возврат средств',
+    ko: '해지 및 환불 정책',
+  },
+  policy_refund_intro: {
+    en: 'How to stop a service, what happens then, and when you get money back.',
+    vi: 'Chính sách này hướng dẫn cách hủy dịch vụ, giải thích những thay đổi sau khi hủy và quy định các trường hợp được hoàn tiền.',
+  },
+  policy_refund_cancel_title: {
+    en: 'How to cancel',
+    vi: 'Cách hủy dịch vụ',
+  },
+  policy_refund_cancel_body: {
+    en: '• Paid by card: cancel your plan or domain at any time from your profile page, under billing. It takes effect right away and needs no approval.\n• Or email {{email}} from your account\'s email address, with your project\'s name. We reply within 24 hours to confirm.\nYou don\'t have to give a reason.',
+    vi: '• Nếu thanh toán bằng thẻ, bạn có thể hủy gia hạn gói lưu trữ hoặc tên miền bất cứ lúc nào trong mục Thanh toán trên trang Hồ sơ. Yêu cầu có hiệu lực ngay và không cần chờ duyệt.\n• Bạn cũng có thể dùng địa chỉ email đã đăng ký để gửi yêu cầu đến {{email}}. Hãy ghi rõ tên dự án. Biveit sẽ gửi xác nhận trong vòng 24 giờ.\nBạn không cần nêu lý do hủy.',
+  },
+  policy_refund_effect_title: {
+    en: 'When it ends',
+    vi: 'Thời điểm kết thúc dịch vụ',
+  },
+  policy_refund_effect_body: {
+    en: '• When you cancel, the service stops renewing and runs until the end of the period you\'ve paid for. The agreement for it ends that day. You aren\'t charged again.\n• If you ask for a refund of the remaining time instead, it ends on the day we approve the refund.',
+    vi: '• Khi bạn hủy gia hạn, dịch vụ vẫn hoạt động đến hết kỳ đã thanh toán. Hợp đồng cho dịch vụ đó chấm dứt vào cuối kỳ. Bạn không phải trả thêm phí.\n• Nếu bạn yêu cầu hoàn tiền cho thời gian chưa sử dụng, dịch vụ kết thúc vào ngày Biveit chấp thuận yêu cầu hoàn tiền.',
+  },
+  policy_refund_after_title: {
+    en: 'What happens afterwards',
+    vi: 'Sau khi dịch vụ kết thúc',
+  },
+  policy_refund_after_body: {
+    en: '• Your site stays online for 7 more days after the plan ends, then goes offline.\n• Your project stays in your account, and you can still download the code you paid for.\n• A domain bought from us is yours. You can keep it, or move it to another provider.\n• To have your account and personal information deleted, email {{email}}.',
+    vi: '• Website tiếp tục hoạt động thêm 7 ngày kể từ khi gói lưu trữ kết thúc rồi ngừng hoạt động.\n• Dự án vẫn được lưu trong tài khoản. Bạn vẫn có thể tải mã nguồn đã thanh toán.\n• Bạn vẫn sở hữu tên miền đã mua qua Biveit và có thể giữ lại hoặc chuyển sang nhà cung cấp khác.\n• Để yêu cầu xóa tài khoản và thông tin cá nhân, hãy gửi email đến {{email}}.',
+  },
+  policy_refund_refunds_title: {
+    en: 'When you get a refund',
+    vi: 'Các trường hợp được hoàn tiền',
+  },
+  policy_refund_refunds_body: {
+    en: '• AI design: a full refund within 7 days of paying, if you haven\'t downloaded the code or published the site. After that, only for a fault we can\'t fix.\n• Design with a specialist: a full refund before the specialist starts work; 50% after that, until you get the first draft; after the first draft, none, unless we fail to deliver what was agreed.\n• Monthly plan: your first payment back within 7 days of paying. After that, cancel at any time and the plan runs to the end of the paid month.\n• Yearly plan: a full refund within 14 days of paying. After that, we refund the full months you haven\'t used. If you got a domain\'s free first year with the plan, we take that domain\'s normal yearly price off the refund, because the domain stays yours.\n• Domain: no refund once it\'s registered, because the registrar can\'t take it back. If it can\'t be registered, you get all your money back.',
+    vi: '• Thiết kế cùng AI: Trong vòng 7 ngày kể từ ngày thanh toán, bạn được hoàn toàn bộ phí nếu chưa tải mã nguồn và chưa xuất bản website. Sau thời hạn này, Biveit chỉ hoàn tiền khi có lỗi mà chúng tôi không thể khắc phục.\n• Thiết kế cùng chuyên gia: Bạn được hoàn toàn bộ phí nếu chuyên gia chưa bắt đầu công việc. Từ khi chuyên gia bắt đầu đến trước khi bạn nhận bản thiết kế đầu tiên, mức hoàn tiền là 50%. Sau khi bạn nhận bản thiết kế đầu tiên, Biveit chỉ hoàn tiền nếu chúng tôi không thực hiện đúng thỏa thuận.\n• Gói tháng: Bạn được hoàn lại khoản thanh toán đầu tiên trong vòng 7 ngày kể từ ngày thanh toán. Sau đó, bạn có thể hủy gia hạn bất cứ lúc nào và tiếp tục sử dụng đến hết tháng đã thanh toán.\n• Gói năm: Bạn được hoàn toàn bộ phí trong vòng 14 ngày kể từ ngày thanh toán. Sau đó, Biveit hoàn tiền cho các tháng trọn vẹn chưa sử dụng. Nếu gói của bạn được miễn phí tên miền năm đầu, Biveit sẽ trừ phí một năm theo giá thông thường của tên miền đó vì bạn vẫn sở hữu tên miền.\n• Tên miền: Sau khi đăng ký thành công, bạn không được hoàn phí vì nhà đăng ký không thể thu hồi tên miền. Nếu đăng ký không thành công, bạn được hoàn toàn bộ phí.',
+  },
+  policy_refund_fault_title: {
+    en: 'If it\'s our fault',
+    vi: 'Khi Biveit có lỗi',
+  },
+  policy_refund_fault_body: {
+    en: 'If we don\'t provide what you paid for, we refund all of it, or the part you didn\'t get, whatever the time limits above say. The same goes if you were charged twice or by mistake.',
+    vi: 'Nếu Biveit không cung cấp đúng dịch vụ bạn đã thanh toán, chúng tôi sẽ hoàn toàn bộ phí hoặc hoàn phần phí tương ứng với dịch vụ bạn chưa nhận được, kể cả khi đã quá các thời hạn trên. Quy định này cũng áp dụng nếu bạn bị tính phí hai lần hoặc tính sai phí.',
+  },
+  policy_refund_process_title: {
+    en: 'How to ask for a refund',
+    vi: 'Cách yêu cầu hoàn tiền',
+  },
+  policy_refund_process_body: {
+    en: '1. Email {{email}} from your account\'s email address. Tell us the project, what you paid for, and why you\'d like a refund.\n2. We reply within 24 hours.\n3. We decide within 3 to 7 days, and tell you why if the answer is no.\n4. Your money goes back to the card or account you paid with, within 7 to 14 working days after we approve it. We don\'t charge for this.',
+    vi: '1. Dùng địa chỉ email đã đăng ký để gửi yêu cầu đến {{email}}. Hãy ghi rõ tên dự án, khoản đã thanh toán và lý do yêu cầu hoàn tiền.\n2. Biveit sẽ phản hồi trong vòng 24 giờ.\n3. Trong vòng 3 đến 7 ngày, chúng tôi sẽ thông báo quyết định và nêu rõ lý do nếu từ chối.\n4. Trong vòng 7 đến 14 ngày làm việc kể từ khi chấp thuận yêu cầu, Biveit sẽ hoàn tiền về thẻ hoặc tài khoản bạn đã dùng để thanh toán. Biveit không thu phí hoàn tiền.',
+  },
+  policy_refund_by_us_title: {
+    en: 'If we end a service',
+    vi: 'Khi Biveit chấm dứt dịch vụ',
+  },
+  policy_refund_by_us_body: {
+    en: '• If we stop offering something you\'ve paid for, we tell you at least 30 days ahead and refund the time you haven\'t used.\n• If an account seriously or repeatedly breaks our Terms of Service, or the law requires it, we may stop the service. Where we can, we tell you first and give you a chance to fix it. In these cases we don\'t refund the current period, unless the law says we must.',
+    vi: '• Nếu ngừng cung cấp dịch vụ bạn đã thanh toán, Biveit sẽ thông báo trước ít nhất 30 ngày và hoàn tiền cho thời gian chưa sử dụng.\n• Biveit có thể ngừng cung cấp dịch vụ nếu tài khoản vi phạm nghiêm trọng hoặc nhiều lần Điều khoản dịch vụ, hoặc khi pháp luật yêu cầu. Khi có thể, chúng tôi sẽ thông báo trước và cho bạn cơ hội khắc phục. Trong các trường hợp này, chúng tôi không hoàn phí cho kỳ hiện tại, trừ khi pháp luật có quy định khác.',
+  },
+  policy_complaints_title: {
+    en: 'Complaints',
+    vi: 'Giải quyết khiếu nại',
+    zh: '投诉处理',
+    ja: '苦情・ご意見',
+    ru: 'Жалобы и обращения',
+    ko: '불만 처리',
+  },
+  policy_complaints_intro: {
+    en: 'Something went wrong, or you\'re not happy with us? Tell us, and we\'ll put it right.',
+    vi: 'Nếu gặp sự cố hoặc chưa hài lòng với dịch vụ, bạn có thể gửi khiếu nại đến Biveit qua các kênh dưới đây.',
+  },
+  policy_complaints_reach_title: {
+    en: 'How to reach us',
+    vi: 'Cách gửi khiếu nại',
+  },
+  policy_complaints_reach_body: {
+    en: '• Online: the Contact us page.\n• Email: {{email}}\n• Phone: {{companyPhone}}\n• Post: {{companyAddress}}',
+    vi: '• Trực tuyến qua trang Liên hệ\n• Email: {{email}}\n• Điện thoại: {{companyPhone}}\n• Thư gửi đến: {{companyAddress}}',
+  },
+  policy_complaints_steps_title: {
+    en: 'What happens',
+    vi: 'Quy trình xử lý',
+  },
+  policy_complaints_steps_body: {
+    en: '1. Tell us what happened: your account\'s email, the project or payment it\'s about, and what you\'d like us to do. Screenshots help.\n2. We reply within 24 hours to say we\'ve got it, and ask for anything that\'s missing.\n3. We look into it and propose a solution, within the times below.\n4. If you agree, we carry it out and tell you when it\'s done.\n5. If you don\'t agree, tell us why, and someone who hasn\'t handled it yet looks at it again.',
+    vi: '1. Mô tả sự việc, cung cấp địa chỉ email đã đăng ký, tên dự án hoặc khoản thanh toán liên quan và cho biết bạn muốn giải quyết như thế nào. Ảnh chụp màn hình sẽ giúp chúng tôi xử lý nhanh hơn.\n2. Trong vòng 24 giờ, Biveit sẽ xác nhận đã tiếp nhận khiếu nại và hỏi thêm thông tin nếu cần.\n3. Chúng tôi kiểm tra và đề xuất phương án giải quyết trong thời hạn nêu dưới đây.\n4. Nếu bạn đồng ý, chúng tôi sẽ thực hiện phương án đó và thông báo khi hoàn tất.\n5. Nếu không đồng ý, bạn hãy cho biết lý do. Một nhân viên chưa tham gia xử lý vụ việc sẽ xem xét lại khiếu nại.',
+  },
+  policy_complaints_times_title: {
+    en: 'How long it takes',
+    vi: 'Thời hạn giải quyết',
+  },
+  policy_complaints_times_body: {
+    en: '• First reply: within 24 hours, for everything.\n• Payment problems, or your site is offline: solved within 3 days.\n• Faults on your site: solved within 5 days.\n• Refunds, personal information, and anything else: solved within 7 days.\nTimes count from when we get your message. If something needs longer, we tell you why and when to expect an answer.',
+    vi: '• Biveit phản hồi mọi khiếu nại trong vòng 24 giờ.\n• Sự cố thanh toán hoặc website ngừng hoạt động được giải quyết trong vòng 3 ngày.\n• Lỗi trên website được giải quyết trong vòng 5 ngày.\n• Các vấn đề về hoàn tiền, thông tin cá nhân và những vấn đề khác được giải quyết trong vòng 7 ngày.\nThời hạn được tính từ khi Biveit nhận được tin nhắn của bạn. Nếu cần thêm thời gian, chúng tôi sẽ thông báo lý do và thời điểm dự kiến có kết quả.',
+  },
+  policy_complaints_tools_title: {
+    en: 'How we sort it out',
+    vi: 'Cách xác minh và xử lý',
+  },
+  policy_complaints_tools_body: {
+    en: 'To find out what happened, we look at your order and payment records, your project\'s history and our technical records. Depending on the problem, we fix the fault, provide the service again, or refund you.',
+    vi: 'Biveit đối chiếu thông tin đơn hàng, giao dịch thanh toán, lịch sử dự án và nhật ký kỹ thuật để xác minh sự việc. Tùy từng trường hợp, chúng tôi sẽ sửa lỗi, cung cấp lại dịch vụ hoặc hoàn tiền cho bạn.',
+  },
+  policy_complaints_outside_title: {
+    en: 'If we can\'t agree',
+    vi: 'Khi hai bên chưa thống nhất phương án giải quyết',
+  },
+  policy_complaints_outside_body: {
+    en: 'You can take the matter to the consumer protection authority or a consumer protection organisation where you live, or to a court. Complaining to us first doesn\'t take away any of these rights.',
+    vi: 'Bạn có thể gửi khiếu nại đến cơ quan quản lý nhà nước về bảo vệ quyền lợi người tiêu dùng, liên hệ tổ chức bảo vệ quyền lợi người tiêu dùng nơi bạn cư trú hoặc khởi kiện tại tòa án. Bạn vẫn có các quyền này dù đã khiếu nại với Biveit trước đó.',
+  },
+  policy_blank_companyName: {
+    en: 'Company name',
+    vi: 'Tên công ty',
+  },
+  policy_blank_companyAddress: {
+    en: 'Head office address',
+    vi: 'Địa chỉ trụ sở chính',
+  },
+  policy_blank_companyRepresentative: {
+    en: 'Legal representative',
+    vi: 'Người đại diện theo pháp luật',
+  },
+  policy_blank_companyRegistrationNumber: {
+    en: 'Business registration number',
+    vi: 'Số giấy chứng nhận đăng ký doanh nghiệp',
+  },
+  policy_blank_companyRegistrationDate: {
+    en: 'Date of issue',
+    vi: 'Ngày cấp',
+  },
+  policy_blank_companyRegistrationIssuer: {
+    en: 'Issuing office',
+    vi: 'Nơi cấp',
+  },
+  policy_blank_companyPhone: {
+    en: 'Phone number',
+    vi: 'Số điện thoại',
+  },
+  policy_draft_note: {
+    en: 'Draft, not published: waiting for a lawyer\'s review. The highlighted parts are still to be filled in.',
+    vi: 'Bản dự thảo chưa công bố, đang chờ luật sư xem xét. Các phần được tô màu cần bổ sung thông tin.',
+  },
+  policy_link_profile: {
+    en: 'Your profile',
+    vi: 'Trang hồ sơ của bạn',
+    zh: '你的个人资料',
+    ja: 'プロフィール',
+    ru: 'Ваш профиль',
+    ko: '내 프로필',
+  },
+  footer_company_heading: {
+    en: 'Company',
+    vi: 'Công ty',
+    zh: '公司',
+    ja: '会社',
+    ru: 'Компания',
+    ko: '회사',
+  },
+  footer_contact_heading: {
+    en: 'Contact',
+    vi: 'Liên hệ',
+    zh: '联系方式',
+    ja: 'お問い合わせ',
+    ru: 'Контакты',
+    ko: '연락처',
+  },
+  footer_explore_heading: {
+    en: 'Explore',
+    vi: 'Khám phá',
+    zh: '浏览',
+    ja: 'メニュー',
+    ru: 'Разделы',
+    ko: '둘러보기',
+  },
+  footer_policies_heading: {
+    en: 'Policies',
+    vi: 'Chính sách',
+    zh: '政策',
+    ja: 'ポリシー',
+    ru: 'Правила',
+    ko: '정책',
+  },
+  footer_send_message: {
+    en: 'Send us a message',
+    vi: 'Gửi tin nhắn',
+    zh: '给我们留言',
+    ja: 'メッセージを送る',
+    ru: 'Написать нам',
+    ko: '메시지 보내기',
+  },
+  footer_representative: {
+    en: 'Legal representative: {{companyRepresentative}}',
+    vi: 'Người đại diện theo pháp luật: {{companyRepresentative}}',
+    zh: '法定代表人：{{companyRepresentative}}',
+    ja: '法定代表者：{{companyRepresentative}}',
+    ru: 'Законный представитель: {{companyRepresentative}}',
+    ko: '법정 대표자: {{companyRepresentative}}',
+  },
+  footer_tax_code: {
+    en: 'Business registration / tax code: {{companyRegistrationNumber}}',
+    vi: 'Mã số doanh nghiệp / Mã số thuế: {{companyRegistrationNumber}}',
+    zh: '企业注册号 / 税号：{{companyRegistrationNumber}}',
+    ja: '企業登録番号 / 税番号：{{companyRegistrationNumber}}',
+    ru: 'Регистрационный / налоговый номер: {{companyRegistrationNumber}}',
+    ko: '사업자 등록 번호 / 세금 코드: {{companyRegistrationNumber}}',
+  },
+  footer_registration: {
+    en: 'Business registration certificate issued on {{companyRegistrationDate}} by {{companyRegistrationIssuer}}',
+    vi: 'Giấy chứng nhận đăng ký doanh nghiệp cấp ngày {{companyRegistrationDate}}. Cơ quan cấp: {{companyRegistrationIssuer}}',
+    zh: '营业登记证签发日期 {{companyRegistrationDate}}，签发机关：{{companyRegistrationIssuer}}',
+    ja: '事業登録証の発行日 {{companyRegistrationDate}}、発行機関：{{companyRegistrationIssuer}}',
+    ru: 'Свидетельство о регистрации выдано {{companyRegistrationDate}}, кем выдано: {{companyRegistrationIssuer}}',
+    ko: '사업자 등록증 발급일 {{companyRegistrationDate}}, 발급 기관: {{companyRegistrationIssuer}}',
+  },
+  terms_rights_title: {
+    en: 'Your rights and ours',
+    vi: 'Quyền và nghĩa vụ của hai bên',
+    zh: '双方的权利和义务',
+    ja: '双方の権利と義務',
+    ru: 'Права и обязанности сторон',
+    ko: '서로의 권리와 의무',
+  },
+  terms_rights_body: {
+    en: 'You can:\n• get full, accurate information about our services and prices before you buy;\n• choose what you buy and how you pay, and cancel as our Cancellation and Refund Policy explains;\n• have your personal information protected, and your complaints answered and resolved.\nYou need to:\n• give us accurate information, and pay for what you order on time;\n• follow the law and these terms.\nWe can:\n• charge the prices we\'ve published;\n• pause, limit or close accounts as these terms explain.\nWe need to:\n• publish our terms, and tell you about any sale before you order;\n• provide what you paid for, and keep Biveit safe and stable;\n• protect your information, and answer your requests and complaints;\n• prevent illegal use, and work with the authorities when the law requires it.',
+    vi: 'Quyền của bạn\n• Nhận thông tin đầy đủ và chính xác về dịch vụ và giá trước khi mua.\n• Chọn dịch vụ, phương thức thanh toán và hủy dịch vụ theo Chính sách hủy dịch vụ và hoàn tiền.\n• Được bảo vệ thông tin cá nhân, được phản hồi và giải quyết khiếu nại.\nNghĩa vụ của bạn\n• Cung cấp thông tin chính xác và thanh toán đầy đủ, đúng hạn cho các dịch vụ đã đặt.\n• Tuân thủ pháp luật và các điều khoản này.\nQuyền của Biveit\n• Thu phí theo giá đã công khai.\n• Tạm ngừng, hạn chế hoặc đóng tài khoản theo các điều khoản này.\nNghĩa vụ của Biveit\n• Công khai các điều khoản và thông tin khuyến mại trước khi bạn đặt hàng.\n• Cung cấp đúng dịch vụ bạn đã thanh toán và duy trì hoạt động an toàn, ổn định của Biveit.\n• Bảo vệ thông tin của bạn, tiếp nhận và giải quyết các yêu cầu, khiếu nại.\n• Ngăn chặn hành vi vi phạm pháp luật và phối hợp với cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu.',
+    zh: '你有权：\n• 在购买前获得有关我们服务和价格的完整、准确信息；\n• 选择购买的内容和付款方式，并按照我们的取消与退款政策取消；\n• 让个人信息受到保护，并让投诉得到答复和解决。\n你需要：\n• 提供准确的信息，并按时支付所订购的内容；\n• 遵守法律和本条款。\n我们有权：\n• 按已公布的价格收费；\n• 按照本条款暂停、限制或关闭账户。\n我们需要：\n• 公布我们的条款，并在你下单前告知促销信息；\n• 提供你已付费的服务，并保持 Biveit 安全稳定；\n• 保护你的信息，答复你的请求和投诉；\n• 防止违法使用，并在法律要求时配合主管机关。',
+    ja: 'お客様の権利：\n• 購入前に、サービスと料金について十分で正確な情報を得ること\n• 購入内容と支払い方法を選び、解約・返金ポリシーに沿って解約すること\n• 個人情報が保護され、苦情に対する回答と解決を受けること\nお客様の義務：\n• 正確な情報を提供し、注文した内容の料金を期日までに支払うこと\n• 法律と本規約を守ること\n当社の権利：\n• 公開している料金を請求すること\n• 本規約に沿ってアカウントを停止、制限、または閉鎖すること\n当社の義務：\n• 規約を公開し、セールの内容を注文前にお知らせすること\n• お支払いいただいたサービスを提供し、Biveit を安全かつ安定して運営すること\n• お客様の情報を守り、ご要望や苦情に対応すること\n• 違法な利用を防ぎ、法律で求められる場合は当局に協力すること',
+    ru: 'Вы вправе:\n• до покупки получить полную и точную информацию о наших услугах и ценах;\n• выбирать, что покупать и как платить, и отменять услуги согласно нашей политике отмены и возврата средств;\n• рассчитывать на защиту личных данных, ответ на жалобы и их решение.\nВы обязаны:\n• предоставлять точные сведения и вовремя оплачивать заказанное;\n• соблюдать закон и эти условия.\nМы вправе:\n• взимать плату по опубликованным ценам;\n• приостанавливать, ограничивать или закрывать аккаунты согласно этим условиям.\nМы обязаны:\n• публиковать наши условия и сообщать о скидках до заказа;\n• предоставлять то, за что вы заплатили, и поддерживать безопасную и стабильную работу Biveit;\n• защищать ваши данные, отвечать на запросы и жалобы;\n• предотвращать незаконное использование и сотрудничать с органами власти, когда этого требует закон.',
+    ko: '회원의 권리:\n• 구매 전에 서비스와 가격에 대한 충분하고 정확한 정보를 받을 수 있어요.\n• 구매할 항목과 결제 방법을 고르고, 해지 및 환불 정책에 따라 해지할 수 있어요.\n• 개인정보를 보호받고, 불만에 대한 답변과 해결을 받을 수 있어요.\n회원의 의무:\n• 정확한 정보를 제공하고, 주문한 항목을 제때 결제해야 해요.\n• 법과 이 약관을 지켜야 해요.\n저희의 권리:\n• 공개한 가격대로 요금을 받을 수 있어요.\n• 이 약관에 따라 계정을 정지, 제한 또는 삭제할 수 있어요.\n저희의 의무:\n• 약관을 공개하고, 할인 정보를 주문 전에 알려 드려야 해요.\n• 결제하신 서비스를 제공하고 Biveit를 안전하고 안정적으로 운영해야 해요.\n• 정보를 보호하고 요청과 불만에 답해야 해요.\n• 불법 이용을 막고, 법이 요구하면 관계 기관에 협조해야 해요.',
   },
   cookie_policy_title: {
     en: 'Cookie Policy',
@@ -3185,7 +3977,7 @@ export default {
   },
   cookie_policy_intro: {
     en: 'This page explains which cookies and similar browser storage we use, and why. We keep it to what the product needs to work — no advertising cookies, and nothing shared with advertisers.',
-    vi: 'Trang này giải thích chúng tôi dùng những cookie và bộ nhớ trình duyệt tương tự nào, và vì sao. Chúng tôi chỉ dùng những gì sản phẩm cần để hoạt động — không có cookie quảng cáo và không chia sẻ dữ liệu với bên quảng cáo.',
+    vi: 'Trang này giải thích Biveit sử dụng cookie và bộ nhớ trình duyệt như thế nào. Chúng tôi chỉ dùng những công cụ cần thiết để vận hành dịch vụ và chỉ bật tính năng phân tích khi bạn cho phép. Biveit không dùng cookie quảng cáo và không chia sẻ dữ liệu với các bên quảng cáo.',
     zh: '本页说明我们使用了哪些 Cookie 和类似的浏览器存储，以及原因。我们只使用产品运行所必需的部分——没有广告 Cookie，也不会与广告商共享任何数据。',
     ja: 'このページでは、当サービスが使用するCookieおよび類似のブラウザストレージとその目的を説明します。使用するのはサービスの動作に必要なものだけで、広告用Cookieは使用せず、広告主とデータを共有することもありません。',
     ru: 'На этой странице описано, какие cookie и похожие механизмы хранения в браузере мы используем и зачем. Мы ограничиваемся тем, что нужно для работы продукта: никаких рекламных cookie и никакой передачи данных рекламодателям.',
@@ -3201,7 +3993,7 @@ export default {
   },
   cookie_policy_essential_body: {
     en: '• access_token — keeps you signed in. It can\'t be read by scripts on the page, and it expires after 15 days or when you log out.\n• oauth_session — set only while you sign in with Google, to protect that sign-in from tampering. It expires after 10 minutes.\n\nThese are needed for the product to work, so they can\'t be switched off.',
-    vi: '• access_token — giữ cho bạn luôn đăng nhập. Các script trên trang không thể đọc cookie này, và nó hết hạn sau 15 ngày hoặc khi bạn đăng xuất.\n• oauth_session — chỉ được tạo khi bạn đăng nhập bằng Google, để bảo vệ quá trình đăng nhập khỏi bị giả mạo. Hết hạn sau 10 phút.\n\nĐây là các cookie cần thiết để sản phẩm hoạt động nên không thể tắt.',
+    vi: '• Cookie access_token duy trì phiên đăng nhập của bạn. Các đoạn mã trên trang không thể đọc cookie này. Cookie hết hạn sau 15 ngày hoặc khi bạn đăng xuất, tùy thời điểm nào đến trước.\n• Biveit chỉ tạo cookie oauth_session khi bạn đăng nhập bằng Google để ngăn hành vi giả mạo trong quá trình đăng nhập. Cookie này hết hạn sau 10 phút.\n\nBiveit cần hai cookie này để hoạt động nên bạn không thể tắt chúng trong phần cài đặt của Biveit.',
     zh: '• access_token —— 用于保持登录状态。页面上的脚本无法读取它，它会在 15 天后或你退出登录时失效。\n• oauth_session —— 仅在你使用 Google 登录时设置，用于防止登录过程被篡改。10 分钟后失效。\n\n这些 Cookie 是产品正常运行所必需的，因此无法关闭。',
     ja: '• access_token — ログイン状態を保持します。ページ上のスクリプトからは読み取れず、15日後またはログアウト時に失効します。\n• oauth_session — Googleでログインする間だけ設定され、ログイン処理の改ざんを防ぎます。10分で失効します。\n\nこれらはサービスの動作に必要なため、無効にすることはできません。',
     ru: '• access_token — сохраняет ваш вход в систему. Скрипты на странице не могут его прочитать; он истекает через 15 дней или при выходе из аккаунта.\n• oauth_session — создаётся только на время входа через Google и защищает этот вход от подделки. Истекает через 10 минут.\n\nОни необходимы для работы продукта, поэтому их нельзя отключить.',
@@ -3209,7 +4001,7 @@ export default {
   },
   cookie_policy_storage_title: {
     en: 'Local storage',
-    vi: 'Bộ nhớ cục bộ',
+    vi: 'Bộ nhớ cục bộ của trình duyệt',
     zh: '本地存储',
     ja: 'ローカルストレージ',
     ru: 'Локальное хранилище',
@@ -3217,7 +4009,7 @@ export default {
   },
   cookie_policy_storage_body: {
     en: 'Your browser\'s local storage holds your language choice and a short-lived copy of data you\'ve already loaded, so pages open faster. It stays on your device and isn\'t sent to us.',
-    vi: 'Bộ nhớ cục bộ của trình duyệt lưu ngôn ngữ bạn đã chọn và một bản sao tạm thời của dữ liệu bạn đã tải, giúp trang mở nhanh hơn. Dữ liệu này nằm trên thiết bị của bạn và không được gửi cho chúng tôi.',
+    vi: 'Trình duyệt ghi nhớ ngôn ngữ bạn chọn và tạm lưu một bản sao dữ liệu đã tải để các trang mở nhanh hơn. Dữ liệu này nằm trên thiết bị của bạn và không được gửi cho Biveit.',
     zh: '浏览器的本地存储会保存你选择的语言，以及你已加载数据的短期副本，以便页面更快打开。这些数据保留在你的设备上，不会发送给我们。',
     ja: 'ブラウザのローカルストレージには、選択した言語と、読み込み済みデータの一時的なコピーが保存され、ページを速く表示するために使われます。これらはお使いの端末に保存され、当社には送信されません。',
     ru: 'В локальном хранилище браузера сохраняются выбранный язык и временная копия уже загруженных данных, чтобы страницы открывались быстрее. Эти данные остаются на вашем устройстве и нам не отправляются.',
@@ -3225,7 +4017,7 @@ export default {
   },
   cookie_policy_analytics_title: {
     en: 'Analytics',
-    vi: 'Phân tích',
+    vi: 'Phân tích và ghi lại phiên sử dụng',
     zh: '分析',
     ja: 'アクセス解析',
     ru: 'Аналитика',
@@ -3233,7 +4025,7 @@ export default {
   },
   cookie_policy_analytics_body: {
     en: 'We use PostHog to understand how the product is used, such as which pages people visit and where they get stuck, so we can improve it. This includes session recordings: a replay of your clicks, scrolling and what\'s on the screen. Anything you type into form fields is hidden from them. PostHog keeps a random identifier in local storage rather than a cookie. It\'s cleared when you log out. It only runs if you allow it, and you can change that any time below.',
-    vi: 'Chúng tôi dùng PostHog để hiểu cách sản phẩm được sử dụng, ví dụ những trang nào được truy cập và người dùng gặp khó khăn ở đâu, nhằm cải thiện sản phẩm. Việc này bao gồm ghi lại phiên sử dụng: bản phát lại các lượt nhấp, cuộn trang và nội dung trên màn hình. Những gì bạn nhập vào các ô biểu mẫu được ẩn đi. PostHog lưu một mã định danh ngẫu nhiên trong bộ nhớ cục bộ thay vì cookie, và mã này bị xóa khi bạn đăng xuất. Tính năng này chỉ chạy khi bạn cho phép, và bạn có thể thay đổi bất cứ lúc nào bên dưới.',
+    vi: 'Khi bạn cho phép, Biveit dùng PostHog để tìm hiểu những trang bạn truy cập và những bước bạn gặp khó khăn. Thông tin này giúp chúng tôi cải thiện dịch vụ. PostHog ghi lại phiên sử dụng để có thể phát lại các thao tác nhấp, cuộn trang và nội dung hiển thị trên màn hình. Hệ thống ẩn nội dung bạn nhập vào các ô trong biểu mẫu. PostHog lưu một mã định danh ngẫu nhiên trong bộ nhớ cục bộ của trình duyệt thay vì lưu trong cookie. Mã này sẽ bị xóa khi bạn đăng xuất. Bạn có thể thay đổi lựa chọn bất cứ lúc nào bằng cách chọn “Tùy chỉnh” bên dưới.',
     zh: '我们使用 PostHog 了解产品的使用情况（例如用户访问了哪些页面、在哪里遇到困难），以便改进产品。其中包括会话录制：回放你的点击、滚动以及屏幕上显示的内容。你在表单输入框中输入的内容会被隐藏。PostHog 会在本地存储（而非 Cookie）中保存一个随机标识符，你退出登录时会被清除。它仅在你允许后运行，你可以随时在下方更改。',
     ja: 'サービス改善のため、PostHogを使って利用状況（どのページが閲覧されたか、どこでつまずいたかなど）を把握しています。これにはセッション録画（クリック、スクロール、画面の表示内容の再生）も含まれます。フォームの入力欄に入力した内容は録画から隠されます。PostHogはランダムな識別子をCookieではなくローカルストレージに保存し、ログアウト時に削除されます。これはお客様が許可した場合にのみ動作し、下記からいつでも変更できます。',
     ru: 'Мы используем PostHog, чтобы понимать, как используется продукт (например, какие страницы посещают и где возникают трудности), и улучшать его. Это включает записи сеансов: воспроизведение ваших кликов, прокрутки и того, что видно на экране. То, что вы вводите в поля форм, в записях скрыто. PostHog хранит случайный идентификатор в локальном хранилище, а не в cookie; он удаляется при выходе из аккаунта. Она работает только с вашего разрешения, и вы можете изменить это в любой момент ниже.',
@@ -3249,7 +4041,7 @@ export default {
   },
   cookie_policy_control_body: {
     en: 'You can clear or block cookies and site data in your browser settings at any time. If you block the essential cookies, you won\'t be able to sign in.',
-    vi: 'Bạn có thể xóa hoặc chặn cookie và dữ liệu trang web trong phần cài đặt trình duyệt bất cứ lúc nào. Nếu chặn cookie thiết yếu, bạn sẽ không thể đăng nhập.',
+    vi: 'Bạn có thể xóa hoặc chặn cookie và dữ liệu trang web bất cứ lúc nào trong phần cài đặt trình duyệt. Nếu chặn cookie thiết yếu, bạn sẽ không thể đăng nhập.',
     zh: '你可以随时在浏览器设置中清除或阻止 Cookie 和网站数据。如果阻止必要 Cookie，你将无法登录。',
     ja: 'Cookieやサイトデータは、ブラウザの設定からいつでも削除・ブロックできます。必須Cookieをブロックすると、ログインできなくなります。',
     ru: 'Вы можете в любой момент удалить или заблокировать cookie и данные сайта в настройках браузера. Если заблокировать необходимые cookie, войти в аккаунт не получится.',
@@ -3257,7 +4049,7 @@ export default {
   },
   cookie_banner_text: {
     en: 'We use cookies to keep you signed in and, with your OK, to understand how the product is used so we can improve it.',
-    vi: 'Chúng tôi dùng cookie để giữ bạn đăng nhập và, nếu bạn đồng ý, để hiểu cách sản phẩm được sử dụng nhằm cải thiện nó.',
+    vi: 'Biveit dùng cookie để duy trì phiên đăng nhập. Nếu bạn đồng ý, chúng tôi sẽ phân tích cách bạn sử dụng Biveit và ghi lại phiên sử dụng để cải thiện dịch vụ.',
     zh: '我们使用 Cookie 来保持你的登录状态，并在你同意后了解产品的使用情况，以便改进产品。',
     ja: 'ログイン状態の保持のためにCookieを使用します。また、同意いただいた場合は、サービス改善のために利用状況を把握します。',
     ru: 'Мы используем cookie, чтобы вы оставались в аккаунте, а с вашего согласия — чтобы понимать, как используется продукт, и улучшать его.',
@@ -3281,7 +4073,7 @@ export default {
   },
   cookie_preferences_title: {
     en: 'Cookie preferences',
-    vi: 'Tùy chọn cookie',
+    vi: 'Cài đặt cookie',
     zh: 'Cookie 偏好设置',
     ja: 'Cookie設定',
     ru: 'Настройки cookie',
@@ -3289,7 +4081,7 @@ export default {
   },
   cookie_preferences_essential_body: {
     en: 'Keep you signed in and protect sign-in. The product doesn\'t work without them.',
-    vi: 'Giữ bạn đăng nhập và bảo vệ quá trình đăng nhập. Sản phẩm không hoạt động nếu thiếu chúng.',
+    vi: 'Các cookie này giúp bạn đăng nhập an toàn và duy trì phiên đăng nhập. Biveit cần các cookie này để hoạt động.',
     zh: '用于保持登录状态并保护登录过程。缺少它们产品将无法使用。',
     ja: 'ログイン状態を保持し、ログイン処理を保護します。これがないとサービスは動作しません。',
     ru: 'Сохраняют вход и защищают его. Без них продукт не работает.',
@@ -3305,7 +4097,7 @@ export default {
   },
   cookie_preferences_analytics_body: {
     en: 'Help us see which pages people use, so we can improve the product. Stored as a random ID, never shared with advertisers.',
-    vi: 'Giúp chúng tôi biết những trang nào được sử dụng để cải thiện sản phẩm. Chỉ lưu một mã ngẫu nhiên, không bao giờ chia sẻ với bên quảng cáo.',
+    vi: 'Khi bạn cho phép, Biveit sẽ phân tích các trang bạn truy cập và ghi lại phiên sử dụng để cải thiện dịch vụ. Hệ thống chỉ lưu một mã định danh ngẫu nhiên trong bộ nhớ trình duyệt và không chia sẻ dữ liệu với bên quảng cáo.',
     zh: '帮助我们了解用户使用了哪些页面，以便改进产品。仅以随机 ID 存储，绝不与广告商共享。',
     ja: 'どのページが使われているかを把握し、サービス改善に役立てます。ランダムなIDとして保存され、広告主と共有されることはありません。',
     ru: 'Помогает понять, какими страницами пользуются, чтобы улучшать продукт. Хранится как случайный идентификатор и никогда не передаётся рекламодателям.',
@@ -3313,7 +4105,7 @@ export default {
   },
   cookie_preferences_save: {
     en: 'Save preferences',
-    vi: 'Lưu tùy chọn',
+    vi: 'Lưu lựa chọn',
     zh: '保存设置',
     ja: '設定を保存',
     ru: 'Сохранить',
@@ -3353,7 +4145,7 @@ export default {
   },
   image_upload_remove: {
     en: 'Remove image',
-    vi: 'Xoá ảnh',
+    vi: 'Xóa ảnh',
     zh: '移除图片',
     ja: '画像を削除',
     ru: 'Удалить изображение',
@@ -3425,7 +4217,7 @@ export default {
   },
   sidebar_folders_empty: {
     en: 'Make a folder to group your projects',
-    vi: 'Tạo thư mục để nhóm các dự án',
+    vi: 'Tạo thư mục để nhóm các dự án liên quan',
     zh: '新建文件夹来整理项目',
     ja: 'フォルダを作ってプロジェクトを整理',
     ru: 'Создайте папку для проектов',
@@ -3457,7 +4249,7 @@ export default {
   },
   sidebar_folder_empty: {
     en: 'Empty',
-    vi: 'Trống',
+    vi: 'Thư mục trống',
     zh: '空',
     ja: '空です',
     ru: 'Пусто',
@@ -3465,7 +4257,7 @@ export default {
   },
   folder_menu: {
     en: 'Folder options',
-    vi: 'Tuỳ chọn thư mục',
+    vi: 'Tùy chọn thư mục',
     zh: '文件夹选项',
     ja: 'フォルダのオプション',
     ru: 'Действия с папкой',
@@ -3497,7 +4289,7 @@ export default {
   },
   project_menu_remove_from_folder: {
     en: 'Remove from folder',
-    vi: 'Bỏ khỏi thư mục',
+    vi: 'Đưa ra khỏi thư mục',
     zh: '移出文件夹',
     ja: 'フォルダから外す',
     ru: 'Убрать из папки',
@@ -3521,7 +4313,7 @@ export default {
   },
   search_placeholder: {
     en: 'Search projects and what you asked for…',
-    vi: 'Tìm dự án và những gì bạn đã yêu cầu…',
+    vi: 'Tìm theo tên dự án hoặc nội dung tin nhắn…',
     zh: '搜索项目和你提过的需求…',
     ja: 'プロジェクトや依頼した内容を検索…',
     ru: 'Ищите проекты и то, о чём вы просили…',
@@ -3529,7 +4321,7 @@ export default {
   },
   search_no_results: {
     en: 'No projects match that.',
-    vi: 'Không có dự án nào khớp.',
+    vi: 'Không tìm thấy dự án phù hợp.',
     zh: '没有匹配的项目。',
     ja: '一致するプロジェクトはありません。',
     ru: 'Подходящих проектов нет.',
@@ -3569,7 +4361,7 @@ export default {
   },
   folder_name_placeholder: {
     en: 'e.g. Client sites',
-    vi: 'VD: Website khách hàng',
+    vi: 'Ví dụ: Website của khách hàng',
     zh: '例如：客户网站',
     ja: '例：クライアントのサイト',
     ru: 'Например: сайты клиентов',
@@ -3577,7 +4369,7 @@ export default {
   },
   folder_name_taken: {
     en: 'You already have a folder with this name here.',
-    vi: 'Ở đây đã có thư mục trùng tên này.',
+    vi: 'Đã có thư mục cùng tên ở đây. Vui lòng chọn tên khác.',
     zh: '这里已经有同名的文件夹了。',
     ja: 'ここには同じ名前のフォルダがすでにあります。',
     ru: 'Здесь уже есть папка с таким названием.',
@@ -3593,7 +4385,7 @@ export default {
   },
   folder_delete_title: {
     en: 'Delete folder “{{name}}”?',
-    vi: 'Xoá thư mục “{{name}}”?',
+    vi: 'Xóa thư mục “{{name}}”?',
     zh: '删除文件夹“{{name}}”？',
     ja: 'フォルダ「{{name}}」を削除しますか？',
     ru: 'Удалить папку «{{name}}»?',
@@ -3601,7 +4393,7 @@ export default {
   },
   folder_delete_body: {
     en: 'The projects inside are kept — they\'ll move back to Recents.',
-    vi: 'Các dự án bên trong vẫn được giữ — chúng sẽ trở về mục Gần đây.',
+    vi: 'Các dự án trong thư mục sẽ được giữ lại và chuyển về mục Gần đây.',
     zh: '里面的项目会保留，并回到“最近”中。',
     ja: '中のプロジェクトは残り、「最近の項目」に戻ります。',
     ru: 'Проекты из папки сохранятся и вернутся в «Недавние».',
@@ -3609,7 +4401,7 @@ export default {
   },
   folder_delete_failed: {
     en: 'Couldn\'t delete the folder. Please try again.',
-    vi: 'Không xoá được thư mục. Vui lòng thử lại.',
+    vi: 'Không xóa được thư mục. Vui lòng thử lại.',
     zh: '无法删除文件夹，请重试。',
     ja: 'フォルダを削除できませんでした。もう一度お試しください。',
     ru: 'Не удалось удалить папку. Попробуйте ещё раз.',
@@ -3633,7 +4425,7 @@ export default {
   },
   auth_first_name_required: {
     en: 'Please enter your first name',
-    vi: 'Vui lòng nhập tên của bạn',
+    vi: 'Vui lòng nhập tên của bạn.',
     zh: '请输入你的名字',
     ja: '名を入力してください',
     ru: 'Введите имя',
@@ -3649,7 +4441,7 @@ export default {
   },
   profile_subtitle: {
     en: 'Your details, your payments and the sites you’ve put online.',
-    vi: 'Thông tin, thanh toán và các trang web bạn đã đưa lên mạng.',
+    vi: 'Quản lý thông tin cá nhân, thanh toán và các website đã xuất bản.',
     zh: '你的资料、付款，以及你已上线的网站。',
     ja: 'あなたの情報、お支払い、公開中のサイト。',
     ru: 'Ваши данные, платежи и опубликованные сайты.',
@@ -3673,7 +4465,7 @@ export default {
   },
   profile_save_failed: {
     en: 'Couldn\'t save. Please try again.',
-    vi: 'Không lưu được. Vui lòng thử lại.',
+    vi: 'Không lưu được thay đổi. Vui lòng thử lại.',
     zh: '保存失败，请重试。',
     ja: '保存できませんでした。もう一度お試しください。',
     ru: 'Не удалось сохранить. Попробуйте ещё раз.',
@@ -3689,7 +4481,7 @@ export default {
   },
   profile_password_description: {
     en: 'Enter your current password, then the new one.',
-    vi: 'Nhập mật khẩu hiện tại, rồi mật khẩu mới.',
+    vi: 'Nhập mật khẩu hiện tại, sau đó nhập mật khẩu mới.',
     zh: '先输入当前密码，再输入新密码。',
     ja: '現在のパスワードと新しいパスワードを入力してください。',
     ru: 'Введите текущий пароль, затем новый.',
@@ -3705,7 +4497,7 @@ export default {
   },
   profile_password_set_description: {
     en: 'You signed up with Google. Add a password to also log in with your email.',
-    vi: 'Bạn đăng ký bằng Google. Thêm mật khẩu để có thể đăng nhập bằng email.',
+    vi: 'Bạn đã đăng ký bằng Google. Hãy đặt mật khẩu nếu muốn đăng nhập bằng email.',
     zh: '你是用 Google 注册的。设置密码后也可以用邮箱登录。',
     ja: 'Google で登録されています。パスワードを設定するとメールアドレスでもログインできます。',
     ru: 'Вы зарегистрировались через Google. Задайте пароль, чтобы входить и по почте.',
@@ -3761,7 +4553,7 @@ export default {
   },
   profile_billing_description: {
     en: 'Your plan and domain subscriptions, invoices and payment method. They\'re handled by Polar, our payment provider, so you manage or cancel them there.',
-    vi: 'Gói dịch vụ, các gói tên miền, hóa đơn và phương thức thanh toán của bạn. Chúng được Polar (đơn vị xử lý thanh toán của chúng tôi) quản lý, nên bạn xem hoặc hủy tại đó.',
+    vi: 'Polar là đối tác xử lý thanh toán của Biveit. Tại Polar, bạn có thể quản lý hóa đơn và phương thức thanh toán, xem hoặc hủy gia hạn gói dịch vụ và tên miền.',
     zh: '你的套餐和域名订阅、发票及付款方式。这些由我们的支付服务商 Polar 处理，请在那里管理或取消。',
     ja: 'プランとドメインのサブスクリプション、請求書、お支払い方法。決済代行の Polar が管理しているので、確認や解約は Polar で行えます。',
     ru: 'Ваш тариф и подписки на домены, счета и способ оплаты. Ими занимается наш платёжный провайдер Polar — управлять ими или отменить их можно там.',
@@ -3777,7 +4569,7 @@ export default {
   },
   profile_billing_sign_in_hint: {
     en: 'Sign in there with the email you paid with.',
-    vi: 'Đăng nhập tại đó bằng email bạn đã dùng để thanh toán.',
+    vi: 'Đăng nhập vào Polar bằng địa chỉ email bạn đã dùng khi thanh toán.',
     zh: '请使用付款时的邮箱登录。',
     ja: 'お支払いに使ったメールアドレスでサインインしてください。',
     ru: 'Войдите там с email, который вы указали при оплате.',
@@ -3817,7 +4609,7 @@ export default {
   },
   profile_details_description: {
     en: 'Your picture and name, shown across Biveit instead of your email.',
-    vi: 'Ảnh và tên của bạn, hiển thị trên Biveit thay cho email.',
+    vi: 'Biveit hiển thị tên và ảnh đại diện của bạn thay cho địa chỉ email.',
     zh: '你的头像和姓名，在 Biveit 中代替邮箱显示。',
     ja: '写真と名前。Biveit ではメールアドレスの代わりに表示されます。',
     ru: 'Фото и имя: в Biveit они показываются вместо почты.',
@@ -3833,7 +4625,7 @@ export default {
   },
   profile_avatar_remove: {
     en: 'Remove',
-    vi: 'Gỡ ảnh',
+    vi: 'Gỡ ảnh đại diện',
     zh: '移除',
     ja: '削除',
     ru: 'Удалить',
@@ -3849,7 +4641,7 @@ export default {
   },
   profile_avatar_invalid: {
     en: 'Use a PNG, JPG, GIF or WebP image up to 5 MB.',
-    vi: 'Hãy dùng ảnh PNG, JPG, GIF hoặc WebP tối đa 5 MB.',
+    vi: 'Hãy chọn ảnh PNG, JPG, GIF hoặc WebP có dung lượng tối đa 5 MB.',
     zh: '请使用不超过 5 MB 的 PNG、JPG、GIF 或 WebP 图片。',
     ja: '5 MB 以下の PNG・JPG・GIF・WebP 画像を使ってください。',
     ru: 'Нужна картинка PNG, JPG, GIF или WebP до 5 МБ.',
@@ -3865,7 +4657,7 @@ export default {
   },
   pricing_see_details: {
     en: 'See pricing details',
-    vi: 'Xem chi tiết bảng giá',
+    vi: 'Xem bảng giá chi tiết',
     zh: '查看价格详情',
     ja: '料金の詳細を見る',
     ru: 'Подробнее о ценах',
@@ -3881,23 +4673,23 @@ export default {
   },
   pricing_title: {
     en: 'Pick what suits you',
-    vi: 'Chọn cách phù hợp với bạn',
+    vi: 'Chọn gói phù hợp với bạn',
     zh: '选择适合你的方式',
     ja: 'あなたに合うプランを',
     ru: 'Выберите, что вам подходит',
     ko: '나에게 맞는 방식을 고르세요',
   },
   pricing_subtitle: {
-    en: 'Building your site by chatting with Biveit is free. When it\'s ready, take the code, or let us put it online for you.',
-    vi: 'Xây dựng website bằng cách trò chuyện với Biveit là miễn phí. Khi website đã sẵn sàng, bạn có thể nhận mã nguồn, hoặc để chúng tôi đưa nó lên mạng giúp bạn.',
-    zh: '和 Biveit 聊天搭建网站是免费的。网站做好后，你可以拿走源代码，或者让我们帮你上线。',
-    ja: 'Biveit とチャットしてサイトを作るのは無料です。完成したら、コードを受け取るか、公開まで私たちにお任せください。',
-    ru: 'Создавать сайт в чате с Biveit бесплатно. Когда он готов, заберите код или доверьте запуск нам.',
-    ko: 'Biveit와 채팅하며 사이트를 만드는 건 무료예요. 완성되면 코드를 받아 가거나, 저희가 온라인에 올려 드릴게요.',
+    en: 'Building your site by chatting with Biveit is free. Pay for the design once you\'re happy with it, then let us put it online for you.',
+    vi: 'Bạn có thể tạo và xem trước website miễn phí. Khi đã ưng ý, bạn trả phí thiết kế một lần để nhận mã nguồn. Nếu muốn Biveit vận hành website, hãy chọn thêm gói lưu trữ.',
+    zh: '与 Biveit 聊天建站是免费的。满意之后再支付设计费，然后由我们帮你上线。',
+    ja: 'Biveit とのチャットでのサイト作りは無料です。満足してからデザイン料金をお支払いいただき、公開は私たちにお任せください。',
+    ru: 'Создавать сайт в чате с Biveit можно бесплатно. Оплатите дизайн, когда он вам понравится, а мы разместим сайт в интернете.',
+    ko: 'Biveit와 채팅하며 사이트를 만드는 것은 무료예요. 마음에 들면 디자인 비용을 결제하고, 온라인 공개는 저희에게 맡기세요.',
   },
   pricing_cta: {
     en: 'Start building',
-    vi: 'Bắt đầu tạo',
+    vi: 'Bắt đầu',
     zh: '开始搭建',
     ja: '作りはじめる',
     ru: 'Начать',
@@ -3905,11 +4697,131 @@ export default {
   },
   pricing_cta_note: {
     en: 'Free until your site is ready.',
-    vi: 'Miễn phí cho đến khi website sẵn sàng.',
+    vi: 'Bạn chỉ trả phí khi muốn xuất bản website hoặc tải mã nguồn.',
     zh: '网站做好之前完全免费。',
     ja: 'サイトが完成するまで無料です。',
     ru: 'Бесплатно, пока сайт не готов.',
     ko: '사이트가 완성될 때까지 무료예요.',
+  },
+  pricing_coming_soon: {
+    en: 'Coming soon',
+    vi: 'Sắp ra mắt',
+    zh: '即将推出',
+    ja: '近日公開',
+    ru: 'Скоро',
+    ko: '곧 공개',
+  },
+  pricing_tax_note: {
+    en: 'Prices do not include tax.',
+    vi: 'Giá chưa bao gồm thuế.',
+    zh: '价格不含税。',
+    ja: '価格は税抜きです。',
+    ru: 'Цены указаны без учёта налогов.',
+    ko: '세금 별도 가격이에요.',
+  },
+  pricing_group_design_title: {
+    en: '1. Your design, paid once',
+    vi: '1. Thiết kế website · Trả một lần',
+    zh: '1. 网站设计，一次性付费',
+    ja: '1. デザイン（一回払い）',
+    ru: '1. Дизайн сайта, разовая оплата',
+    ko: '1. 사이트 디자인, 한 번만 결제',
+  },
+  pricing_group_design_body: {
+    en: 'Pay when you\'re happy with it and want to publish it or get the code.',
+    vi: 'Bạn chỉ thanh toán khi đã ưng ý và muốn xuất bản website hoặc tải mã nguồn.',
+    zh: '满意后，想要发布或获取代码时再付费。',
+    ja: '満足して、公開したいときやコードを受け取りたいときにお支払いください。',
+    ru: 'Платите, когда сайт вам понравится и вы захотите его опубликовать или получить код.',
+    ko: '마음에 들어서 공개하거나 코드를 받고 싶을 때 결제하세요.',
+  },
+  pricing_group_hosting_title: {
+    en: '2. Put it online with us',
+    vi: '2. Lưu trữ website tại Biveit',
+    zh: '2. 由我们帮你上线',
+    ja: '2. 公開と運用をおまかせ',
+    ru: '2. Разместите сайт у нас',
+    ko: '2. 저희에게 온라인 공개 맡기기',
+  },
+  pricing_group_hosting_body: {
+    en: 'On top of the design. Not needed if you host the site yourself.',
+    vi: 'Phí lưu trữ được tính riêng. Bạn có thể bỏ qua bước này nếu muốn tự vận hành website.',
+    zh: '在设计费之外另付。如果自行托管则不需要。',
+    ja: 'デザイン料金とは別です。ご自身でホスティングする場合は不要です。',
+    ru: 'Оплачивается дополнительно к дизайну. Не нужно, если вы размещаете сайт сами.',
+    ko: '디자인 비용과 별도예요. 직접 호스팅한다면 필요 없어요.',
+  },
+  pricing_plan_ai_design_name: {
+    en: 'AI design',
+    vi: 'Thiết kế cùng AI',
+    zh: 'AI 设计',
+    ja: 'AI デザイン',
+    ru: 'Дизайн с ИИ',
+    ko: 'AI 디자인',
+  },
+  pricing_plan_ai_design_tagline: {
+    en: 'Your site, designed and built by chatting with the AI.',
+    vi: 'Mô tả ý tưởng để trợ lý AI thiết kế và tạo website cho bạn.',
+    zh: '通过与 AI 聊天设计并建成你的网站。',
+    ja: 'AI とのチャットでデザイン・制作するサイト。',
+    ru: 'Сайт, созданный в чате с ИИ.',
+    ko: 'AI와 채팅하며 디자인하고 만든 사이트.',
+  },
+  pricing_plan_specialist_design_name: {
+    en: 'Design with a specialist',
+    vi: 'Thiết kế cùng chuyên gia',
+    zh: '专家协助设计',
+    ja: '専門家と一緒にデザイン',
+    ru: 'Дизайн со специалистом',
+    ko: '전문가와 함께하는 디자인',
+  },
+  pricing_plan_specialist_design_tagline: {
+    en: 'A design specialist works on your site with you.',
+    vi: 'Làm việc trực tiếp với chuyên gia thiết kế để hoàn thiện website.',
+    zh: '由设计专家与你一起完善网站。',
+    ja: 'デザインの専門家が一緒にサイトを仕上げます。',
+    ru: 'Специалист по дизайну работает над сайтом вместе с вами.',
+    ko: '디자인 전문가가 함께 사이트를 완성해요.',
+  },
+  pricing_feature_everything_ai_design: {
+    en: 'Everything in AI design',
+    vi: 'Đầy đủ quyền lợi của gói Thiết kế cùng AI',
+    zh: '包含“AI 设计”的全部内容',
+    ja: '「AI デザイン」のすべて',
+    ru: 'Всё из «Дизайна с ИИ»',
+    ko: '\'AI 디자인\'의 모든 것',
+  },
+  pricing_feature_specialist: {
+    en: 'A real person to shape the design with you',
+    vi: 'Chuyên gia cùng bạn tinh chỉnh giao diện',
+    zh: '真人与你一起打磨设计',
+    ja: '実際の担当者が一緒にデザインを作り込みます',
+    ru: 'Живой человек помогает довести дизайн до ума',
+    ko: '실제 담당자가 함께 디자인을 다듬어요',
+  },
+  help_a_cost_neutral: {
+    en: 'Building your site is free. Once you\'re happy with it, you pay for the design once, when you want to publish it or get its code. If you\'d like us to host it, you add a monthly or yearly plan. A domain is extra.',
+    vi: 'Bạn có thể tạo website miễn phí. Khi đã ưng ý và muốn xuất bản website hoặc tải mã nguồn, bạn trả phí thiết kế một lần. Nếu muốn Biveit lưu trữ website, bạn đăng ký thêm gói tháng hoặc gói năm. Tên miền được tính phí riêng.',
+    zh: '建站是免费的。满意后，想要发布或获取代码时，一次性支付设计费。如果希望由我们托管，再加一个月付或年付方案。域名另计。',
+    ja: 'サイト作りは無料です。満足して公開またはコードの受け取りを希望するときに、デザイン料金を一度だけお支払いいただきます。ホスティングも任せたい場合は、月額または年額プランを追加します。ドメインは別料金です。',
+    ru: 'Создание сайта бесплатно. Когда он вам понравится и вы захотите его опубликовать или получить код, вы один раз платите за дизайн. Если хотите, чтобы сайт размещали мы, добавьте месячный или годовой тариф. Домен оплачивается отдельно.',
+    ko: '사이트 제작은 무료예요. 마음에 들어서 공개하거나 코드를 받고 싶을 때 디자인 비용을 한 번 결제해요. 호스팅까지 맡기고 싶다면 월간 또는 연간 요금제를 추가하면 돼요. 도메인은 별도예요.',
+  },
+  launch_error_VND_NOT_AVAILABLE: {
+    en: 'Paying in VND isn\'t available here yet. Nothing has been charged. Contact us and we\'ll help you pay.',
+    vi: 'Hiện bạn chưa thể thanh toán bằng VND tại đây. Bạn chưa bị trừ tiền. Hãy liên hệ với Biveit để được hỗ trợ thanh toán.',
+    zh: '目前还不能在此用越南盾付款，没有扣费。请联系我们协助付款。',
+    ja: 'ベトナムドンでのお支払いはまだご利用いただけません。料金は発生していません。お支払いについてはお問い合わせください。',
+    ru: 'Оплата в донгах здесь пока недоступна. Деньги не списаны. Свяжитесь с нами, и мы поможем оплатить.',
+    ko: '아직 여기에서 베트남 동으로 결제할 수 없어요. 결제된 금액은 없어요. 문의해 주시면 결제를 도와드릴게요.',
+  },
+  launch_error_PURCHASES_CLOSED: {
+    en: 'Launching is coming soon. Nothing has been charged.',
+    vi: 'Tính năng xuất bản website sắp ra mắt. Bạn chưa bị trừ tiền.',
+    zh: '上线功能即将推出，没有扣费。',
+    ja: '公開機能は近日提供予定です。料金は発生していません。',
+    ru: 'Запуск сайтов скоро появится. Деньги не списаны.',
+    ko: '사이트 공개 기능이 곧 제공돼요. 결제된 금액은 없어요.',
   },
   pricing_faq_title: {
     en: 'Questions',
@@ -3921,19 +4833,19 @@ export default {
   },
   pricing_faq_how_q: {
     en: 'How does pricing work?',
-    vi: 'Giá được tính như thế nào?',
+    vi: 'Chi phí làm website được tính như thế nào?',
     zh: '如何收费？',
     ja: '料金のしくみは？',
     ru: 'Как устроены цены?',
     ko: '요금은 어떻게 되나요?',
   },
   pricing_faq_how_a: {
-    en: 'Building your site by chatting with the AI is free; you only pay once it\'s ready, by picking one of three options. Just the code ({{oneTimePrice}} once): you download your site\'s code and put it online yourself, and can keep changing it with the AI assistant for a month. Monthly ({{monthlyPrice}} a month) or Yearly ({{yearlyPrice}} a year, saving {{yearlySaving}}): we host your site and keep it online, and the AI assistant is there whenever you want to change something. With a subscription, the domain is paid separately at its yearly price (from {{domainFromPrice}}), or you use one you already own. On Yearly, a domain\'s first year is free if it costs {{freeDomainMaxPrice}} a year or less.',
-    vi: 'Tạo website bằng cách trò chuyện với AI là miễn phí; bạn chỉ trả tiền khi website đã sẵn sàng, bằng cách chọn một trong ba gói. Chỉ mã nguồn ({{oneTimePrice}} một lần): bạn tải mã nguồn về và tự đưa website lên mạng, và vẫn có thể chỉnh sửa cùng trợ lý AI trong một tháng. Hàng tháng ({{monthlyPrice}} mỗi tháng) hoặc Hàng năm ({{yearlyPrice}} mỗi năm, tiết kiệm {{yearlySaving}}): chúng tôi lưu trữ và giữ website của bạn luôn hoạt động, và trợ lý AI luôn sẵn sàng mỗi khi bạn muốn thay đổi gì đó. Với gói đăng ký, tên miền được tính riêng theo giá hằng năm của nó (từ {{domainFromPrice}}), hoặc bạn dùng tên miền mình đã có. Với gói Hàng năm, năm đầu của tên miền được miễn phí nếu giá từ {{freeDomainMaxPrice}} một năm trở xuống.',
-    zh: '通过和 AI 聊天来搭建网站是免费的；网站做好后，你才需要从三个方案中选一个付费。仅代码（一次性 {{oneTimePrice}}）：下载网站代码，自己把它上线，并且一个月内仍可以让 AI 助手帮你修改。按月（每月 {{monthlyPrice}}）或按年（每年 {{yearlyPrice}}，节省 {{yearlySaving}}）：我们托管你的网站并保持在线，想改什么时 AI 助手随时都在。订阅时，域名按其年费单独付费（{{domainFromPrice}} 起），也可以使用你已有的域名。按年方案下，年费不超过 {{freeDomainMaxPrice}} 的域名第一年免费。',
-    ja: 'AI とチャットしてサイトを作るのは無料です。お支払いはサイトが完成してから、3 つのプランから選ぶだけ。コードのみ（{{oneTimePrice}}・1 回）：サイトのコードをダウンロードしてご自身で公開できます。1 か月間は AI アシスタントで修正も可能です。月額（月 {{monthlyPrice}}）または年額（年 {{yearlyPrice}}、{{yearlySaving}} お得）：サイトのホスティングと公開を私たちが担当し、変更したいときはいつでも AI アシスタントに頼めます。サブスクリプションでは、ドメインはその年額で別途お支払い（{{domainFromPrice}} から）、またはお持ちのドメインを使えます。年額プランでは、年 {{freeDomainMaxPrice}} 以下のドメインは初年度無料です。',
-    ru: 'Создавать сайт в чате с ИИ — бесплатно; платите, только когда сайт готов, выбрав один из трёх вариантов. Только код ({{oneTimePrice}} один раз): вы скачиваете код сайта и сами выкладываете его в интернет, а ещё месяц можете менять его с ИИ-ассистентом. Помесячно ({{monthlyPrice}} в месяц) или за год ({{yearlyPrice}} в год, экономия {{yearlySaving}}): мы размещаем сайт и следим, чтобы он работал, а ИИ-ассистент всегда готов что-то изменить. С подпиской домен оплачивается отдельно по его годовой цене (от {{domainFromPrice}}), или можно использовать свой. На годовом тарифе первый год домена бесплатен, если он стоит не больше {{freeDomainMaxPrice}} в год.',
-    ko: 'AI와 대화하며 사이트를 만드는 건 무료예요. 사이트가 완성되면 세 가지 중 하나를 골라 결제하면 돼요. 코드만 ({{oneTimePrice}}, 1회): 사이트 코드를 내려받아 직접 온라인에 올리고, 한 달 동안 AI 어시스턴트로 계속 수정할 수 있어요. 월간 (월 {{monthlyPrice}}) 또는 연간 (연 {{yearlyPrice}}, {{yearlySaving}} 절약): 사이트 호스팅과 운영을 저희가 맡고, 바꾸고 싶을 때는 언제든 AI 어시스턴트가 도와드려요. 구독하면 도메인은 연간 가격으로 따로 결제하거나 ({{domainFromPrice}}부터), 이미 가진 도메인을 쓸 수 있어요. 연간 플랜에서는 연 {{freeDomainMaxPrice}} 이하 도메인의 첫해가 무료예요.',
+    en: 'Building your site is free. Once you\'re happy with it, you pay for the design once: {{aiDesignPrice}} for AI design, or {{specialistDesignPrice}} with a specialist. To have us host it, add {{monthlyPrice}} a month or {{yearlyPrice}} a year. A domain is extra; on the yearly plan, its first year is free if it costs {{freeDomainMaxPrice}} a year or less. Prices do not include tax.',
+    vi: 'Bạn có thể tạo và xem trước website miễn phí. Khi đã ưng ý, bạn trả phí thiết kế một lần. Gói Thiết kế cùng AI có giá {{aiDesignPrice}}, còn gói Thiết kế cùng chuyên gia có giá {{specialistDesignPrice}}. Nếu muốn Biveit vận hành website, bạn trả thêm {{monthlyPrice}}/tháng hoặc {{yearlyPrice}}/năm. Tên miền tính phí riêng. Với gói năm, bạn được miễn phí năm đầu cho tên miền có giá tối đa {{freeDomainMaxPrice}}/năm. Giá chưa bao gồm thuế.',
+    zh: '建站是免费的。满意后一次性支付设计费：AI 设计 {{aiDesignPrice}}，专家协助设计 {{specialistDesignPrice}}。如需我们托管，另付每月 {{monthlyPrice}} 或每年 {{yearlyPrice}}。域名另计；年付方案下，年价不超过 {{freeDomainMaxPrice}} 的域名首年免费。价格不含税。',
+    ja: 'サイト作りは無料です。満足したらデザイン料金を一度だけお支払いください。AI デザインは {{aiDesignPrice}}、専門家と一緒なら {{specialistDesignPrice}} です。ホスティングは月額 {{monthlyPrice}} または年額 {{yearlyPrice}} を追加します。ドメインは別料金で、年額プランなら年 {{freeDomainMaxPrice}} 以下のドメインは初年度無料です。価格は税抜きです。',
+    ru: 'Создание сайта бесплатно. Когда он вам понравится, вы один раз платите за дизайн: {{aiDesignPrice}} за дизайн с ИИ или {{specialistDesignPrice}} со специалистом. Если сайт размещаем мы, добавьте {{monthlyPrice}} в месяц или {{yearlyPrice}} в год. Домен оплачивается отдельно; на годовом тарифе первый год бесплатен, если домен стоит не больше {{freeDomainMaxPrice}} в год. Цены указаны без учёта налогов.',
+    ko: '사이트 제작은 무료예요. 마음에 들면 디자인 비용을 한 번 결제해요. AI 디자인은 {{aiDesignPrice}}, 전문가와 함께하면 {{specialistDesignPrice}}이에요. 호스팅까지 맡기려면 월 {{monthlyPrice}} 또는 연 {{yearlyPrice}}을 추가해요. 도메인은 별도이고, 연간 요금제에서는 연 {{freeDomainMaxPrice}} 이하 도메인의 첫해가 무료예요. 세금 별도 가격이에요.',
   },
   pricing_faq_when_q: {
     en: 'When do I pay?',
@@ -3944,16 +4856,16 @@ export default {
     ko: '언제 결제하나요?',
   },
   pricing_faq_when_a: {
-    en: 'When your site is ready. Building it by chatting is free; once you\'re happy with it, pick an option right in your project.',
-    vi: 'Khi website đã sẵn sàng. Xây dựng bằng cách trò chuyện là miễn phí; khi bạn đã hài lòng, hãy chọn một gói ngay trong dự án.',
-    zh: '网站做好的时候。通过聊天搭建是免费的；满意之后，在项目里选择一个方案即可。',
-    ja: 'サイトが完成したときです。チャットでの制作は無料。仕上がりに満足したら、プロジェクト内でプランを選びます。',
-    ru: 'Когда сайт готов. Создание в чате бесплатно; когда результат вас устроит, выберите вариант прямо в проекте.',
-    ko: '사이트가 완성됐을 때예요. 채팅으로 만드는 건 무료이고, 마음에 들면 프로젝트 안에서 방식을 고르면 돼요.',
+    en: 'When you\'re happy with your site and want to publish it or get its code. Building it by chatting is free until then.',
+    vi: 'Bạn chỉ cần thanh toán khi đã ưng ý và muốn xuất bản website hoặc tải mã nguồn. Trước đó, bạn có thể trò chuyện với Biveit và tạo website miễn phí.',
+    zh: '当你对网站满意，想要发布或获取代码时。在那之前，聊天建站都是免费的。',
+    ja: 'サイトに満足して、公開またはコードの受け取りを希望するときです。それまではチャットでの制作は無料です。',
+    ru: 'Когда сайт вам понравится и вы захотите его опубликовать или получить код. До этого создавать его в чате можно бесплатно.',
+    ko: '사이트가 마음에 들어서 공개하거나 코드를 받고 싶을 때예요. 그전까지 채팅으로 만드는 것은 무료예요.',
   },
   pricing_faq_domain_q: {
     en: 'How do domains work?',
-    vi: 'Tên miền tính phí thế nào?',
+    vi: 'Phí tên miền được tính thế nào?',
     zh: '域名怎么收费？',
     ja: 'ドメインの料金は？',
     ru: 'Как оплачивается домен?',
@@ -3961,7 +4873,7 @@ export default {
   },
   pricing_faq_domain_a: {
     en: 'A domain is your site\'s address on the internet, the name people type to visit it, like yourshop.com. Domains aren\'t ours to give away: they\'re rented by the year from the organizations that manage web addresses, and the price depends on the name and its ending (.com, .net, .vn...). That\'s why a domain is its own item, separate from the plan. When you subscribe, you can pick one and buy it right from us at its yearly price (from {{domainFromPrice}}), with no technical setup on your side. On the yearly plan, a domain that costs {{freeDomainMaxPrice}} a year or less is free for its first year (one per site); after that it renews at its normal yearly price. Pricier domains aren\'t discounted.',
-    vi: 'Tên miền là địa chỉ của website trên internet, là cái tên mọi người gõ vào để truy cập, ví dụ cuahangcuaban.com. Tên miền không phải thứ chúng tôi tự cấp được: nó được thuê theo năm từ các tổ chức quản lý địa chỉ web, và giá tùy vào tên cũng như đuôi của nó (.com, .net, .vn...). Vì vậy tên miền được tính riêng, không nằm trong giá gói. Khi đăng ký gói, bạn có thể chọn và mua tên miền ngay từ chúng tôi theo giá hằng năm của nó (từ {{domainFromPrice}}), không cần tự cài đặt kỹ thuật gì. Với gói năm, tên miền có giá từ {{freeDomainMaxPrice}} một năm trở xuống được miễn phí năm đầu (mỗi website một tên miền); từ năm sau sẽ gia hạn theo giá hằng năm bình thường. Tên miền đắt hơn thì không được giảm.',
+    vi: 'Tên miền là địa chỉ khách nhập để truy cập website, chẳng hạn cuahangcuaban.com. Nhà đăng ký thu phí hằng năm tùy theo tên và phần đuôi như .com, .net hoặc .vn. Phí này được tính riêng với gói lưu trữ. Khi đăng ký gói, bạn có thể mua tên miền qua Biveit với giá từ {{domainFromPrice}}/năm. Biveit sẽ cài đặt giúp bạn. Với gói năm, mỗi website được miễn phí năm đầu cho một tên miền có giá tối đa {{freeDomainMaxPrice}}/năm. Từ năm thứ hai, tên miền được gia hạn theo giá thông thường. Nếu giá tên miền vượt mức ưu đãi, bạn trả toàn bộ phí ngay từ năm đầu.',
     zh: '域名就是你的网站在互联网上的地址，也就是别人访问时输入的名字，比如 yourshop.com。域名不是我们能随便送的：它需要按年向管理网址的机构租用，价格取决于名字本身和它的后缀（.com、.net、.vn 等）。所以域名单独计费，不包含在方案价格里。订阅时，你可以直接向我们选购，按该域名的年费计（{{domainFromPrice}} 起），不需要你做任何技术设置。按年方案下，年费不超过 {{freeDomainMaxPrice}} 的域名第一年免费（每个网站一个），之后按正常年费续费。更贵的域名不打折。',
     ja: 'ドメインとは、インターネット上のサイトの住所のことで、yourshop.com のように訪問者が入力する名前です。ドメインは私たちが自由に配れるものではなく、ウェブアドレスを管理する機関から 1 年単位で借りるもので、料金は名前と末尾（.com、.net、.jp など）によって変わります。そのため、ドメインはプランとは別の項目になっています。サブスクリプションと一緒に、そのドメインの年額料金（{{domainFromPrice}} から）で私たちから直接購入でき、技術的な設定は必要ありません。年額プランなら、年 {{freeDomainMaxPrice}} 以下のドメインは初年度無料（1 サイトにつき 1 つ）で、2 年目からは通常の年額で更新されます。それより高いドメインは割引の対象外です。',
     ru: 'Домен — это адрес вашего сайта в интернете, то, что люди вводят, чтобы на него попасть, например yourshop.com. Домены не принадлежат нам: их арендуют на год у организаций, которые управляют веб-адресами, а цена зависит от имени и окончания (.com, .net, .ru...). Поэтому домен — отдельная покупка, он не входит в цену тарифа. При оформлении подписки его можно выбрать и купить прямо у нас по годовой цене этого домена (от {{domainFromPrice}}), без всякой технической настройки с вашей стороны. На годовом тарифе домен, который стоит не больше {{freeDomainMaxPrice}} в год, бесплатен первый год (один на сайт), а дальше продлевается по обычной годовой цене. Более дорогие домены без скидки.',
@@ -3983,25 +4895,9 @@ export default {
     ru: 'Выгоднее всего',
     ko: '최고 가성비',
   },
-  pricing_plan_code_name: {
-    en: 'Just the code',
-    vi: 'Chỉ mã nguồn',
-    zh: '仅源代码',
-    ja: 'コードのみ',
-    ru: 'Только код',
-    ko: '코드만',
-  },
-  pricing_plan_code_tagline: {
-    en: 'Take your site\'s code and run it yourself.',
-    vi: 'Nhận mã nguồn website và tự vận hành.',
-    zh: '拿走网站代码，自己运行。',
-    ja: 'サイトのコードを受け取り、ご自身で運用。',
-    ru: 'Заберите код сайта и запускайте его сами.',
-    ko: '사이트 코드를 받아 직접 운영해요.',
-  },
   pricing_plan_monthly_name: {
     en: 'Monthly',
-    vi: 'Theo tháng',
+    vi: 'Gói tháng',
     zh: '按月',
     ja: '月額プラン',
     ru: 'Помесячно',
@@ -4009,7 +4905,7 @@ export default {
   },
   pricing_plan_monthly_tagline: {
     en: 'We put your site online and keep it running.',
-    vi: 'Chúng tôi đưa website lên mạng và giữ nó luôn hoạt động.',
+    vi: 'Biveit xuất bản và duy trì website. Bạn trả phí theo tháng.',
     zh: '我们帮你上线网站，并保持运行。',
     ja: 'サイトの公開から運用まで私たちが担当。',
     ru: 'Мы запускаем ваш сайт и следим, чтобы он работал.',
@@ -4017,7 +4913,7 @@ export default {
   },
   pricing_plan_yearly_name: {
     en: 'Yearly',
-    vi: 'Theo năm',
+    vi: 'Gói năm',
     zh: '按年',
     ja: '年額プラン',
     ru: 'На год',
@@ -4025,7 +4921,7 @@ export default {
   },
   pricing_plan_yearly_tagline: {
     en: 'Everything in Monthly, billed once a year for less.',
-    vi: 'Mọi thứ như gói tháng, thanh toán mỗi năm một lần với giá rẻ hơn.',
+    vi: 'Hưởng đầy đủ quyền lợi của gói tháng với chi phí thấp hơn khi trả theo năm.',
     zh: '包含按月方案的全部内容，一年付一次，价格更省。',
     ja: '月額プランと同じ内容を、年 1 回のお支払いでよりお得に。',
     ru: 'Всё то же, что помесячно, но с оплатой раз в год и дешевле.',
@@ -4033,7 +4929,7 @@ export default {
   },
   pricing_period_once: {
     en: 'once',
-    vi: 'một lần',
+    vi: 'trả một lần',
     zh: '一次性',
     ja: '1 回のみ',
     ru: 'единоразово',
@@ -4057,7 +4953,7 @@ export default {
   },
   pricing_yearly_note: {
     en: 'Just {{yearlyPerMonth}} a month, save {{yearlySaving}}',
-    vi: 'Chỉ {{yearlyPerMonth}} mỗi tháng, tiết kiệm {{yearlySaving}}',
+    vi: 'Tương đương {{yearlyPerMonth}}/tháng, tiết kiệm {{yearlySaving}}',
     zh: '每月仅 {{yearlyPerMonth}}，省 {{yearlySaving}}',
     ja: '月あたり {{yearlyPerMonth}}、{{yearlySaving}} お得',
     ru: 'Всего {{yearlyPerMonth}} в месяц, экономия {{yearlySaving}}',
@@ -4065,7 +4961,7 @@ export default {
   },
   pricing_feature_download: {
     en: 'Download your site\'s full source code',
-    vi: 'Tải về toàn bộ mã nguồn website',
+    vi: 'Tải toàn bộ mã nguồn website',
     zh: '下载网站的完整源代码',
     ja: 'サイトのソースコードをすべてダウンロード',
     ru: 'Скачайте весь исходный код сайта',
@@ -4073,23 +4969,15 @@ export default {
   },
   pricing_feature_ai_month: {
     en: 'Changes with the AI assistant for 1 month',
-    vi: 'Chỉnh sửa cùng trợ lý AI trong 1 tháng',
+    vi: 'Chỉnh sửa website với trợ lý AI trong 1 tháng',
     zh: '1 个月内可让 AI 助手修改网站',
     ja: 'AI アシスタントによる修正が 1 か月可能',
     ru: 'Месяц правок с ИИ-ассистентом',
     ko: '1개월 동안 AI 어시스턴트로 수정',
   },
-  pricing_feature_self_host: {
-    en: 'You register the domain and host the site yourself',
-    vi: 'Bạn tự đăng ký tên miền và tự lo hosting',
-    zh: '域名注册和网站托管由你自己负责',
-    ja: 'ドメイン取得とホスティングはご自身で',
-    ru: 'Домен и хостинг вы оформляете сами',
-    ko: '도메인 등록과 호스팅은 직접 해요',
-  },
   pricing_feature_hosting: {
     en: 'Hosting and deployment taken care of',
-    vi: 'Lo trọn hosting và triển khai',
+    vi: 'Đã bao gồm phí lưu trữ và xuất bản website',
     zh: '托管和部署都交给我们',
     ja: 'ホスティングとデプロイはお任せ',
     ru: 'Хостинг и развёртывание берём на себя',
@@ -4097,7 +4985,7 @@ export default {
   },
   pricing_feature_domain_help: {
     en: 'We register your domain for you, or use the one you already own',
-    vi: 'Chúng tôi đăng ký tên miền giúp bạn, hoặc dùng tên miền bạn đã có',
+    vi: 'Biveit đăng ký tên miền mới hoặc kết nối tên miền bạn đang dùng',
     zh: '我们帮你注册域名，也可以用你已有的域名',
     ja: 'ドメインの取得を代行。お持ちのドメインも使えます',
     ru: 'Зарегистрируем домен за вас или подключим ваш собственный',
@@ -4105,7 +4993,7 @@ export default {
   },
   pricing_feature_ai_always: {
     en: 'AI assistant 24/7: come back and change your site any time',
-    vi: 'Trợ lý AI 24/7: quay lại chỉnh sửa website bất cứ lúc nào',
+    vi: 'Chỉnh sửa website với trợ lý AI 24/7',
     zh: 'AI 助手全天候在线：随时回来修改网站',
     ja: 'AI アシスタントが 24 時間対応。いつでもサイトを変更',
     ru: 'ИИ-ассистент 24/7: меняйте сайт когда угодно',
@@ -4113,7 +5001,7 @@ export default {
   },
   pricing_feature_everything_monthly: {
     en: 'Everything in Monthly',
-    vi: 'Mọi thứ trong gói tháng',
+    vi: 'Đầy đủ quyền lợi của gói tháng',
     zh: '按月方案的全部内容',
     ja: '月額プランのすべて',
     ru: 'Всё, что есть в помесячном',
@@ -4121,7 +5009,7 @@ export default {
   },
   pricing_feature_free_domain: {
     en: 'Your domain free for its first year (up to {{freeDomainMaxPrice}})',
-    vi: 'Miễn phí năm đầu tên miền (tới {{freeDomainMaxPrice}})',
+    vi: 'Miễn phí năm đầu cho tên miền có giá tối đa {{freeDomainMaxPrice}}/năm',
     zh: '域名第一年免费（{{freeDomainMaxPrice}} 以内）',
     ja: 'ドメイン初年度無料（{{freeDomainMaxPrice}} まで）',
     ru: 'Первый год домена бесплатно (до {{freeDomainMaxPrice}})',
@@ -4129,7 +5017,7 @@ export default {
   },
   pricing_domain_extra: {
     en: '+ your chosen domain, from {{domainFromPrice}} a year',
-    vi: '+ tên miền bạn chọn, từ {{domainFromPrice}}/năm',
+    vi: 'Phí tên miền tính riêng, từ {{domainFromPrice}}/năm',
     zh: '+ 你选择的域名，每年 {{domainFromPrice}} 起',
     ja: '+ お好きなドメイン代（年 {{domainFromPrice}} から）',
     ru: '+ выбранный домен, от {{domainFromPrice}} в год',
@@ -4137,31 +5025,31 @@ export default {
   },
   pricing_domain_extra_yearly: {
     en: '+ your chosen domain: its first year is free if it\'s {{freeDomainMaxPrice}} a year or less',
-    vi: '+ tên miền bạn chọn: năm đầu miễn phí nếu giá từ {{freeDomainMaxPrice}} một năm trở xuống',
+    vi: 'Miễn phí năm đầu nếu tên miền có giá tối đa {{freeDomainMaxPrice}}/năm. Nếu vượt mức này, bạn trả đủ phí.',
     zh: '+ 你选择的域名：年费不超过 {{freeDomainMaxPrice}} 的话，第一年免费',
     ja: '+ お好きなドメイン：年 {{freeDomainMaxPrice}} 以下なら初年度無料',
     ru: '+ выбранный домен: первый год бесплатно, если он стоит не больше {{freeDomainMaxPrice}} в год',
     ko: '+ 선택한 도메인: 연 {{freeDomainMaxPrice}} 이하라면 첫해 무료',
   },
   pricing_faq_difference_q: {
-    en: 'What\'s the difference between Just the code and a subscription?',
-    vi: 'Gói Chỉ mã nguồn khác gói đăng ký thế nào?',
-    zh: '“仅源代码”和订阅有什么区别？',
-    ja: '「コードのみ」とサブスクリプションの違いは？',
-    ru: 'Чем «Только код» отличается от подписки?',
-    ko: '‘코드만’과 구독은 뭐가 달라요?',
+    en: 'What\'s the difference between AI design and Design with a specialist?',
+    vi: 'Hai gói thiết kế khác nhau thế nào?',
+    zh: '“AI 设计”和“专家协助设计”有什么区别？',
+    ja: '「AI デザイン」と「専門家と一緒にデザイン」の違いは？',
+    ru: 'Чем дизайн с ИИ отличается от дизайна со специалистом?',
+    ko: '\'AI 디자인\'과 \'전문가와 함께하는 디자인\'은 뭐가 다른가요?',
   },
   pricing_faq_difference_a: {
-    en: 'With Just the code ({{oneTimePrice}} once), you download your site\'s code and put it online yourself: you register the domain and arrange the hosting. You can keep changing it with the AI assistant for a month. With a subscription, we do all of that for you: we register the domain, host and deploy your site, and the AI assistant is there any time you want to change something.',
-    vi: 'Với gói Chỉ mã nguồn ({{oneTimePrice}} một lần), bạn tải mã nguồn về và tự đưa website lên mạng: tự đăng ký tên miền và lo hosting. Bạn vẫn có thể chỉnh sửa cùng trợ lý AI trong một tháng. Với gói đăng ký, chúng tôi lo hết cho bạn: đăng ký tên miền, hosting và triển khai website, và trợ lý AI luôn sẵn sàng mỗi khi bạn muốn thay đổi điều gì.',
-    zh: '选择“仅源代码”（一次性 {{oneTimePrice}}），你下载网站代码并自行上线：自己注册域名、安排托管，并可在一个月内继续让 AI 助手修改。选择订阅，这些都由我们来做：注册域名、托管和部署网站，而且你想改什么时，AI 助手随时都在。',
-    ja: '「コードのみ」（1 回 {{oneTimePrice}}）では、サイトのコードをダウンロードしてご自身で公開します。ドメインの取得もホスティングもご自身で。1 か月間は AI アシスタントで修正を続けられます。サブスクリプションなら、ドメインの取得、ホスティング、デプロイまですべて私たちが行い、変更したいときはいつでも AI アシスタントが対応します。',
-    ru: 'С «Только код» ({{oneTimePrice}} единоразово) вы скачиваете код сайта и запускаете его сами: сами регистрируете домен и находите хостинг. Ещё месяц можно вносить правки с ИИ-ассистентом. С подпиской всё это делаем мы: регистрируем домен, размещаем и разворачиваем сайт, а ИИ-ассистент всегда рядом, когда захотите что-то поменять.',
-    ko: '‘코드만’({{oneTimePrice}}, 1회)은 사이트 코드를 내려받아 직접 온라인에 올리는 방식이에요. 도메인 등록과 호스팅은 직접 하고, 한 달 동안 AI 어시스턴트로 계속 수정할 수 있어요. 구독하면 이 모든 걸 저희가 해요: 도메인 등록, 호스팅과 배포까지 맡고, 바꾸고 싶을 때마다 AI 어시스턴트가 언제든 도와드려요.',
+    en: 'With AI design, you shape your site by chatting with the AI. With a specialist, a real person also works on the design with you. Either way you can download the code, or add a plan and we\'ll host the site for you.',
+    vi: 'Với gói Thiết kế cùng AI, bạn trò chuyện với trợ lý AI để tạo và chỉnh sửa website. Với gói Thiết kế cùng chuyên gia, bạn còn được làm việc trực tiếp với chuyên gia thiết kế. Cả hai gói đều cho phép bạn tải mã nguồn và đăng ký thêm dịch vụ lưu trữ của Biveit nếu cần.',
+    zh: 'AI 设计是你通过与 AI 聊天来完善网站。专家协助设计则另有真人与你一起做设计。两种方式都可以下载代码，或加购方案由我们托管。',
+    ja: 'AI デザインでは、AI とのチャットでサイトを仕上げます。専門家と一緒の場合は、実際の担当者もデザインに加わります。どちらもコードをダウンロードでき、プランを追加すればホスティングもお任せいただけます。',
+    ru: 'В дизайне с ИИ вы создаёте сайт в чате с ИИ. Со специалистом над дизайном вместе с вами работает ещё и живой человек. В обоих случаях можно скачать код или добавить тариф, и мы разместим сайт.',
+    ko: 'AI 디자인은 AI와 채팅하며 사이트를 다듬어요. 전문가와 함께하면 실제 담당자도 디자인을 함께 작업해요. 어느 쪽이든 코드를 내려받거나, 요금제를 추가해 호스팅을 맡길 수 있어요.',
   },
   pricing_faq_own_domain_q: {
     en: 'I already have a domain. Can I use it?',
-    vi: 'Tôi đã có tên miền. Có dùng được không?',
+    vi: 'Tôi có thể dùng tên miền đã mua ở nơi khác không?',
     zh: '我已经有域名了，可以用吗？',
     ja: 'ドメインをすでに持っています。使えますか？',
     ru: 'У меня уже есть домен. Можно его использовать?',
@@ -4169,7 +5057,7 @@ export default {
   },
   pricing_faq_own_domain_a: {
     en: 'Yes. With a subscription we\'ll host your site on the domain you already own, so there\'s nothing extra to buy.',
-    vi: 'Được. Với gói đăng ký, chúng tôi sẽ host website trên tên miền bạn đã có, nên bạn không cần mua thêm gì.',
+    vi: 'Có. Nếu bạn chọn gói tháng hoặc gói năm, Biveit sẽ kết nối website với tên miền bạn đang sở hữu. Bạn không cần mua thêm tên miền.',
     zh: '可以。订阅后，我们会把网站托管在你已有的域名上，无需额外购买。',
     ja: 'はい。サブスクリプションなら、お持ちのドメインでサイトをホスティングします。追加の購入は不要です。',
     ru: 'Да. С подпиской мы разместим сайт на вашем домене, и докупать ничего не придётся.',
@@ -4177,7 +5065,7 @@ export default {
   },
   pricing_faq_payment_q: {
     en: 'How can I pay?',
-    vi: 'Tôi có thể thanh toán bằng cách nào?',
+    vi: 'Biveit hỗ trợ những hình thức thanh toán nào?',
     zh: '可以用哪些方式付款？',
     ja: '支払い方法は？',
     ru: 'Как можно оплатить?',
@@ -4185,7 +5073,7 @@ export default {
   },
   pricing_faq_payment_a: {
     en: 'By card at checkout. Can\'t pay by card? We also accept PayPal and bank transfer (QR): tap "Can\'t pay by card?" at checkout or email {{email}}, and we\'ll set it up for you.',
-    vi: 'Bằng thẻ khi thanh toán. Không dùng thẻ được? Chúng tôi cũng nhận PayPal và chuyển khoản ngân hàng (QR): bấm "Không thanh toán được bằng thẻ?" ở bước thanh toán hoặc email {{email}}, chúng tôi sẽ hỗ trợ bạn.',
+    vi: 'Bạn có thể thanh toán bằng thẻ. Nếu muốn dùng PayPal hoặc chuyển khoản bằng mã QR, hãy chọn “Không thanh toán được bằng thẻ?” ở bước thanh toán hoặc gửi email đến {{email}} để được hỗ trợ.',
     zh: '结账时用银行卡付款。不能用卡？我们也接受 PayPal 和银行转账（二维码）：在结账时点"无法用银行卡付款？"或发邮件到 {{email}}，我们会帮你安排。',
     ja: 'お支払いはチェックアウト時にカードで。カードが使えない場合は PayPal や銀行振込（QR）にも対応しています。チェックアウトで「カードで支払えませんか？」を押すか、{{email}} までメールしてください。ご案内します。',
     ru: 'Картой при оформлении. Не получается картой? Мы также принимаем PayPal и банковский перевод (QR): нажмите «Не получается оплатить картой?» при оформлении или напишите на {{email}}, и мы всё устроим.',
@@ -4193,7 +5081,7 @@ export default {
   },
   pricing_faq_human_q: {
     en: 'What if I need help from a person?',
-    vi: 'Nếu tôi cần người thật hỗ trợ thì sao?',
+    vi: 'Làm sao để liên hệ với nhân viên hỗ trợ?',
     zh: '如果我需要真人帮忙怎么办？',
     ja: '人に相談したいときは？',
     ru: 'А если мне нужна помощь человека?',
@@ -4201,7 +5089,7 @@ export default {
   },
   pricing_faq_human_a: {
     en: 'You can always contact us at {{email}}. A real person on our team will get back to you.',
-    vi: 'Bạn luôn có thể liên hệ chúng tôi qua {{email}}. Một người thật trong đội ngũ sẽ phản hồi bạn.',
+    vi: 'Hãy gửi email đến {{email}}. Nhân viên Biveit sẽ trực tiếp trả lời bạn.',
     zh: '随时可以通过 {{email}} 联系我们，我们团队的真人会回复你。',
     ja: 'いつでも {{email}} までご連絡ください。チームのスタッフがお返事します。',
     ru: 'Пишите нам на {{email}} в любое время — вам ответит живой человек из нашей команды.',
@@ -4233,7 +5121,7 @@ export default {
   },
   project_step_build: {
     en: 'Build',
-    vi: 'Xây dựng',
+    vi: 'Tạo website',
     zh: '搭建',
     ja: '制作',
     ru: 'Создание',
@@ -4241,7 +5129,7 @@ export default {
   },
   project_step_launch: {
     en: 'Launch',
-    vi: 'Ra mắt',
+    vi: 'Xuất bản',
     zh: '上线',
     ja: '公開',
     ru: 'Запуск',
@@ -4250,15 +5138,79 @@ export default {
   // The launch flow (components/pages/projects/launch).
   launch_cta: {
     en: 'Launch my site',
-    vi: 'Đưa trang web lên mạng',
+    vi: 'Xuất bản website',
     zh: '上线我的网站',
     ja: 'サイトを公開する',
     ru: 'Запустить сайт',
     ko: '내 사이트 출시하기',
   },
+  launch_design_title: {
+    en: 'Choose your design',
+    vi: 'Chọn gói thiết kế',
+    zh: '选择设计方案',
+    ja: 'デザインを選ぶ',
+    ru: 'Выберите дизайн',
+    ko: '디자인을 선택하세요',
+  },
+  launch_plan_ai_design: {
+    en: 'AI design',
+    vi: 'Thiết kế cùng AI',
+    zh: 'AI 设计',
+    ja: 'AI デザイン',
+    ru: 'Дизайн с ИИ',
+    ko: 'AI 디자인',
+  },
+  launch_plan_specialist: {
+    en: 'Design with a specialist',
+    vi: 'Thiết kế cùng chuyên gia',
+    zh: '专家协助设计',
+    ja: '専門家と一緒にデザイン',
+    ru: 'Дизайн со специалистом',
+    ko: '전문가와 함께하는 디자인',
+  },
+  launch_code_included: {
+    en: 'Included with your design',
+    vi: 'Đã bao gồm trong phí thiết kế',
+    zh: '已包含在设计费中',
+    ja: 'デザイン料金に含まれます',
+    ru: 'Входит в стоимость дизайна',
+    ko: '디자인 비용에 포함',
+  },
+  launch_review_steps: {
+    en: 'Payment happens in {{total}} steps, one after the other:',
+    vi: 'Quá trình thanh toán gồm {{total}} bước.',
+    zh: '付款分 {{total}} 步，依次进行：',
+    ja: 'お支払いは {{total}} 回に分けて、順番に行います：',
+    ru: 'Оплата проходит в {{total}} шага, один за другим:',
+    ko: '결제는 {{total}}단계로 차례대로 진행돼요:',
+  },
+  launch_pay_step: {
+    en: 'Step {{step}} of {{total}}: {{item}}',
+    vi: 'Bước {{step}}/{{total}}: {{item}}',
+    zh: '第 {{step}}/{{total}} 步：{{item}}',
+    ja: 'ステップ {{step}}/{{total}}：{{item}}',
+    ru: 'Шаг {{step}} из {{total}}: {{item}}',
+    ko: '{{total}}단계 중 {{step}}단계: {{item}}',
+  },
+  launch_pay_next: {
+    en: 'Continue to the next payment',
+    vi: 'Sang bước thanh toán tiếp theo',
+    zh: '继续支付此步骤',
+    ja: '次のお支払いへ進む',
+    ru: 'Перейти к следующей оплате',
+    ko: '다음 결제 계속하기',
+  },
+  launch_error_DESIGN_REQUIRED: {
+    en: 'Pay for your design first, then choose a plan.',
+    vi: 'Vui lòng thanh toán phí thiết kế trước khi chọn gói lưu trữ.',
+    zh: '请先支付设计费，再选择方案。',
+    ja: '先にデザイン料金をお支払いのうえ、プランを選んでください。',
+    ru: 'Сначала оплатите дизайн, затем выберите тариф.',
+    ko: '디자인 비용을 먼저 결제한 다음 요금제를 선택하세요.',
+  },
   launch_plan_title: {
     en: 'How do you want your site?',
-    vi: 'Bạn muốn dùng trang web thế nào?',
+    vi: 'Bạn muốn vận hành website theo cách nào?',
     zh: '你想怎样使用你的网站？',
     ja: 'サイトをどう使いますか？',
     ru: 'Как вы хотите получить сайт?',
@@ -4266,7 +5218,7 @@ export default {
   },
   launch_plan_monthly: {
     en: 'Monthly',
-    vi: 'Hằng tháng',
+    vi: 'Gói tháng',
     zh: '按月',
     ja: '月払い',
     ru: 'Помесячно',
@@ -4274,7 +5226,7 @@ export default {
   },
   launch_plan_yearly: {
     en: 'Yearly',
-    vi: 'Hằng năm',
+    vi: 'Gói năm',
     zh: '按年',
     ja: '年払い',
     ru: 'Годовой',
@@ -4282,7 +5234,7 @@ export default {
   },
   launch_plan_one_time: {
     en: 'Just the code',
-    vi: 'Chỉ lấy mã nguồn',
+    vi: 'Chỉ nhận mã nguồn',
     zh: '只要代码',
     ja: 'コードのみ',
     ru: 'Только код',
@@ -4304,14 +5256,6 @@ export default {
     ru: '{{price}} в год',
     ko: '연 {{price}}',
   },
-  launch_once: {
-    en: '{{price}} once',
-    vi: '{{price}} một lần',
-    zh: '一次性 {{price}}',
-    ja: '{{price}}（買い切り）',
-    ru: '{{price}} разово',
-    ko: '1회 {{price}}',
-  },
   launch_yearly_saving: {
     en: '{{price}}/mo · save {{percent}}%',
     vi: '{{price}}/tháng · tiết kiệm {{percent}}%',
@@ -4330,7 +5274,7 @@ export default {
   },
   launch_feature_online: {
     en: 'Online at your own domain',
-    vi: 'Chạy trên tên miền của riêng bạn',
+    vi: 'Website hoạt động trên tên miền riêng',
     zh: '使用你自己的域名上线',
     ja: '独自ドメインで公開',
     ru: 'Работает на вашем домене',
@@ -4338,7 +5282,7 @@ export default {
   },
   launch_feature_edits_plan: {
     en: 'Keep improving it with AI',
-    vi: 'Tiếp tục cải thiện cùng AI',
+    vi: 'Tiếp tục chỉnh sửa với trợ lý AI',
     zh: '继续用 AI 改进',
     ja: 'AI で改善し続けられる',
     ru: 'Улучшайте сайт с помощью ИИ',
@@ -4346,7 +5290,7 @@ export default {
   },
   launch_feature_edits_days: {
     en: 'AI edits for {{days}} days',
-    vi: 'Chỉnh sửa bằng AI trong {{days}} ngày',
+    vi: 'Chỉnh sửa với trợ lý AI trong {{days}} ngày',
     zh: '{{days}} 天内可用 AI 修改',
     ja: '{{days}} 日間 AI で編集できる',
     ru: 'Правки с ИИ {{days}} дней',
@@ -4362,7 +5306,7 @@ export default {
   },
   launch_feature_free_domain: {
     en: 'Free domain for the first year',
-    vi: 'Miễn phí tên miền năm đầu',
+    vi: 'Miễn phí tên miền đủ điều kiện trong năm đầu',
     zh: '首年免费域名',
     ja: '1年目のドメイン無料',
     ru: 'Домен бесплатно первый год',
@@ -4370,7 +5314,7 @@ export default {
   },
   launch_feature_self_host: {
     en: 'You host it yourself',
-    vi: 'Bạn tự lưu trữ',
+    vi: 'Bạn tự lưu trữ website',
     zh: '自行托管',
     ja: 'ホスティングはご自身で',
     ru: 'Хостинг — на вашей стороне',
@@ -4386,7 +5330,7 @@ export default {
   },
   launch_fair_use_note: {
     en: 'AI edits are subject to fair use. You\'re responsible for your site\'s content and how it works.',
-    vi: 'Việc chỉnh sửa bằng AI tuân theo chính sách sử dụng hợp lý. Bạn chịu trách nhiệm về nội dung và cách trang web hoạt động.',
+    vi: 'Việc chỉnh sửa bằng AI phải tuân thủ chính sách sử dụng hợp lý. Bạn chịu trách nhiệm về nội dung và hoạt động của website.',
     zh: 'AI 修改遵循合理使用原则。你需对网站的内容和运行负责。',
     ja: 'AI での編集はフェアユースの範囲内です。サイトの内容と動作にはご自身で責任を持ってください。',
     ru: 'Правки с ИИ — в рамках добросовестного использования. Вы отвечаете за содержимое сайта и его работу.',
@@ -4394,7 +5338,7 @@ export default {
   },
   launch_owned_code_note: {
     en: 'You own the code. Put it online and keep editing with AI.',
-    vi: 'Bạn đã sở hữu mã nguồn. Hãy đưa lên mạng và tiếp tục chỉnh sửa cùng AI.',
+    vi: 'Bạn đã sở hữu mã nguồn. Bạn có thể xuất bản website và tiếp tục chỉnh sửa với trợ lý AI.',
     zh: '代码已经归你所有。让它上线，并继续用 AI 修改。',
     ja: 'コードはあなたのものです。公開して、AI で編集を続けましょう。',
     ru: 'Код уже ваш. Запустите сайт и продолжайте править с ИИ.',
@@ -4402,7 +5346,7 @@ export default {
   },
   launch_domain_title: {
     en: 'Your site\'s address',
-    vi: 'Địa chỉ trang web',
+    vi: 'Địa chỉ website',
     zh: '网站地址',
     ja: 'サイトのアドレス',
     ru: 'Адрес сайта',
@@ -4434,7 +5378,7 @@ export default {
   },
   launch_subdomain_intro: {
     en: 'Get a free address on biveitapp.com. We picked a name from your site — change it if you like.',
-    vi: 'Nhận một địa chỉ miễn phí trên biveitapp.com. Chúng tôi đã chọn sẵn một cái tên theo trang của bạn — bạn có thể đổi nếu muốn.',
+    vi: 'Bạn có thể dùng địa chỉ miễn phí trên biveitapp.com. Biveit đã gợi ý một tên dựa trên website của bạn. Bạn có thể thay đổi nếu muốn.',
     zh: '在 biveitapp.com 上获得一个免费地址。我们根据你的网站取了一个名字——想改的话可以改。',
     ja: 'biveitapp.com の無料アドレスを使えます。サイトに合わせて名前を選びました。お好みで変更できます。',
     ru: 'Получите бесплатный адрес на biveitapp.com. Мы подобрали имя по вашему сайту — можете его изменить.',
@@ -4442,7 +5386,7 @@ export default {
   },
   launch_subdomain_disclaimer: {
     en: 'Free addresses on biveitapp.com are shared with other biveit sites. For an address that\'s fully your own, buy a domain or use yours.',
-    vi: 'Các địa chỉ miễn phí trên biveitapp.com dùng chung với những trang biveit khác. Nếu muốn một địa chỉ hoàn toàn của riêng bạn, hãy mua tên miền hoặc dùng tên miền của bạn.',
+    vi: 'Website của bạn và các website khác trên Biveit dùng chung tên miền biveitapp.com. Nếu muốn có tên miền riêng, bạn có thể mua tên miền mới hoặc kết nối tên miền đã có.',
     zh: 'biveitapp.com 上的免费地址与其他 biveit 网站共用。想要完全属于你自己的地址，请购买域名或使用你自己的域名。',
     ja: 'biveitapp.com の無料アドレスは、ほかの biveit サイトと共有です。完全に自分だけのアドレスにするには、ドメインを購入するか、お持ちのドメインをお使いください。',
     ru: 'Бесплатные адреса на biveitapp.com общие с другими сайтами biveit. Для полностью своего адреса купите домен или используйте свой.',
@@ -4450,7 +5394,7 @@ export default {
   },
   launch_domain_search_placeholder: {
     en: 'Search for a name, e.g. cozybakery',
-    vi: 'Tìm một cái tên, ví dụ: tiembanhxinh',
+    vi: 'Nhập tên bạn muốn tìm, ví dụ: tiembanhxinh',
     zh: '搜索名称，例如 cozybakery',
     ja: '名前で検索（例: cozybakery）',
     ru: 'Найдите имя, например cozybakery',
@@ -4490,7 +5434,7 @@ export default {
   },
   launch_domain_free_info: {
     en: 'Free for the first year with the yearly plan. Renews at {{price}}/yr.',
-    vi: 'Miễn phí năm đầu khi dùng gói năm. Gia hạn {{price}}/năm.',
+    vi: 'Gói năm miễn phí tên miền trong năm đầu. Phí gia hạn là {{price}}/năm.',
     zh: '选择年付方案首年免费，之后每年续费 {{price}}。',
     ja: '年払いプランなら1年目無料。更新は年 {{price}}。',
     ru: 'Бесплатно первый год с годовым тарифом. Продление — {{price}} в год.',
@@ -4514,7 +5458,7 @@ export default {
   },
   launch_domain_taken: {
     en: 'Taken',
-    vi: 'Đã có người dùng',
+    vi: 'Đã có người đăng ký',
     zh: '已被注册',
     ja: '取得済み',
     ru: 'Занят',
@@ -4522,7 +5466,7 @@ export default {
   },
   launch_domain_not_sold: {
     en: 'Not sold here: buy it at a registrar, then use “Use my own”',
-    vi: 'Không bán ở đây: hãy mua ở nhà đăng ký rồi chọn “Dùng tên miền của tôi”',
+    vi: 'Biveit không bán tên miền này. Hãy mua qua nhà đăng ký tên miền rồi chọn “Dùng tên miền của tôi”.',
     zh: '此处不售：请到注册商购买，再选“用我自己的”',
     ja: 'ここでは販売していません。レジストラで購入し、「自分のドメインを使う」を選んでください',
     ru: 'Здесь не продаётся: купите у регистратора и выберите «Свой домен»',
@@ -4530,7 +5474,7 @@ export default {
   },
   launch_domain_ask_agent: {
     en: 'Let the AI agent help you choose',
-    vi: 'Nhờ trợ lý AI giúp chọn',
+    vi: 'Nhờ trợ lý AI gợi ý tên miền',
     zh: '让 AI 助手帮你挑选',
     ja: 'AI アシスタントに選ぶのを手伝ってもらう',
     ru: 'Пусть ИИ-помощник поможет выбрать',
@@ -4538,7 +5482,7 @@ export default {
   },
   launch_domain_agent_prompt: {
     en: 'Help me find a good domain name for my site.',
-    vi: 'Giúp tôi tìm một tên miền hay cho trang web.',
+    vi: 'Hãy gợi ý cho tôi một tên miền phù hợp với website này.',
     zh: '帮我为网站想一个好的域名。',
     ja: 'サイトにいいドメイン名を一緒に探して。',
     ru: 'Помоги подобрать хорошее доменное имя для сайта.',
@@ -4546,7 +5490,7 @@ export default {
   },
   launch_domain_none_found: {
     en: 'Nothing to show. Try another name.',
-    vi: 'Không có kết quả. Hãy thử tên khác.',
+    vi: 'Không tìm thấy tên miền phù hợp. Hãy thử tên khác.',
     zh: '没有结果，换个名字试试。',
     ja: '見つかりませんでした。別の名前で試してください。',
     ru: 'Ничего не найдено. Попробуйте другое имя.',
@@ -4570,7 +5514,7 @@ export default {
   },
   launch_own_records_intro: {
     en: 'Add these two records at your domain\'s DNS provider:',
-    vi: 'Thêm hai bản ghi này ở nhà cung cấp DNS của tên miền:',
+    vi: 'Thêm hai bản ghi dưới đây trong phần quản lý DNS của tên miền.',
     zh: '在域名的 DNS 服务商处添加这两条记录：',
     ja: 'ドメインの DNS プロバイダーで、次の2つのレコードを追加してください:',
     ru: 'Добавьте эти две записи у DNS-провайдера домена:',
@@ -4578,7 +5522,7 @@ export default {
   },
   launch_own_found: {
     en: 'Found',
-    vi: 'Đã thấy',
+    vi: 'Đã tìm thấy',
     zh: '已找到',
     ja: '確認済み',
     ru: 'Найдена',
@@ -4586,7 +5530,7 @@ export default {
   },
   launch_own_not_yet: {
     en: 'Not yet',
-    vi: 'Chưa thấy',
+    vi: 'Chưa tìm thấy',
     zh: '尚未找到',
     ja: 'まだです',
     ru: 'Пока нет',
@@ -4602,7 +5546,7 @@ export default {
   },
   launch_own_www_note: {
     en: 'The www record is optional: add it if you also want {{www}} to work. It takes visitors to {{domain}}.',
-    vi: 'Bản ghi www là tùy chọn: thêm nó nếu bạn muốn {{www}} cũng hoạt động. Khách truy cập sẽ được chuyển tới {{domain}}.',
+    vi: 'Bạn chỉ cần thêm bản ghi www nếu muốn khách cũng có thể truy cập qua {{www}}. Khách sẽ được chuyển đến {{domain}}.',
     zh: 'www 记录是可选的：如果你也希望 {{www}} 可以访问，就添加它。访客会被带到 {{domain}}。',
     ja: 'www レコードは任意です。{{www}} でもアクセスできるようにしたい場合は追加してください。訪問者は {{domain}} に移動します。',
     ru: 'Запись www необязательна: добавьте её, если хотите, чтобы {{www}} тоже работал. Посетители попадут на {{domain}}.',
@@ -4610,7 +5554,7 @@ export default {
   },
   launch_own_remove: {
     en: 'Remove it',
-    vi: 'Hãy xoá',
+    vi: 'Xóa bản ghi này',
     zh: '请删除',
     ja: '削除してください',
     ru: 'Удалите',
@@ -4618,7 +5562,7 @@ export default {
   },
   launch_own_remove_aaaa_note: {
     en: 'Also remove the AAAA records above: they point your domain somewhere else, and the security certificate can\'t be set up while they\'re there.',
-    vi: 'Hãy xoá cả các bản ghi AAAA ở trên: chúng trỏ tên miền đi nơi khác, và không thể cấp chứng chỉ bảo mật khi chúng còn đó.',
+    vi: 'Hãy xóa cả các bản ghi AAAA ở trên. Các bản ghi này đang trỏ tên miền đến địa chỉ khác nên Biveit chưa thể cài đặt chứng chỉ bảo mật.',
     zh: '另外请删除上面的 AAAA 记录：它们把域名指向了别处，存在时无法签发安全证书。',
     ja: '上の AAAA レコードも削除してください。ドメインが別の場所を指しているため、残っているとセキュリティ証明書を発行できません。',
     ru: 'Удалите и записи AAAA выше: они направляют домен в другое место, и пока они есть, сертификат безопасности не выпустить.',
@@ -4626,7 +5570,7 @@ export default {
   },
   launch_own_ready: {
     en: 'All set: your domain points here.',
-    vi: 'Xong: tên miền đã trỏ về đây.',
+    vi: 'Tên miền đã trỏ về Biveit.',
     zh: '已就绪：你的域名已指向这里。',
     ja: '準備完了: ドメインがこちらを向いています。',
     ru: 'Готово: домен указывает сюда.',
@@ -4634,7 +5578,7 @@ export default {
   },
   launch_own_not_ready_warning: {
     en: 'Your site won\'t be reachable at {{domain}} until both records are in place. You can add them after paying: it goes live automatically once they\'re found.',
-    vi: 'Trang web sẽ chưa truy cập được ở {{domain}} cho đến khi có đủ cả hai bản ghi. Bạn có thể thêm sau khi thanh toán: trang sẽ tự lên mạng khi tìm thấy chúng.',
+    vi: 'Khách chỉ có thể truy cập website tại {{domain}} khi có đủ hai bản ghi DNS. Bạn có thể thêm các bản ghi sau khi thanh toán. Biveit sẽ tự động xuất bản website khi tìm thấy cả hai.',
     zh: '在两条记录都生效之前，无法通过 {{domain}} 访问网站。你可以付款后再添加：找到记录后网站会自动上线。',
     ja: '2つのレコードがそろうまで {{domain}} ではアクセスできません。支払い後に追加しても大丈夫です。見つかり次第、自動で公開されます。',
     ru: 'Сайт не будет доступен по {{domain}}, пока обе записи не появятся. Их можно добавить после оплаты: сайт запустится сам, как только они найдутся.',
@@ -4642,7 +5586,7 @@ export default {
   },
   launch_own_blocked_invalid: {
     en: 'That isn\'t a valid domain name.',
-    vi: 'Đó không phải là tên miền hợp lệ.',
+    vi: 'Tên miền không hợp lệ.',
     zh: '这不是有效的域名。',
     ja: '有効なドメイン名ではありません。',
     ru: 'Это не похоже на доменное имя.',
@@ -4650,7 +5594,7 @@ export default {
   },
   launch_own_blocked_ours: {
     en: 'That\'s one of our own domains.',
-    vi: 'Đó là tên miền của chúng tôi.',
+    vi: 'Tên miền này thuộc về Biveit.',
     zh: '这是我们自己的域名。',
     ja: 'それは当社のドメインです。',
     ru: 'Это один из наших доменов.',
@@ -4658,7 +5602,7 @@ export default {
   },
   launch_own_blocked_taken: {
     en: 'That domain is already used by another site.',
-    vi: 'Tên miền này đã được một trang khác dùng.',
+    vi: 'Một website khác đang dùng tên miền này.',
     zh: '该域名已被另一个网站使用。',
     ja: 'そのドメインは別のサイトで使われています。',
     ru: 'Этот домен уже используется другим сайтом.',
@@ -4690,7 +5634,7 @@ export default {
   },
   launch_review_plan_line: {
     en: '{{plan}} plan',
-    vi: 'Gói {{plan}}',
+    vi: '{{plan}}',
     zh: '{{plan}}方案',
     ja: '{{plan}}プラン',
     ru: 'Тариф «{{plan}}»',
@@ -4706,7 +5650,7 @@ export default {
   },
   launch_review_own_domain: {
     en: 'your own (free)',
-    vi: 'của bạn (miễn phí)',
+    vi: 'của bạn (miễn phí kết nối)',
     zh: '你自己的（免费）',
     ja: 'ご自身のもの（無料）',
     ru: 'ваш собственный (бесплатно)',
@@ -4722,7 +5666,7 @@ export default {
   },
   launch_review_due_today: {
     en: 'Due today',
-    vi: 'Thanh toán hôm nay',
+    vi: 'Số tiền cần thanh toán hôm nay',
     zh: '今日应付',
     ja: '本日のお支払い',
     ru: 'К оплате сегодня',
@@ -4738,7 +5682,7 @@ export default {
   },
   launch_review_renews_plan: {
     en: '{{plan}} plan: {{price}} on {{date}}',
-    vi: 'Gói {{plan}}: {{price}} vào {{date}}',
+    vi: '{{plan}}: {{price}} vào ngày {{date}}',
     zh: '{{plan}}方案：{{date}} 收取 {{price}}',
     ja: '{{plan}}プラン: {{date}} に {{price}}',
     ru: 'Тариф «{{plan}}»: {{price}} — {{date}}',
@@ -4746,7 +5690,7 @@ export default {
   },
   launch_review_renews_domain: {
     en: '{{domain}}: {{price}}/yr from {{date}}',
-    vi: '{{domain}}: {{price}}/năm từ {{date}}',
+    vi: '{{domain}}: {{price}}/năm, từ ngày {{date}}',
     zh: '{{domain}}：{{date}} 起每年 {{price}}',
     ja: '{{domain}}: {{date}} から年 {{price}}',
     ru: '{{domain}}: {{price}} в год с {{date}}',
@@ -4754,7 +5698,7 @@ export default {
   },
   launch_review_cancel_anytime: {
     en: 'Cancel anytime.',
-    vi: 'Hủy bất cứ lúc nào.',
+    vi: 'Bạn có thể hủy gia hạn bất cứ lúc nào.',
     zh: '可随时取消。',
     ja: 'いつでも解約できます。',
     ru: 'Отменить можно в любой момент.',
@@ -4762,19 +5706,11 @@ export default {
   },
   launch_review_one_time_note: {
     en: 'Code download forever, AI edits until {{date}}. No hosting.',
-    vi: 'Tải mã nguồn mãi mãi, chỉnh sửa bằng AI đến {{date}}. Không kèm lưu trữ.',
+    vi: 'Bạn có thể tải mã nguồn bất cứ lúc nào và chỉnh sửa với trợ lý AI đến ngày {{date}}. Phí này không bao gồm dịch vụ lưu trữ.',
     zh: '永久下载代码，AI 修改至 {{date}}。不含托管。',
     ja: 'コードはずっとダウンロード可能、AI 編集は {{date}} まで。ホスティングなし。',
     ru: 'Код — навсегда, правки с ИИ — до {{date}}. Без хостинга.',
     ko: '코드는 평생 다운로드, AI 수정은 {{date}}까지. 호스팅 없음.',
-  },
-  launch_review_two_steps: {
-    en: 'Payment happens in 2 steps: your plan, then your domain.',
-    vi: 'Thanh toán gồm 2 bước: gói, rồi đến tên miền.',
-    zh: '付款分两步：先付方案，再付域名。',
-    ja: 'お支払いは2ステップです: プラン、次にドメイン。',
-    ru: 'Оплата в 2 шага: тариф, затем домен.',
-    ko: '결제는 2단계예요: 요금제, 그다음 도메인.',
   },
   launch_registrant_title: {
     en: 'Domain owner',
@@ -4786,7 +5722,7 @@ export default {
   },
   launch_registrant_info: {
     en: 'The domain is registered in your name: you\'re its legal owner.',
-    vi: 'Tên miền được đăng ký đứng tên bạn: bạn là chủ sở hữu hợp pháp.',
+    vi: 'Tên miền được đăng ký dưới tên bạn và thuộc quyền sở hữu hợp pháp của bạn.',
     zh: '域名以你的名义注册：你是它的合法所有者。',
     ja: 'ドメインはあなたの名義で登録されます。法的な所有者はあなたです。',
     ru: 'Домен регистрируется на ваше имя: вы его законный владелец.',
@@ -4834,7 +5770,7 @@ export default {
   },
   launch_field_state: {
     en: 'State / province',
-    vi: 'Tỉnh / bang',
+    vi: 'Tỉnh hoặc bang',
     zh: '省 / 州',
     ja: '都道府県',
     ru: 'Регион',
@@ -4850,7 +5786,7 @@ export default {
   },
   launch_field_country: {
     en: 'Country code (e.g. VN)',
-    vi: 'Mã quốc gia (vd: VN)',
+    vi: 'Mã quốc gia (ví dụ: VN)',
     zh: '国家代码（如 VN）',
     ja: '国コード（例: JP）',
     ru: 'Код страны (напр. RU)',
@@ -4866,7 +5802,7 @@ export default {
   },
   launch_field_phone: {
     en: 'Phone, with country code (e.g. +84 901 234 567)',
-    vi: 'Điện thoại, kèm mã quốc gia (vd: +84 901 234 567)',
+    vi: 'Số điện thoại kèm mã quốc gia (ví dụ: +84 901 234 567)',
     zh: '电话，含国家代码（如 +86 138 0000 0000）',
     ja: '電話番号、国番号から（例: +81 3 1234 5678）',
     ru: 'Телефон с кодом страны (напр. +7 916 123 45 67)',
@@ -4882,7 +5818,7 @@ export default {
   },
   launch_field_invalid: {
     en: 'Doesn\'t look right',
-    vi: 'Chưa đúng định dạng',
+    vi: 'Định dạng không hợp lệ',
     zh: '格式不对',
     ja: '形式が正しくありません',
     ru: 'Неверный формат',
@@ -4890,7 +5826,7 @@ export default {
   },
   launch_terms_agree: {
     en: 'I agree to the Terms: AI edits are subject to fair use, and I\'m responsible for my site\'s content and how it works.',
-    vi: 'Tôi đồng ý với Điều khoản: chỉnh sửa bằng AI theo chính sách sử dụng hợp lý, và tôi chịu trách nhiệm về nội dung và hoạt động của trang web.',
+    vi: 'Tôi đồng ý với Điều khoản dịch vụ. Khi chỉnh sửa bằng AI, tôi sẽ tuân thủ chính sách sử dụng hợp lý. Tôi chịu trách nhiệm về nội dung và hoạt động của website.',
     zh: '我同意条款：AI 修改遵循合理使用原则，我对网站的内容和运行负责。',
     ja: '利用規約に同意します: AI 編集はフェアユースの範囲内で、サイトの内容と動作には自分が責任を持ちます。',
     ru: 'Я принимаю условия: правки с ИИ — в рамках добросовестного использования, а за содержимое и работу сайта отвечаю я.',
@@ -4914,7 +5850,7 @@ export default {
   },
   launch_other_payment_body: {
     en: 'We also accept PayPal and bank transfer (QR). Message us and we\'ll set it up.',
-    vi: 'Chúng tôi cũng nhận PayPal và chuyển khoản ngân hàng (QR). Nhắn cho chúng tôi để được hỗ trợ.',
+    vi: 'Biveit cũng hỗ trợ thanh toán qua PayPal và chuyển khoản ngân hàng bằng mã QR. Hãy liên hệ với chúng tôi để được hướng dẫn.',
     zh: '我们也接受 PayPal 和银行转账（二维码）。给我们发消息，我们来帮你安排。',
     ja: 'PayPal と銀行振込（QR）にも対応しています。メッセージをいただければご案内します。',
     ru: 'Мы также принимаем PayPal и банковский перевод (QR). Напишите нам, и мы всё устроим.',
@@ -4922,7 +5858,7 @@ export default {
   },
   launch_other_payment_mention: {
     en: 'Mention your project:',
-    vi: 'Nhớ ghi dự án của bạn:',
+    vi: 'Vui lòng ghi rõ thông tin dự án sau trong tin nhắn.',
     zh: '请注明你的项目：',
     ja: 'プロジェクトをお伝えください：',
     ru: 'Укажите ваш проект:',
@@ -4930,7 +5866,7 @@ export default {
   },
   launch_other_payment_project: {
     en: '"{{name}}" (Project ID: {{id}})',
-    vi: '"{{name}}" (Mã dự án: {{id}})',
+    vi: '“{{name}}” (mã dự án {{id}})',
     zh: '"{{name}}"（项目 ID：{{id}}）',
     ja: '「{{name}}」（プロジェクト ID：{{id}}）',
     ru: '«{{name}}» (ID проекта: {{id}})',
@@ -4954,7 +5890,7 @@ export default {
   },
   launch_paying_body: {
     en: 'Finish paying in the tab we opened. We\'ll carry on here as soon as it\'s confirmed.',
-    vi: 'Hãy hoàn tất thanh toán ở thẻ vừa mở. Chúng tôi sẽ tiếp tục ở đây ngay khi xác nhận.',
+    vi: 'Hãy hoàn tất thanh toán trong thẻ trình duyệt vừa mở. Trang này sẽ tự động chuyển sang bước tiếp theo khi giao dịch được xác nhận.',
     zh: '请在新打开的标签页中完成付款。确认后我们会在这里继续。',
     ja: '開いたタブでお支払いを完了してください。確認でき次第、ここで続けます。',
     ru: 'Завершите оплату на открытой вкладке. Мы продолжим здесь, как только она подтвердится.',
@@ -4968,25 +5904,9 @@ export default {
     ru: 'Снова открыть страницу оплаты',
     ko: '결제 페이지 다시 열기',
   },
-  launch_pay_domain_step: {
-    en: 'Step 2 of 2: your domain',
-    vi: 'Bước 2/2: tên miền',
-    zh: '第 2 步（共 2 步）：域名',
-    ja: 'ステップ 2/2: ドメイン',
-    ru: 'Шаг 2 из 2: домен',
-    ko: '2단계 중 2단계: 도메인',
-  },
-  launch_pay_domain_cta: {
-    en: 'Pay for your domain',
-    vi: 'Thanh toán tên miền',
-    zh: '支付域名费用',
-    ja: 'ドメインの支払いへ',
-    ru: 'Оплатить домен',
-    ko: '도메인 결제하기',
-  },
   launch_progress_title: {
     en: 'Your site is going live',
-    vi: 'Trang web đang được đưa lên mạng',
+    vi: 'Đang xuất bản website',
     zh: '你的网站正在上线',
     ja: 'サイトを公開しています',
     ru: 'Сайт запускается',
@@ -5010,7 +5930,7 @@ export default {
   },
   launch_step_domain_connecting: {
     en: 'Connecting {{domain}} — this can take from a few minutes to a few hours',
-    vi: 'Đang kết nối {{domain}} — việc này có thể mất từ vài phút đến vài giờ',
+    vi: 'Đang kết nối {{domain}}. Quá trình này có thể mất từ vài phút đến vài giờ.',
     zh: '正在连接 {{domain}}，可能需要几分钟到几小时',
     ja: '{{domain}} を接続中 — 数分から数時間かかることがあります',
     ru: 'Подключаем {{domain}} — это может занять от нескольких минут до нескольких часов',
@@ -5034,7 +5954,7 @@ export default {
   },
   launch_step_waiting_dns: {
     en: 'Waiting for your DNS records',
-    vi: 'Đang chờ bản ghi DNS của bạn',
+    vi: 'Đang chờ cập nhật bản ghi DNS',
     zh: '正在等待你的 DNS 记录',
     ja: 'DNS レコードを待っています',
     ru: 'Ждём ваши DNS-записи',
@@ -5042,7 +5962,7 @@ export default {
   },
   launch_step_building: {
     en: 'Building and starting your site',
-    vi: 'Đang dựng và khởi chạy trang web',
+    vi: 'Đang tạo và khởi chạy website',
     zh: '正在构建并启动网站',
     ja: 'サイトをビルドして起動中',
     ru: 'Собираем и запускаем сайт',
@@ -5050,7 +5970,7 @@ export default {
   },
   launch_step_live: {
     en: 'Live',
-    vi: 'Đã lên mạng',
+    vi: 'Đã xuất bản',
     zh: '已上线',
     ja: '公開中',
     ru: 'Работает',
@@ -5058,7 +5978,7 @@ export default {
   },
   launch_live_title: {
     en: 'Your site is live!',
-    vi: 'Trang web đã lên mạng!',
+    vi: 'Website của bạn đã hoạt động!',
     zh: '你的网站上线了！',
     ja: 'サイトが公開されました！',
     ru: 'Сайт работает!',
@@ -5066,7 +5986,7 @@ export default {
   },
   launch_open_site: {
     en: 'Open site',
-    vi: 'Mở trang web',
+    vi: 'Mở website',
     zh: '打开网站',
     ja: 'サイトを開く',
     ru: 'Открыть сайт',
@@ -5074,7 +5994,7 @@ export default {
   },
   launch_close_hint: {
     en: 'You can close this: we\'ll keep going. Check the Launch tab anytime.',
-    vi: 'Bạn có thể đóng cửa sổ này: chúng tôi vẫn tiếp tục. Xem tab Ra mắt bất cứ lúc nào.',
+    vi: 'Bạn có thể đóng cửa sổ này. Biveit vẫn sẽ tiếp tục xuất bản website. Mở thẻ Xuất bản bất cứ lúc nào để xem tiến độ.',
     zh: '你可以关闭此窗口，我们会继续处理。随时查看“上线”标签页。',
     ja: '閉じても大丈夫です。処理は続きます。いつでも「公開」タブで確認できます。',
     ru: 'Окно можно закрыть: мы продолжим. Проверяйте вкладку «Запуск» в любое время.',
@@ -5082,7 +6002,7 @@ export default {
   },
   launch_code_thanks: {
     en: 'Thanks! Your code is ready.',
-    vi: 'Cảm ơn bạn! Mã nguồn đã sẵn sàng.',
+    vi: 'Cảm ơn bạn! Bạn có thể tải mã nguồn ngay bây giờ.',
     zh: '谢谢！你的代码已就绪。',
     ja: 'ありがとうございます！コードの準備ができました。',
     ru: 'Спасибо! Код готов.',
@@ -5106,7 +6026,7 @@ export default {
   },
   launch_plan_renews: {
     en: 'Renews {{date}}',
-    vi: 'Gia hạn {{date}}',
+    vi: 'Gia hạn vào ngày {{date}}',
     zh: '{{date}} 续费',
     ja: '{{date}} に更新',
     ru: 'Продление {{date}}',
@@ -5114,7 +6034,7 @@ export default {
   },
   launch_plan_ends: {
     en: 'Ends {{date}}',
-    vi: 'Kết thúc {{date}}',
+    vi: 'Kết thúc vào ngày {{date}}',
     zh: '{{date}} 结束',
     ja: '{{date}} に終了',
     ru: 'До {{date}}',
@@ -5122,7 +6042,7 @@ export default {
   },
   launch_edits_until: {
     en: 'AI edits until {{date}}',
-    vi: 'Chỉnh sửa bằng AI đến {{date}}',
+    vi: 'Chỉnh sửa với trợ lý AI đến ngày {{date}}',
     zh: 'AI 修改至 {{date}}',
     ja: 'AI 編集は {{date}} まで',
     ru: 'Правки с ИИ до {{date}}',
@@ -5130,7 +6050,7 @@ export default {
   },
   launch_redeploy: {
     en: 'Redeploy latest changes',
-    vi: 'Cập nhật thay đổi mới nhất',
+    vi: 'Xuất bản các thay đổi mới nhất',
     zh: '发布最新改动',
     ja: '最新の変更を反映',
     ru: 'Опубликовать последние изменения',
@@ -5138,7 +6058,7 @@ export default {
   },
   launch_redeploy_started: {
     en: 'Redeploying your site…',
-    vi: 'Đang cập nhật trang web…',
+    vi: 'Đang cập nhật website…',
     zh: '正在重新发布网站…',
     ja: 'サイトを再公開しています…',
     ru: 'Публикуем заново…',
@@ -5146,7 +6066,7 @@ export default {
   },
   launch_redeploy_cooldown: {
     en: 'You can redeploy again at {{time}}.',
-    vi: 'Bạn có thể cập nhật lại lúc {{time}}.',
+    vi: 'Bạn có thể cập nhật lần tiếp theo vào lúc {{time}}.',
     zh: '{{time}} 后可以再次发布。',
     ja: '{{time}} 以降に再び反映できます。',
     ru: 'Снова можно будет в {{time}}.',
@@ -5162,7 +6082,7 @@ export default {
   },
   launch_choose_domain_body: {
     en: 'Your plan is active. Choose a domain to go live.',
-    vi: 'Gói của bạn đã hoạt động. Hãy chọn tên miền để lên mạng.',
+    vi: 'Gói lưu trữ đã có hiệu lực. Hãy chọn tên miền để xuất bản website.',
     zh: '你的方案已生效。选择一个域名即可上线。',
     ja: 'プランは有効です。ドメインを選ぶと公開されます。',
     ru: 'Тариф активен. Выберите домен, чтобы запустить сайт.',
@@ -5170,7 +6090,7 @@ export default {
   },
   launch_domain_failed: {
     en: 'We couldn\'t get {{domain}}: someone registered it moments before us. You weren\'t charged for it. Pick another domain to go live.',
-    vi: 'Chúng tôi không đăng ký được {{domain}}: có người vừa đăng ký trước. Bạn không bị tính phí. Hãy chọn tên miền khác để lên mạng.',
+    vi: 'Biveit không thể đăng ký {{domain}} vì tên miền này vừa có người đăng ký. Bạn không bị tính phí. Hãy chọn tên miền khác để xuất bản website.',
     zh: '我们没能拿到 {{domain}}：就在刚才被别人注册了。这部分不会向你收费。请另选一个域名上线。',
     ja: '{{domain}} を取得できませんでした。直前に他の人が登録したようです。料金はかかっていません。別のドメインを選んでください。',
     ru: 'Не удалось получить {{domain}}: его только что зарегистрировали. Деньги за него не списаны. Выберите другой домен.',
@@ -5178,7 +6098,7 @@ export default {
   },
   launch_deploy_failed: {
     en: 'The last deployment failed. Try redeploying, or ask the agent to fix the error.',
-    vi: 'Lần cập nhật gần nhất bị lỗi. Hãy thử lại, hoặc nhờ trợ lý sửa lỗi.',
+    vi: 'Không thể cập nhật website trong lần gần nhất. Hãy thử lại hoặc nhờ trợ lý kiểm tra lỗi.',
     zh: '上次发布失败了。请重试，或让助手修复错误。',
     ja: '前回の反映に失敗しました。もう一度試すか、アシスタントにエラーの修正を頼んでください。',
     ru: 'Последняя публикация не удалась. Попробуйте снова или попросите ассистента исправить ошибку.',
@@ -5186,7 +6106,7 @@ export default {
   },
   launch_ended_body: {
     en: 'Your plan has ended. Your code is still yours to download.',
-    vi: 'Gói của bạn đã kết thúc. Bạn vẫn có thể tải mã nguồn.',
+    vi: 'Gói dịch vụ đã kết thúc. Bạn vẫn có thể tải mã nguồn.',
     zh: '你的方案已结束。代码仍可下载。',
     ja: 'プランは終了しました。コードは引き続きダウンロードできます。',
     ru: 'Тариф закончился. Код по-прежнему можно скачать.',
@@ -5194,7 +6114,7 @@ export default {
   },
   launch_stage_live: {
     en: 'Live',
-    vi: 'Đang chạy',
+    vi: 'Đang hoạt động',
     zh: '已上线',
     ja: '公開中',
     ru: 'Работает',
@@ -5210,7 +6130,7 @@ export default {
   },
   launch_stage_waiting_dns: {
     en: 'Waiting for DNS',
-    vi: 'Chờ DNS',
+    vi: 'Đang chờ DNS',
     zh: '等待 DNS',
     ja: 'DNS 待ち',
     ru: 'Ждём DNS',
@@ -5226,7 +6146,7 @@ export default {
   },
   launch_error_generic: {
     en: 'Something went wrong. Please try again.',
-    vi: 'Đã có lỗi. Vui lòng thử lại.',
+    vi: 'Đã xảy ra lỗi. Vui lòng thử lại.',
     zh: '出错了，请重试。',
     ja: '問題が発生しました。もう一度お試しください。',
     ru: 'Что-то пошло не так. Попробуйте ещё раз.',
@@ -5234,19 +6154,19 @@ export default {
   },
   launch_error_DOMAIN_UNAVAILABLE: {
     en: 'Someone just took that domain. Pick another.',
-    vi: 'Tên miền này vừa có người lấy. Hãy chọn tên khác.',
+    vi: 'Tên miền này vừa có người đăng ký. Vui lòng chọn tên miền khác.',
     zh: '这个域名刚被别人注册了，请另选一个。',
     ja: 'そのドメインはたった今取得されました。別のものを選んでください。',
     ru: 'Этот домен только что заняли. Выберите другой.',
     ko: '방금 다른 사람이 가져간 도메인이에요. 다른 것을 선택하세요.',
   },
   launch_error_PRICE_CHANGED: {
-    en: 'This domain\'s price changed to {{price}}/yr. Please review it again.',
-    vi: 'Giá tên miền đã đổi thành {{price}}/năm. Vui lòng xem lại.',
-    zh: '该域名价格已变为每年 {{price}}，请重新确认。',
-    ja: 'このドメインの価格が年 {{price}} に変わりました。もう一度ご確認ください。',
-    ru: 'Цена домена изменилась: {{price}} в год. Проверьте ещё раз.',
-    ko: '도메인 가격이 연 {{price}}(으)로 바뀌었어요. 다시 확인해 주세요.',
+    en: 'This domain\'s price just changed. Please pick it again.',
+    vi: 'Giá tên miền vừa thay đổi. Vui lòng chọn lại tên miền.',
+    zh: '该域名的价格刚刚变了，请重新选择。',
+    ja: 'このドメインの価格が変わりました。もう一度選んでください。',
+    ru: 'Цена этого домена только что изменилась. Выберите его ещё раз.',
+    ko: '이 도메인의 가격이 방금 바뀌었어요. 다시 선택해 주세요.',
   },
   launch_domains_title: {
     en: 'Your domains',
@@ -5258,7 +6178,7 @@ export default {
   },
   launch_domain_active: {
     en: 'Active',
-    vi: 'Đang dùng',
+    vi: 'Đang sử dụng',
     zh: '使用中',
     ja: '使用中',
     ru: 'Активен',
@@ -5298,7 +6218,7 @@ export default {
   },
   launch_domain_records_pending_switch: {
     en: 'Once both are found, press "Use this domain" to move your site here.',
-    vi: 'Khi tìm thấy cả hai, bấm "Dùng tên miền này" để chuyển trang web sang đây.',
+    vi: 'Khi Biveit tìm thấy cả hai bản ghi, hãy chọn “Dùng tên miền này” để chuyển website sang tên miền mới.',
     zh: '两条记录都找到后，点击“改用此域名”把网站切换过来。',
     ja: '両方が見つかったら、「このドメインを使う」を押してサイトを切り替えてください。',
     ru: 'Как только обе найдутся, нажмите «Использовать этот домен», чтобы перенести сайт сюда.',
@@ -5306,7 +6226,7 @@ export default {
   },
   launch_domain_switching: {
     en: 'Moving your site to {{domain}}…',
-    vi: 'Đang chuyển trang web sang {{domain}}…',
+    vi: 'Đang chuyển website sang {{domain}}…',
     zh: '正在把网站切换到 {{domain}}…',
     ja: 'サイトを {{domain}} に切り替えています…',
     ru: 'Переносим сайт на {{domain}}…',
@@ -5314,7 +6234,7 @@ export default {
   },
   launch_error_DOMAIN_NOT_VERIFIED: {
     en: '{{domain}}\'s DNS records aren\'t found yet. Add them first, then switch.',
-    vi: 'Chưa tìm thấy bản ghi DNS của {{domain}}. Hãy thêm chúng trước rồi chuyển.',
+    vi: 'Chưa tìm thấy bản ghi DNS của {{domain}}. Hãy thêm các bản ghi cần thiết trước khi chuyển tên miền.',
     zh: '还没找到 {{domain}} 的 DNS 记录。请先添加，再切换。',
     ja: '{{domain}} の DNS レコードがまだ見つかりません。先に追加してから切り替えてください。',
     ru: 'DNS-записи {{domain}} пока не найдены. Сначала добавьте их, потом переключайтесь.',
@@ -5322,7 +6242,7 @@ export default {
   },
   launch_error_DOMAIN_ACTIVE: {
     en: 'Your site is live on this domain. Switch to another one first, then remove it.',
-    vi: 'Trang web đang chạy trên tên miền này. Hãy chuyển sang tên miền khác trước rồi mới xóa.',
+    vi: 'Website đang dùng tên miền này. Hãy chuyển sang tên miền khác trước khi xóa.',
     zh: '你的网站正在使用此域名。请先切换到其他域名，再将其移除。',
     ja: 'サイトはこのドメインで公開中です。先に別のドメインに切り替えてから削除してください。',
     ru: 'Сайт сейчас работает на этом домене. Сначала переключитесь на другой, потом удалите его.',
@@ -5330,7 +6250,7 @@ export default {
   },
   launch_error_DOMAIN_PURCHASED: {
     en: 'A domain bought through us can\'t be removed here. Contact us if you need to.',
-    vi: 'Tên miền mua qua chúng tôi không thể xóa ở đây. Hãy liên hệ với chúng tôi nếu cần.',
+    vi: 'Bạn không thể xóa tên miền mua qua Biveit tại đây. Hãy liên hệ với chúng tôi nếu cần hỗ trợ.',
     zh: '通过我们购买的域名无法在此移除。如有需要请联系我们。',
     ja: '当社で購入したドメインはここでは削除できません。必要な場合はお問い合わせください。',
     ru: 'Домен, купленный у нас, здесь удалить нельзя. Если нужно, свяжитесь с нами.',
@@ -5338,7 +6258,7 @@ export default {
   },
   launch_error_DOMAIN_ALREADY_BOUGHT: {
     en: 'This site already has a domain bought through us. You can still add a domain you own.',
-    vi: 'Trang web này đã có một tên miền mua qua chúng tôi. Bạn vẫn có thể thêm tên miền của riêng bạn.',
+    vi: 'Bạn đã mua một tên miền qua Biveit cho website này. Bạn vẫn có thể thêm tên miền đã mua ở nơi khác.',
     zh: '此网站已有一个通过我们购买的域名。你仍然可以添加自己拥有的域名。',
     ja: 'このサイトには当社で購入したドメインがすでにあります。お持ちのドメインは引き続き追加できます。',
     ru: 'У этого сайта уже есть домен, купленный у нас. Свой домен вы по-прежнему можете добавить.',
@@ -5354,7 +6274,7 @@ export default {
   },
   launch_domain_remove_confirm: {
     en: 'Remove {{domain}} from this site?',
-    vi: 'Xóa {{domain}} khỏi trang web này?',
+    vi: 'Xóa {{domain}} khỏi website này?',
     zh: '要从此网站移除 {{domain}} 吗？',
     ja: '{{domain}} をこのサイトから削除しますか？',
     ru: 'Удалить {{domain}} с этого сайта?',
@@ -5370,7 +6290,7 @@ export default {
   },
   launch_domain_added: {
     en: '{{domain}} was added. Your site stays on its current domain until you switch to the new one under Your domains.',
-    vi: 'Đã thêm {{domain}}. Trang web vẫn chạy trên tên miền hiện tại cho đến khi bạn chuyển sang tên miền mới trong mục Tên miền của bạn.',
+    vi: 'Đã thêm {{domain}}. Website vẫn dùng tên miền hiện tại cho đến khi bạn chuyển sang tên miền mới trong mục Tên miền của bạn.',
     zh: '已添加 {{domain}}。在你于“你的域名”中切换到新域名之前，网站会继续使用当前域名。',
     ja: '{{domain}} を追加しました。「あなたのドメイン」で新しいドメインに切り替えるまで、サイトは現在のドメインのままです。',
     ru: '{{domain}} добавлен. Сайт остаётся на текущем домене, пока вы не переключитесь на новый в разделе «Ваши домены».',
@@ -5378,7 +6298,7 @@ export default {
   },
   launch_error_BUSY: {
     en: 'Your site is being updated right now. Try again in a minute.',
-    vi: 'Trang web của bạn đang được cập nhật. Hãy thử lại sau một phút.',
+    vi: 'Website đang được cập nhật. Vui lòng thử lại sau một phút.',
     zh: '你的网站正在更新中，请一分钟后再试。',
     ja: 'サイトを更新中です。少し待ってからもう一度お試しください。',
     ru: 'Сайт сейчас обновляется. Попробуйте через минуту.',
@@ -5386,7 +6306,7 @@ export default {
   },
   launch_error_NOT_UPGRADABLE: {
     en: 'Only a running monthly plan can be switched to yearly.',
-    vi: 'Chỉ gói tháng đang hoạt động mới chuyển được sang gói năm.',
+    vi: 'Bạn chỉ có thể chuyển sang gói năm khi gói tháng còn hiệu lực.',
     zh: '只有正在生效的月付方案才能改为年付。',
     ja: '年額に切り替えられるのは、有効な月額プランだけです。',
     ru: 'Перейти на годовой тариф можно только с действующего месячного.',
@@ -5394,7 +6314,7 @@ export default {
   },
   launch_domain_not_servable: {
     en: '{{domain}} no longer points at us, so visitors can\'t reach your site. Fix its DNS records below, or switch to another domain.',
-    vi: '{{domain}} không còn trỏ về chúng tôi nên khách không vào được trang web. Hãy sửa bản ghi DNS bên dưới, hoặc chuyển sang tên miền khác.',
+    vi: 'Khách không thể truy cập website vì {{domain}} không còn trỏ về Biveit. Hãy sửa bản ghi DNS bên dưới hoặc chuyển sang tên miền khác.',
     zh: '{{domain}} 已不再指向我们，访客无法访问你的网站。请修正下面的 DNS 记录，或改用其他域名。',
     ja: '{{domain}} がこちらを指していないため、サイトにアクセスできません。下の DNS レコードを直すか、別のドメインに切り替えてください。',
     ru: '{{domain}} больше не указывает на нас, поэтому сайт недоступен. Исправьте DNS-записи ниже или переключитесь на другой домен.',
@@ -5402,7 +6322,7 @@ export default {
   },
   launch_setup_failed: {
     en: 'We couldn\'t set up {{domain}}. Check its DNS records, then try again.',
-    vi: 'Chúng tôi chưa thiết lập được {{domain}}. Hãy kiểm tra bản ghi DNS rồi thử lại.',
+    vi: 'Biveit chưa thể thiết lập {{domain}}. Hãy kiểm tra các bản ghi DNS rồi thử lại.',
     zh: '我们没能设置好 {{domain}}。请检查它的 DNS 记录后再试。',
     ja: '{{domain}} を設定できませんでした。DNS レコードを確認して、もう一度お試しください。',
     ru: 'Не удалось настроить {{domain}}. Проверьте DNS-записи и попробуйте снова.',
@@ -5410,7 +6330,7 @@ export default {
   },
   launch_setup_failed_dns: {
     en: '{{domain}}\'s DNS records still aren\'t found, so your site isn\'t live on it yet. Add them, then try again.',
-    vi: 'Vẫn chưa tìm thấy bản ghi DNS của {{domain}} nên trang web chưa chạy trên tên miền này. Hãy thêm chúng rồi thử lại.',
+    vi: 'Website chưa thể hoạt động tại {{domain}} vì Biveit vẫn chưa tìm thấy các bản ghi DNS. Hãy thêm các bản ghi cần thiết rồi thử lại.',
     zh: '仍未找到 {{domain}} 的 DNS 记录，所以网站还没有在该域名上线。请添加后再试。',
     ja: '{{domain}} の DNS レコードがまだ見つからないため、サイトはまだ公開されていません。追加してから、もう一度お試しください。',
     ru: 'DNS-записи {{domain}} всё ещё не найдены, поэтому сайт на нём пока не работает. Добавьте их и попробуйте снова.',
@@ -5418,7 +6338,7 @@ export default {
   },
   launch_setup_failed_release: {
     en: 'Your site didn\'t start, so it isn\'t live on {{domain}} yet. Try again, or ask the agent to fix the site first.',
-    vi: 'Trang web không khởi động được nên chưa chạy trên {{domain}}. Hãy thử lại, hoặc nhờ trợ lý sửa trang web trước.',
+    vi: 'Website chưa thể hoạt động tại {{domain}} do lỗi khởi động. Hãy thử lại hoặc nhờ trợ lý sửa lỗi trước.',
     zh: '网站没能启动，所以还没有在 {{domain}} 上线。请重试，或先让助手修复网站。',
     ja: 'サイトが起動しなかったため、{{domain}} ではまだ公開されていません。もう一度試すか、先にエージェントにサイトを直してもらってください。',
     ru: 'Сайт не запустился, поэтому на {{domain}} он пока не работает. Попробуйте снова или сначала попросите агента исправить сайт.',
@@ -5434,7 +6354,7 @@ export default {
   },
   launch_domain_switched: {
     en: 'Your site is now on {{domain}}.',
-    vi: 'Trang web của bạn giờ đã chạy trên {{domain}}.',
+    vi: 'Website đã hoạt động tại {{domain}}.',
     zh: '你的网站现在已在 {{domain}} 上。',
     ja: 'サイトは {{domain}} で公開されています。',
     ru: 'Теперь ваш сайт работает на {{domain}}.',
@@ -5458,7 +6378,7 @@ export default {
   },
   launch_domain_records_missing: {
     en: 'Records not found',
-    vi: 'Chưa thấy bản ghi',
+    vi: 'Chưa tìm thấy bản ghi',
     zh: '未找到记录',
     ja: 'レコード未検出',
     ru: 'Записи не найдены',
@@ -5473,16 +6393,16 @@ export default {
     ko: '연간으로 전환',
   },
   launch_upgrade_confirm_body: {
-    en: 'Switch to the yearly plan (${{price}}/yr)? You pay the difference now, minus what\'s left of this month.',
-    vi: 'Chuyển sang gói năm (${{price}}/năm)? Bạn trả phần chênh lệch ngay, trừ đi phần còn lại của tháng này.',
-    zh: '改为年付方案（${{price}}/年）？现在支付差价，并扣除本月剩余部分。',
-    ja: '年額プラン（${{price}}/年）に切り替えますか？差額を今お支払いいただきます（今月の残り分は差し引きます）。',
-    ru: 'Перейти на годовой тариф (${{price}}/год)? Разницу вы платите сейчас, за вычетом остатка этого месяца.',
-    ko: '연간 요금제(${{price}}/년)로 전환할까요? 차액을 지금 결제하며, 이번 달 남은 기간만큼 빼 드려요.',
+    en: 'Switch to the yearly plan ({{price}}/yr)? You pay the difference now, minus what\'s left of this month.',
+    vi: 'Bạn muốn chuyển sang gói năm với giá {{price}}/năm? Bạn sẽ thanh toán ngay phần chênh lệch sau khi trừ phí tương ứng với thời gian còn lại của tháng này.',
+    zh: '改为年付方案（{{price}}/年）？现在支付差价，并扣除本月剩余部分。',
+    ja: '年額プラン（{{price}}/年）に切り替えますか？差額を今お支払いいただきます（今月の残り分は差し引きます）。',
+    ru: 'Перейти на годовой тариф ({{price}}/год)? Разницу вы платите сейчас, за вычетом остатка этого месяца.',
+    ko: '연간 요금제({{price}}/년)로 전환할까요? 차액을 지금 결제하며, 이번 달 남은 기간만큼 빼 드려요.',
   },
   launch_upgrade_confirm: {
     en: 'Confirm switch',
-    vi: 'Xác nhận chuyển',
+    vi: 'Xác nhận chuyển gói',
     zh: '确认更改',
     ja: '切り替えを確定',
     ru: 'Подтвердить',
@@ -5498,7 +6418,7 @@ export default {
   },
   launch_error_DOMAIN_TAKEN: {
     en: 'That domain is already used by another site.',
-    vi: 'Tên miền này đã được một trang khác dùng.',
+    vi: 'Một website khác đang dùng tên miền này.',
     zh: '该域名已被另一个网站使用。',
     ja: 'そのドメインは別のサイトで使われています。',
     ru: 'Этот домен уже используется другим сайтом.',
@@ -5506,7 +6426,7 @@ export default {
   },
   launch_error_SUBDOMAIN_INVALID: {
     en: 'Use 3–63 letters, numbers or hyphens (not at the start or end).',
-    vi: 'Dùng 3–63 chữ cái, chữ số hoặc dấu gạch ngang (không ở đầu hay cuối).',
+    vi: 'Tên phải có 3–63 ký tự, chỉ gồm chữ cái, chữ số hoặc dấu gạch ngang. Không dùng dấu gạch ngang ở đầu hoặc cuối tên.',
     zh: '请使用 3–63 个字母、数字或连字符（不能在开头或结尾）。',
     ja: '3〜63 文字の英字・数字・ハイフンで入力してください（先頭と末尾はハイフン不可）。',
     ru: 'Используйте 3–63 латинские буквы, цифры или дефисы (не в начале и не в конце).',
@@ -5514,7 +6434,7 @@ export default {
   },
   launch_error_SUBDOMAIN_RESERVED: {
     en: 'That name is reserved. Try another one.',
-    vi: 'Tên này đã được giữ lại. Hãy thử tên khác.',
+    vi: 'Tên này đã được dành riêng. Hãy thử tên khác.',
     zh: '该名称已被保留，请换一个。',
     ja: 'その名前は予約されています。別の名前をお試しください。',
     ru: 'Это имя зарезервировано. Попробуйте другое.',
@@ -5522,7 +6442,7 @@ export default {
   },
   launch_error_SUBDOMAIN_TAKEN: {
     en: 'That name is already taken by another site. Try another one.',
-    vi: 'Tên này đã có trang khác dùng. Hãy thử tên khác.',
+    vi: 'Một website khác đang dùng tên này. Hãy thử tên khác.',
     zh: '该名称已被另一个网站使用，请换一个。',
     ja: 'その名前はほかのサイトで使われています。別の名前をお試しください。',
     ru: 'Это имя уже занято другим сайтом. Попробуйте другое.',
@@ -5530,7 +6450,7 @@ export default {
   },
   launch_error_SUBDOMAIN_IN_USE: {
     en: 'Your site is live on its current free subdomain, so it can\'t be renamed yet.',
-    vi: 'Trang của bạn đang chạy trên tên miền phụ hiện tại nên chưa thể đổi tên.',
+    vi: 'Bạn chưa thể đổi tên vì website đang hoạt động trên tên miền phụ miễn phí hiện tại.',
     zh: '你的网站正在当前的免费子域名上运行，暂时无法改名。',
     ja: 'サイトは現在の無料サブドメインで公開中のため、まだ名前を変更できません。',
     ru: 'Ваш сайт работает на текущем бесплатном поддомене, поэтому его пока нельзя переименовать.',
@@ -5538,7 +6458,7 @@ export default {
   },
   launch_error_SUBDOMAINS_UNAVAILABLE: {
     en: 'Free subdomains aren\'t available right now.',
-    vi: 'Hiện chưa có tên miền phụ miễn phí.',
+    vi: 'Hiện chưa thể cấp tên miền phụ miễn phí.',
     zh: '目前无法提供免费子域名。',
     ja: '現在、無料サブドメインはご利用いただけません。',
     ru: 'Бесплатные поддомены сейчас недоступны.',
@@ -5546,7 +6466,7 @@ export default {
   },
   launch_error_ALREADY_SUBSCRIBED: {
     en: 'This site already has a plan.',
-    vi: 'Trang web này đã có gói.',
+    vi: 'Website này đã có gói lưu trữ.',
     zh: '此网站已有方案。',
     ja: 'このサイトにはすでにプランがあります。',
     ru: 'У этого сайта уже есть тариф.',
@@ -5554,7 +6474,7 @@ export default {
   },
   launch_error_DOMAIN_NOT_SOLD: {
     en: 'We don\'t sell that domain. Buy it at a registrar, then use your own.',
-    vi: 'Chúng tôi không bán tên miền này. Hãy mua ở nhà đăng ký rồi dùng tên miền của bạn.',
+    vi: 'Biveit không bán tên miền này. Hãy mua qua nhà đăng ký tên miền rồi chọn “Dùng tên miền của tôi”.',
     zh: '我们不出售这个域名。请到注册商购买后用你自己的。',
     ja: 'そのドメインは販売していません。レジストラで購入して、ご自身のドメインとして使ってください。',
     ru: 'Мы не продаём этот домен. Купите его у регистратора и подключите как свой.',
@@ -5562,7 +6482,7 @@ export default {
   },
   launch_sandbox_payments: {
     en: 'Sandbox mode: test cards only, and domains aren’t really registered.',
-    vi: 'Chế độ thử nghiệm: chỉ dùng thẻ thử, tên miền không được đăng ký thật.',
+    vi: 'Bạn đang ở chế độ thử nghiệm. Chỉ sử dụng thẻ thử nghiệm. Hệ thống sẽ không đăng ký tên miền thật.',
     zh: '沙盒模式：仅限测试卡，域名不会真正注册。',
     ja: 'サンドボックスモード：テストカードのみ。ドメインは実際には登録されません。',
     ru: 'Тестовый режим: только тестовые карты, домены не регистрируются по-настоящему.',
@@ -5586,7 +6506,7 @@ export default {
   },
   welcome_intro_title: {
     en: 'Welcome to Biveit.',
-    vi: 'Chào mừng bạn đến với Biveit.',
+    vi: 'Chào mừng bạn đến với Biveit!',
     zh: '欢迎来到 Biveit。',
     ja: 'Biveit へようこそ。',
     ru: 'Добро пожаловать в Biveit.',
@@ -5594,7 +6514,7 @@ export default {
   },
   welcome_video_title: {
     en: 'Your website, built side by side with you.',
-    vi: 'Website của bạn, cùng bạn xây từng bước.',
+    vi: 'Từng bước tạo website cùng Biveit',
     zh: '你的网站，和你并肩打造。',
     ja: 'あなたと並んで作る、あなたのサイト。',
     ru: 'Ваш сайт — создаём вместе с вами.',
@@ -5602,7 +6522,7 @@ export default {
   },
   welcome_video_body: {
     en: 'Tell Biveit your idea. It plans the site with you, designs the pages and builds it, while you steer.',
-    vi: 'Kể cho Biveit ý tưởng của bạn. Biveit cùng bạn lên kế hoạch, thiết kế các trang và làm ra website, còn bạn cầm lái.',
+    vi: 'Hãy chia sẻ ý tưởng của bạn. Biveit sẽ cùng bạn lên kế hoạch, thiết kế từng trang và tạo website. Bạn quyết định từ đầu đến cuối.',
     zh: '把你的想法告诉 Biveit。它和你一起规划、设计页面并搭建网站，方向由你掌握。',
     ja: 'アイデアを Biveit に伝えるだけ。一緒にサイトを計画し、ページをデザインして作り上げます。舵を取るのはあなたです。',
     ru: 'Расскажите Biveit свою идею. Он вместе с вами спланирует сайт, нарисует страницы и соберёт его, а вы направляете.',
@@ -5626,7 +6546,7 @@ export default {
   },
   welcome_video_idea_text: {
     en: 'An online shop for PC parts, with delivery across the country.',
-    vi: 'Một cửa hàng online bán linh kiện PC, giao hàng toàn quốc.',
+    vi: 'Tôi muốn tạo cửa hàng bán linh kiện máy tính trực tuyến, giao hàng toàn quốc.',
     zh: '一个卖电脑配件的网店，全国配送。',
     ja: '全国に配送する PC パーツのネットショップ。',
     ru: 'Интернет-магазин комплектующих для ПК с доставкой по всей стране.',
@@ -5642,7 +6562,7 @@ export default {
   },
   welcome_video_kind_store: {
     en: 'Online store',
-    vi: 'Cửa hàng online',
+    vi: 'Cửa hàng trực tuyến',
     zh: '网店',
     ja: 'ネットショップ',
     ru: 'Магазин',
@@ -5666,7 +6586,7 @@ export default {
   },
   welcome_video_plan_body: {
     en: 'Works out the pages, the data and how customers buy, together with you.',
-    vi: 'Cùng bạn xác định các trang, dữ liệu và cách khách hàng mua hàng.',
+    vi: 'Cùng Biveit chọn các trang cần có, xác định thông tin cần lưu và cách khách đặt hàng.',
     zh: '和你一起确定页面、数据和顾客的购买流程。',
     ja: 'ページ、データ、お客様の購入の流れを一緒に決めます。',
     ru: 'Вместе с вами продумывает страницы, данные и путь покупателя.',
@@ -5706,7 +6626,7 @@ export default {
   },
   welcome_video_build_label: {
     en: 'Build the site',
-    vi: 'Làm website',
+    vi: 'Tạo website',
     zh: '搭建网站',
     ja: 'サイトを制作',
     ru: 'Сборка сайта',
@@ -5714,7 +6634,7 @@ export default {
   },
   welcome_video_build_body: {
     en: 'Codes every page, tests it, and gets it ready to go live.',
-    vi: 'Lập trình từng trang, kiểm tra và chuẩn bị sẵn sàng để ra mắt.',
+    vi: 'Biveit lập trình và kiểm tra từng trang trước khi xuất bản.',
     zh: '编写每个页面、测试，并准备好上线。',
     ja: 'すべてのページを作り、テストして、公開の準備を整えます。',
     ru: 'Пишет код каждой страницы, проверяет и готовит к запуску.',
@@ -5730,7 +6650,7 @@ export default {
   },
   experience_title: {
     en: 'One quick question',
-    vi: 'Một câu hỏi nhanh',
+    vi: 'Trước khi bắt đầu',
     zh: '一个小问题',
     ja: 'ひとつだけ質問です',
     ru: 'Один короткий вопрос',
@@ -5738,7 +6658,7 @@ export default {
   },
   experience_body: {
     en: 'It helps us explain things at the right level for you.',
-    vi: 'Để chúng tôi giải thích ở mức phù hợp với bạn.',
+    vi: 'Câu trả lời giúp Biveit điều chỉnh hướng dẫn cho phù hợp với kinh nghiệm của bạn.',
     zh: '这样我们能用最适合你的方式来讲解。',
     ja: 'あなたに合ったレベルで説明するために使います。',
     ru: 'Так мы сможем объяснять всё на подходящем для вас уровне.',
@@ -5746,7 +6666,7 @@ export default {
   },
   experience_question: {
     en: 'Have you made a website before?',
-    vi: 'Bạn đã từng làm website chưa?',
+    vi: 'Bạn đã từng tạo website chưa?',
     zh: '你以前做过网站吗？',
     ja: 'ウェブサイトを作ったことはありますか？',
     ru: 'Вы уже делали сайты?',
@@ -5754,7 +6674,7 @@ export default {
   },
   experience_first_timer: {
     en: 'No, this is my first',
-    vi: 'Chưa, đây là lần đầu',
+    vi: 'Chưa, đây là lần đầu tiên',
     zh: '没有，这是第一次',
     ja: 'いいえ、初めてです',
     ru: 'Нет, это впервые',
@@ -5762,7 +6682,7 @@ export default {
   },
   experience_experienced: {
     en: 'Yes, I have',
-    vi: 'Rồi, mình làm rồi',
+    vi: 'Tôi đã từng tạo website',
     zh: '是的，做过',
     ja: 'はい、あります',
     ru: 'Да, делал(а)',
@@ -5778,7 +6698,7 @@ export default {
   },
   profile_tab_sites: {
     en: 'Deployed sites',
-    vi: 'Trang đã triển khai',
+    vi: 'Website đã xuất bản',
     zh: '已上线的网站',
     ja: '公開中のサイト',
     ru: 'Опубликованные сайты',
@@ -5786,7 +6706,7 @@ export default {
   },
   sites_load_failed: {
     en: 'Couldn’t load your sites. Please try again.',
-    vi: 'Không tải được các trang của bạn. Vui lòng thử lại.',
+    vi: 'Không tải được danh sách website. Vui lòng thử lại.',
     zh: '无法加载你的网站，请重试。',
     ja: 'サイトを読み込めませんでした。もう一度お試しください。',
     ru: 'Не удалось загрузить сайты. Попробуйте ещё раз.',
@@ -5802,7 +6722,7 @@ export default {
   },
   sites_empty_title: {
     en: 'Nothing online yet',
-    vi: 'Chưa có trang nào trực tuyến',
+    vi: 'Bạn chưa xuất bản website nào',
     zh: '还没有上线的网站',
     ja: '公開中のサイトはまだありません',
     ru: 'Пока ничего не опубликовано',
@@ -5810,7 +6730,7 @@ export default {
   },
   sites_empty_description: {
     en: 'Once one of your projects goes live, its plan, domain and renewal date show up here.',
-    vi: 'Khi một dự án của bạn đi vào hoạt động, gói, tên miền và ngày gia hạn sẽ hiện ở đây.',
+    vi: 'Khi bạn xuất bản website, thông tin về gói lưu trữ, tên miền và ngày gia hạn sẽ hiển thị tại đây.',
     zh: '项目上线后，它的套餐、域名和续费日期会显示在这里。',
     ja: 'プロジェクトを公開すると、プラン、ドメイン、更新日がここに表示されます。',
     ru: 'Когда один из проектов будет опубликован, здесь появятся его тариф, домен и дата продления.',
@@ -5818,7 +6738,7 @@ export default {
   },
   sites_empty_action: {
     en: 'Go to my projects',
-    vi: 'Đến các dự án của tôi',
+    vi: 'Xem dự án của tôi',
     zh: '前往我的项目',
     ja: 'プロジェクトへ',
     ru: 'К моим проектам',
@@ -5826,7 +6746,7 @@ export default {
   },
   sites_state_live: {
     en: 'Live',
-    vi: 'Đang chạy',
+    vi: 'Đang hoạt động',
     zh: '运行中',
     ja: '公開中',
     ru: 'Работает',
@@ -5850,7 +6770,7 @@ export default {
   },
   sites_plan_label: {
     en: 'Plan',
-    vi: 'Gói',
+    vi: 'Gói dịch vụ',
     zh: '套餐',
     ja: 'プラン',
     ru: 'Тариф',
@@ -5858,7 +6778,7 @@ export default {
   },
   sites_no_plan: {
     en: 'No plan running',
-    vi: 'Không có gói nào đang chạy',
+    vi: 'Không có gói nào còn hiệu lực',
     zh: '没有生效的套餐',
     ja: '有効なプランなし',
     ru: 'Нет активного тарифа',
@@ -5906,7 +6826,7 @@ export default {
   },
   sites_domain_purchased: {
     en: 'Bought through biveit',
-    vi: 'Mua qua biveit',
+    vi: 'Mua qua Biveit',
     zh: '通过 biveit 购买',
     ja: 'biveit で購入',
     ru: 'Куплен через biveit',
@@ -5930,7 +6850,7 @@ export default {
   },
   sites_domain_admin: {
     en: 'Set up by biveit',
-    vi: 'Do biveit thiết lập',
+    vi: 'Do Biveit thiết lập',
     zh: '由 biveit 设置',
     ja: 'biveit が設定',
     ru: 'Настроен biveit',
@@ -5938,7 +6858,7 @@ export default {
   },
   sites_domain_renews: {
     en: 'renews {{date}}',
-    vi: 'gia hạn {{date}}',
+    vi: 'gia hạn vào ngày {{date}}',
     zh: '{{date}} 续费',
     ja: '{{date}} に更新',
     ru: 'продление {{date}}',
@@ -5946,7 +6866,7 @@ export default {
   },
   sites_domain_free_until: {
     en: 'free until {{date}}',
-    vi: 'miễn phí đến {{date}}',
+    vi: 'miễn phí đến ngày {{date}}',
     zh: '{{date}} 前免费',
     ja: '{{date}} まで無料',
     ru: 'бесплатно до {{date}}',
@@ -5962,7 +6882,7 @@ export default {
   },
   sites_last_deployed_label: {
     en: 'Last deployed',
-    vi: 'Triển khai gần nhất',
+    vi: 'Lần xuất bản gần nhất',
     zh: '最近部署',
     ja: '最終デプロイ',
     ru: 'Последняя публикация',
@@ -5970,7 +6890,7 @@ export default {
   },
   sites_notice_past_due: {
     en: 'Your last payment didn’t go through and we’re retrying it. Check your card under Billing on the Account tab.',
-    vi: 'Lần thanh toán gần nhất không thành công và chúng tôi đang thử lại. Hãy kiểm tra thẻ ở mục Thanh toán trong thẻ Tài khoản.',
+    vi: 'Giao dịch gần nhất không thành công. Hệ thống đang thử lại. Hãy mở thẻ Tài khoản và kiểm tra thông tin thẻ thanh toán trong mục Thanh toán.',
     zh: '上一次付款未成功，我们正在重试。请在“账户”标签页的账单中检查你的银行卡。',
     ja: '前回のお支払いが完了せず、再試行しています。「アカウント」タブの請求からカードをご確認ください。',
     ru: 'Последний платёж не прошёл, мы пробуем снова. Проверьте карту в разделе оплаты на вкладке «Аккаунт».',
@@ -5978,7 +6898,7 @@ export default {
   },
   sites_notice_cancelled: {
     en: 'This plan won’t renew, so hosting stops after {{date}}. To keep the site online, turn renewal back on under Billing on the Account tab.',
-    vi: 'Gói này sẽ không gia hạn nên việc lưu trữ sẽ dừng sau {{date}}. Để giữ trang trực tuyến, hãy bật lại gia hạn ở mục Thanh toán trong thẻ Tài khoản.',
+    vi: 'Gói này sẽ không gia hạn. Dịch vụ lưu trữ sẽ ngừng sau ngày {{date}}. Để duy trì website, hãy mở thẻ Tài khoản và bật lại tính năng gia hạn trong mục Thanh toán.',
     zh: '此套餐不会续费，托管将在 {{date}} 后停止。要保持网站在线，请在“账户”标签页的账单中重新开启续费。',
     ja: 'このプランは更新されないため、{{date}} 以降ホスティングが停止します。公開を続けるには、「アカウント」タブの請求から更新を再開してください。',
     ru: 'Этот тариф не продлится, поэтому хостинг остановится после {{date}}. Чтобы сайт продолжил работать, снова включите продление в разделе оплаты на вкладке «Аккаунт».',
@@ -5986,7 +6906,7 @@ export default {
   },
   sites_notice_not_servable: {
     en: 'We can’t find this domain’s DNS records, so visitors may not reach the site. Open the project to see what to fix.',
-    vi: 'Không tìm thấy bản ghi DNS của tên miền này nên khách có thể không vào được trang. Hãy mở dự án để xem cách sửa.',
+    vi: 'Biveit không tìm thấy bản ghi DNS của tên miền này nên khách có thể không truy cập được website. Hãy mở dự án để xem hướng dẫn khắc phục.',
     zh: '找不到此域名的 DNS 记录，访客可能无法打开网站。请打开项目查看如何修复。',
     ja: 'このドメインの DNS レコードが見つからないため、サイトにアクセスできない可能性があります。プロジェクトを開いて修正方法をご確認ください。',
     ru: 'Мы не находим DNS-записи этого домена, поэтому посетители могут не попасть на сайт. Откройте проект, чтобы узнать, что исправить.',
@@ -5994,7 +6914,7 @@ export default {
   },
   sites_notice_plan_ended: {
     en: 'This site’s plan has ended. Open the project and choose a plan to keep it online.',
-    vi: 'Gói của trang này đã kết thúc. Hãy mở dự án và chọn một gói để giữ trang trực tuyến.',
+    vi: 'Gói lưu trữ của website này đã kết thúc. Hãy mở dự án và chọn một gói để duy trì hoạt động của website.',
     zh: '此网站的套餐已结束。请打开项目并选择套餐，以保持网站在线。',
     ja: 'このサイトのプランは終了しました。公開を続けるには、プロジェクトを開いてプランを選んでください。',
     ru: 'Тариф этого сайта закончился. Откройте проект и выберите тариф, чтобы сайт продолжил работать.',
@@ -6002,7 +6922,7 @@ export default {
   },
   sites_visit: {
     en: 'Visit site',
-    vi: 'Xem trang',
+    vi: 'Xem website',
     zh: '访问网站',
     ja: 'サイトを開く',
     ru: 'Открыть сайт',
@@ -6042,7 +6962,7 @@ export default {
   },
   project_menu_trash_locked_launched: {
     en: 'Launched projects can only be archived',
-    vi: 'Dự án đã ra mắt chỉ có thể lưu trữ',
+    vi: 'Bạn chỉ có thể lưu trữ dự án đã xuất bản',
     zh: '已上线过的项目只能归档',
     ja: '公開したプロジェクトはアーカイブのみ可能です',
     ru: 'Опубликованные проекты можно только архивировать',
@@ -6058,7 +6978,7 @@ export default {
   },
   project_archive_body: {
     en: 'It leaves your project list. You can bring it back any time from Archived.',
-    vi: 'Dự án sẽ rời khỏi danh sách của bạn. Bạn có thể đưa lại bất cứ lúc nào từ mục Đã lưu trữ.',
+    vi: 'Dự án sẽ được chuyển khỏi danh sách hiện tại. Bạn có thể khôi phục dự án bất cứ lúc nào từ mục Đã lưu trữ.',
     zh: '它会从项目列表中移除。你可以随时在“已归档”中恢复。',
     ja: 'プロジェクト一覧から外れます。「アーカイブ」からいつでも戻せます。',
     ru: 'Он исчезнет из списка проектов. Вернуть его можно в любой момент из раздела «Архив».',
@@ -6074,7 +6994,7 @@ export default {
   },
   project_archive_failed: {
     en: 'Couldn’t archive this project. Please try again.',
-    vi: 'Không lưu trữ được dự án này. Vui lòng thử lại.',
+    vi: 'Không thể lưu trữ dự án. Vui lòng thử lại.',
     zh: '无法归档此项目，请重试。',
     ja: 'このプロジェクトをアーカイブできませんでした。もう一度お試しください。',
     ru: 'Не удалось отправить проект в архив. Попробуйте ещё раз.',
@@ -6090,7 +7010,7 @@ export default {
   },
   archived_subtitle: {
     en: 'Projects you’ve put away. Bring one back to open it again.',
-    vi: 'Các dự án bạn đã cất đi. Đưa một dự án trở lại để mở lại.',
+    vi: 'Khôi phục dự án đã lưu trữ để mở và tiếp tục chỉnh sửa.',
     zh: '你收起的项目。恢复后即可再次打开。',
     ja: 'しまっておいたプロジェクトです。戻すと再び開けます。',
     ru: 'Проекты, которые вы убрали. Верните проект, чтобы снова его открыть.',
@@ -6098,7 +7018,7 @@ export default {
   },
   archived_empty: {
     en: 'Nothing archived yet.',
-    vi: 'Chưa có gì được lưu trữ.',
+    vi: 'Chưa có dự án nào được lưu trữ.',
     zh: '还没有归档的项目。',
     ja: 'アーカイブされたプロジェクトはまだありません。',
     ru: 'В архиве пока пусто.',
@@ -6122,7 +7042,7 @@ export default {
   },
   archived_restore: {
     en: 'Bring back',
-    vi: 'Đưa trở lại',
+    vi: 'Khôi phục',
     zh: '恢复',
     ja: '戻す',
     ru: 'Вернуть',
@@ -6130,7 +7050,7 @@ export default {
   },
   archived_restored: {
     en: '“{{name}}” is back in your projects',
-    vi: '“{{name}}” đã trở lại danh sách dự án',
+    vi: 'Đã khôi phục dự án “{{name}}”',
     zh: '“{{name}}”已回到你的项目',
     ja: '「{{name}}」をプロジェクトに戻しました',
     ru: 'Проект «{{name}}» снова в списке',
@@ -6138,7 +7058,7 @@ export default {
   },
   archived_restore_failed: {
     en: 'Couldn’t bring this project back. Please try again.',
-    vi: 'Không đưa được dự án này trở lại. Vui lòng thử lại.',
+    vi: 'Không thể khôi phục dự án. Vui lòng thử lại.',
     zh: '无法恢复此项目，请重试。',
     ja: 'このプロジェクトを戻せませんでした。もう一度お試しください。',
     ru: 'Не удалось вернуть проект. Попробуйте ещё раз.',
@@ -6146,7 +7066,7 @@ export default {
   },
   trash_delete_locked: {
     en: 'This project is paid for or was launched, so it can’t be deleted. Restore it instead.',
-    vi: 'Dự án này đã thanh toán hoặc đã ra mắt nên không thể xóa. Hãy khôi phục dự án.',
+    vi: 'Bạn không thể xóa dự án đã thanh toán hoặc đã xuất bản. Hãy khôi phục dự án này.',
     zh: '此项目已付费或已上线，无法删除。请改为恢复。',
     ja: 'このプロジェクトは支払い済みまたは公開済みのため削除できません。代わりに復元してください。',
     ru: 'Этот проект оплачен или был опубликован, поэтому его нельзя удалить. Восстановите его.',
@@ -6154,7 +7074,7 @@ export default {
   },
   contact_eyebrow: {
     en: 'We read every message',
-    vi: 'Chúng tôi đọc mọi tin nhắn',
+    vi: 'Hỗ trợ khách hàng',
     zh: '每条消息我们都会阅读',
     ja: 'すべてのメッセージに目を通しています',
     ru: 'Мы читаем каждое сообщение',
@@ -6162,19 +7082,19 @@ export default {
   },
   contact_title: {
     en: 'Contact us',
-    vi: 'Liên hệ',
+    vi: 'Liên hệ với Biveit',
     zh: '联系我们',
     ja: 'お問い合わせ',
     ru: 'Связаться с нами',
     ko: '문의하기',
   },
   contact_subtitle: {
-    en: 'A question before you start, a problem with your site, or trouble getting into your account? Write to us and we\'ll reply by email within 3 business days.',
-    vi: 'Có câu hỏi trước khi bắt đầu, website gặp sự cố hay không đăng nhập được? Hãy nhắn cho chúng tôi, chúng tôi sẽ trả lời qua email trong vòng 3 ngày làm việc.',
-    zh: '开始之前有疑问、网站出了问题，或无法登录账户？给我们留言，我们会在 3 个工作日内通过邮件回复。',
-    ja: '始める前のご質問、サイトの不具合、アカウントにログインできないなど、お気軽にご連絡ください。3営業日以内にメールでお返事します。',
-    ru: 'Есть вопрос перед началом, проблема с сайтом или не удаётся войти в аккаунт? Напишите нам, и мы ответим по email в течение 3 рабочих дней.',
-    ko: '시작하기 전에 궁금한 점, 사이트 문제, 계정 로그인 문제가 있나요? 메시지를 남겨 주시면 영업일 기준 3일 이내에 이메일로 답변드릴게요.',
+    en: 'A question before you start, a problem with your site, or trouble getting into your account? Write to us and we\'ll reply by email within 24 hours.',
+    vi: 'Bạn cần tư vấn, gặp sự cố với website hoặc không đăng nhập được? Hãy gửi câu hỏi bên dưới. Biveit sẽ trả lời qua email trong vòng 24 giờ.',
+    zh: '开始之前有疑问、网站出了问题，或无法登录账户？给我们留言，我们会在 24 小时内通过邮件回复。',
+    ja: '始める前のご質問、サイトの不具合、アカウントにログインできないなど、お気軽にご連絡ください。24時間以内にメールでお返事します。',
+    ru: 'Есть вопрос перед началом, проблема с сайтом или не удаётся войти в аккаунт? Напишите нам, и мы ответим по email в течение 24 часов.',
+    ko: '시작하기 전에 궁금한 점, 사이트 문제, 계정 로그인 문제가 있나요? 메시지를 남겨 주시면 24시간 이내에 이메일로 답변드릴게요.',
   },
   contact_email_label: {
     en: 'Your email',
@@ -6186,7 +7106,7 @@ export default {
   },
   contact_message_label: {
     en: 'How can we help?',
-    vi: 'Chúng tôi có thể giúp gì?',
+    vi: 'Bạn cần hỗ trợ gì?',
     zh: '我们能帮你什么？',
     ja: 'どのようなご用件ですか？',
     ru: 'Чем мы можем помочь?',
@@ -6194,7 +7114,7 @@ export default {
   },
   contact_message_placeholder: {
     en: 'For example: I\'d like a booking page for my homestay. Can biveit do that?',
-    vi: 'Ví dụ: Mình muốn có trang đặt phòng cho homestay. biveit làm được không?',
+    vi: 'Tôi muốn khách đặt phòng trực tiếp trên website của homestay. Biveit có hỗ trợ tính năng này không?',
     zh: '例如：我想为我的民宿做一个预订页面，biveit 能做吗？',
     ja: '例：民泊の予約ページを作りたいのですが、biveit でできますか？',
     ru: 'Например: мне нужна страница бронирования для гостевого дома. biveit так умеет?',
@@ -6226,23 +7146,23 @@ export default {
   },
   contact_too_many: {
     en: 'You\'ve sent several messages already. Please wait an hour before sending another.',
-    vi: 'Bạn đã gửi khá nhiều tin nhắn. Vui lòng đợi một giờ rồi gửi tiếp.',
+    vi: 'Bạn đã gửi quá nhiều tin nhắn. Vui lòng chờ một giờ trước khi gửi tiếp.',
     zh: '你已经发送了多条消息，请一小时后再发送。',
     ja: 'すでに何件かメッセージを送信されています。1時間ほどおいてから送信してください。',
     ru: 'Вы уже отправили несколько сообщений. Подождите час, прежде чем отправить ещё одно.',
     ko: '이미 여러 개의 메시지를 보냈어요. 한 시간 뒤에 다시 보내 주세요.',
   },
   contact_sent: {
-    en: 'Thanks, we\'ve got your message. We\'ll reply to {{email}} within 3 business days.',
-    vi: 'Cảm ơn bạn, chúng tôi đã nhận được tin nhắn. Chúng tôi sẽ trả lời tới {{email}} trong vòng 3 ngày làm việc.',
-    zh: '谢谢，我们已收到你的消息，将在 3 个工作日内回复至 {{email}}。',
-    ja: 'メッセージを受け付けました。3営業日以内に {{email}} 宛てにお返事します。',
-    ru: 'Спасибо, мы получили ваше сообщение и ответим на {{email}} в течение 3 рабочих дней.',
-    ko: '메시지를 잘 받았어요. 영업일 기준 3일 이내에 {{email}}(으)로 답변드릴게요.',
+    en: 'Thanks, we\'ve got your message. We\'ll reply to {{email}} within 24 hours.',
+    vi: 'Cảm ơn bạn! Biveit đã nhận được tin nhắn và sẽ trả lời qua địa chỉ {{email}} trong vòng 24 giờ.',
+    zh: '谢谢，我们已收到你的消息，将在 24 小时内回复至 {{email}}。',
+    ja: 'メッセージを受け付けました。24時間以内に {{email}} 宛てにお返事します。',
+    ru: 'Спасибо, мы получили ваше сообщение и ответим на {{email}} в течение 24 часов.',
+    ko: '메시지를 잘 받았어요. 24시간 이내에 {{email}}(으)로 답변드릴게요.',
   },
   login_trouble: {
     en: 'Trouble signing in?',
-    vi: 'Không đăng nhập được?',
+    vi: 'Bạn gặp khó khăn khi đăng nhập?',
     zh: '登录遇到问题？',
     ja: 'ログインできませんか？',
     ru: 'Не получается войти?',

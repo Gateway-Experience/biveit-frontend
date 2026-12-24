@@ -28,8 +28,8 @@ export type AnalyticsEventMap = {
   };
   chat_error_shown: { project_id: number; code: string; scope?: 'ip' | 'user' };
   launch_dialog_opened: { project_id: number; mode: 'new' | 'domain'; source: LaunchSource };
-  // is_preselected: the plan was picked before the dialog opened (it then skips its plan step).
-  launch_option_selected: { project_id: number; step: 'plan' | 'domain'; plan?: PlanKey; domain_kind?: DomainKind; is_preselected: boolean };
+  // plan 'code_only': just the design and its code, no hosting.
+  launch_option_selected: { project_id: number; step: 'design' | 'plan' | 'domain'; plan?: PlanKey | 'code_only'; domain_kind?: DomainKind; is_preselected: boolean };
   checkout_started: { project_id: number; product: 'plan' | 'domain'; plan?: PlanKey; domain_kind?: DomainKind };
   launch_error_shown: { project_id: number; code: string };
   showcase_demo_clicked: { source: string; at: string };

@@ -100,6 +100,11 @@ export type DeploymentStatus = {
 // The calling admin's own sandbox mode (GET/PUT /admin/sandbox-mode): payments AND domains on their sandboxes.
 // sandbox: their own choice (null = none, they follow the server); effective: whether their purchases are in sandbox
 // mode now; server_sandbox: the server's default, for everyone without a choice of their own.
+export type FeatureFlag = { key: string; group: string; label: string; description: string; enabled: boolean };
+
+// purchases_open: whether anything can be bought right now (prices shown, and checkout really charging them).
+export type FeatureFlags = { features: FeatureFlag[]; purchases_open: boolean };
+
 export type SandboxMode = {
   sandbox: boolean | null;
   effective: boolean;
@@ -129,7 +134,7 @@ export type AiCostSeries = {
 // A project's plan as the admin page manages it (GET /admin/projects/<id>/plan): its latest plan or one-time
 // subscription that isn't deleted, expired or not. provider 'admin' = set by hand here (editable); a Polar one was
 // bought (delete only). created_at is when it starts; ends_at when it ends.
-export type AdminPlanName = 'monthly' | 'yearly' | 'one_time';
+export type AdminPlanName = 'ai_design' | 'specialist' | 'monthly' | 'yearly' | 'one_time';
 export type ProjectPlan = {
   id: number;
   provider: 'admin' | 'polar' | 'polar_sandbox' | string;

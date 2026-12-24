@@ -10,7 +10,7 @@ import { Spinner } from 'src/components/common/Spinner';
 import { Button } from 'src/components/shadui/button';
 import { Card, CardContent } from 'src/components/shadui/card';
 import { LAUNCH_QUERY_KEY, getDeployedSites } from 'src/services/launch';
-import { formatUsd } from 'src/services/pricing';
+import { formatMoney } from 'src/services/pricing';
 import { getSitePreviewUrl } from 'src/services/project';
 import type { DeployedSite } from 'src/types/launch';
 import { formatRelativeTime } from 'src/utils/common';
@@ -114,7 +114,7 @@ function DeployedSiteCard({ site }: { site: DeployedSite }) {
           <dl className='grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2'>
             <SiteDetail
               label={t('sites_plan_label')}
-              note={plan && t(`sites_price_${plan.interval}`, { price: formatUsd(plan.price_usd, i18n.language), ..._UNESCAPED })}
+              note={plan && t(`sites_price_${plan.interval}`, { price: formatMoney(plan.price, plan.currency, i18n.language), ..._UNESCAPED })}
             >
               {plan ? t(`launch_plan_${plan.plan}`) : t('sites_no_plan')}
             </SiteDetail>

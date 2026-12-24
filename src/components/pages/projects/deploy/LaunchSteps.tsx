@@ -25,7 +25,7 @@ export default function LaunchSteps() {
             {index < _STEPS.length - 1 && (
               <span aria-hidden='true' className='absolute top-5 left-[calc(50%+1.5rem)] w-[calc(100%-3rem+0.5rem)] border-t-2 border-dotted border-primary/50' />
             )}
-            <span className='relative grid size-10 place-items-center rounded-2xl bg-primary/20 text-[color-mix(in_oklab,var(--primary)_60%,var(--brand-ink))] dark:text-primary'>
+            <span className='relative grid size-10 place-items-center rounded-2xl bg-primary/20 text-brand-strong '>
               <step.Icon className='size-4.5' />
               <span className='absolute -top-1.5 -right-1.5 grid size-4.5 place-items-center rounded-full bg-brand-light text-[0.625rem] font-bold text-brand-ink'>{index + 1}</span>
             </span>

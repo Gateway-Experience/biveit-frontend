@@ -134,7 +134,7 @@ export default function AdminDomainTest() {
                       onClick={() => setSelectedDomain(domain.domainName)}
                       data-domain={domain.domainName}
                     >
-                      <td className='py-2 pr-4 font-medium text-primary'>{domain.domainName}</td>
+                      <td className='py-2 pr-4 font-medium text-brand-strong'>{domain.domainName}</td>
                       <td className='py-2 pr-4'>{_formatDate(domain.expireDate)}</td>
                       <td className='py-2 pr-4'>{domain.locked ? 'yes' : 'no'}</td>
                       <td className='py-2'>{domain.autorenewEnabled ? 'on' : 'off'}</td>

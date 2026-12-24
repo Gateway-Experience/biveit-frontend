@@ -60,7 +60,7 @@ export default function AdminDashboard() {
                 <tr key={project.id} className='border-b last:border-0 hover:bg-muted/50' data-projectid={project.id}>
                   <td className='py-2 pr-4 font-mono'>{project.id}</td>
                   <td className='py-2 pr-4'>
-                    <Link to={`${PATHS.admin}/projects/${project.id}`} className='font-medium text-primary hover:underline'>
+                    <Link to={`${PATHS.admin}/projects/${project.id}`} className='font-medium text-brand-strong hover:underline'>
                       {project.name}
                     </Link>
                   </td>

@@ -1,11 +1,9 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
-import { PATHS, SUPPORT_EMAIL } from 'src/utils/constants';
+import { ARE_POLICIES_SHOWN, PATHS, SUPPORT_EMAIL, TERMS_VERSION } from 'src/utils/constants';
 
-// Bump this whenever the terms change. A fixed date (not "today") so the page doesn't claim a fresh update on
-// every visit. Month is 0-based.
-const LAST_UPDATED = new Date(2026, 9, 28);
+const LAST_UPDATED = new Date(`${TERMS_VERSION}T00:00:00`);
 
 // Keep these in step with how the product actually works and is sold:
 // - what's paid for, and when: PRICING in utils/constants (the Pricing page reads it too)
@@ -15,6 +13,8 @@ const LAST_UPDATED = new Date(2026, 9, 28);
 const SECTIONS: { titleKey: string; bodyKey: string; link?: { to: string; labelKey: string } }[] = [
   { titleKey: 'terms_account_title', bodyKey: 'terms_account_body' },
   { titleKey: 'terms_service_title', bodyKey: 'terms_service_body' },
+  // Both sides' rights and duties: the e-commerce decree (248/2026/ND-CP, article 6) wants them published.
+  { titleKey: 'terms_rights_title', bodyKey: 'terms_rights_body' },
   { titleKey: 'terms_content_title', bodyKey: 'terms_content_body' },
   { titleKey: 'terms_ai_title', bodyKey: 'terms_ai_body', link: { to: PATHS.privacyPolicy, labelKey: 'privacy_policy_title' } },
   { titleKey: 'terms_use_title', bodyKey: 'terms_use_body' },
@@ -22,7 +22,11 @@ const SECTIONS: { titleKey: string; bodyKey: string; link?: { to: string; labelK
   { titleKey: 'terms_prohibited_title', bodyKey: 'terms_prohibited_body' },
   { titleKey: 'terms_payments_title', bodyKey: 'terms_payments_body', link: { to: PATHS.pricing, labelKey: 'pricing_nav' } },
   { titleKey: 'terms_domains_title', bodyKey: 'terms_domains_body' },
-  { titleKey: 'terms_ending_title', bodyKey: 'terms_ending_body' },
+  {
+    titleKey: 'terms_ending_title',
+    bodyKey: 'terms_ending_body',
+    link: ARE_POLICIES_SHOWN ? { to: PATHS.refundPolicy, labelKey: 'policy_refund_title' } : undefined,
+  },
   { titleKey: 'terms_availability_title', bodyKey: 'terms_availability_body' },
   { titleKey: 'terms_liability_title', bodyKey: 'terms_liability_body' },
   { titleKey: 'terms_changes_title', bodyKey: 'terms_changes_body' },

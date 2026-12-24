@@ -4,18 +4,20 @@ import { useTranslation } from 'react-i18next';
 import { Controller, useForm } from 'react-hook-form';
 
 import FormField from 'src/components/common/FormField';
+import PolicyLinks, { ORDER_POLICIES } from 'src/components/common/PolicyLinks';
 import { Spinner } from 'src/components/common/Spinner';
 import { DnsRecordsTable } from 'src/components/pages/projects/launch/LaunchProgress';
 import OtherPaymentContacts from 'src/components/pages/projects/launch/OtherPaymentContacts';
 import { Button } from 'src/components/shadui/button';
 import { Checkbox } from 'src/components/shadui/checkbox';
-import { formatUsd, getRegularPrice } from 'src/services/pricing';
-import type { DnsRecord, DomainChoice, LaunchPlan, PlanKey, Registrant } from 'src/types/launch';
+import { formatMoney, getCurrency, getRegularPrice } from 'src/services/pricing';
+import type { DesignKey, DnsRecord, DomainChoice, HostingKey, LaunchPlan, Registrant } from 'src/types/launch';
 
 // Intentions: the last screen before paying -- every line with what it costs today, what renews when and for how
 // much, the owner details a domain bought through us is registered with, and the terms to agree to. "Continue to
 // payment" hands it all over (onPay); the backend checks everything again, so this is what the user sees, not what
-// decides. `plan` is null when only a domain is bought (the plan already runs).
+// decides. `design` is null when it's paid for already, `plan` when only a domain is bought (the plan already runs) or
+// when they host the site themselves (just the code).
 
 type RegistrantFieldKey = keyof Registrant;
 
@@ -38,10 +40,11 @@ function formatDateIn(days: number, language: string) {
   return new Date(Date.now() + days * 24 * 60 * 60 * 1000).toLocaleDateString(language);
 }
 
-export default function ReviewStep({ projectId, projectName, plan, plans, domain, ownDomainRecords, isDiscounted, defaultEmail, isPaying, onPay, onBack }: {
+export default function ReviewStep({ projectId, projectName, design, plan, plans, domain, ownDomainRecords, isDiscounted, defaultEmail, isPaying, onPay, onBack }: {
   projectId: number;
   projectName: string;
-  plan: PlanKey | null;
+  design: DesignKey | null;
+  plan: HostingKey | null;
   plans: LaunchPlan[];
   domain: DomainChoice | null;
   ownDomainRecords: DnsRecord[] | null;
@@ -57,23 +60,35 @@ export default function ReviewStep({ projectId, projectName, plan, plans, domain
   const { control, handleSubmit } = useForm<Registrant>({
     defaultValues: { ..._.mapValues(_.keyBy(_REGISTRANT_FIELDS, 'key'), () => ''), email: defaultEmail } as Registrant,
   });
-  const money = (amount: number) => formatUsd(amount, i18n.language);
-  const planInfo = _.find(plans, { key: plan || undefined });
-  const domainToday = isBuyingDomain && !isDiscounted ? domain.price_per_year : 0;
-  const dueToday = (planInfo?.price_usd || 0) + domainToday;
+  const currency = getCurrency();
+  const money = (amount: number) => formatMoney(amount, currency, i18n.language);
+  const designInfo = design && _.find(plans, { key: design });
+  const planInfo = plan && _.find(plans, { key: plan });
+  const domainPrice = isBuyingDomain ? domain.prices[currency] : 0;
+  const domainToday = isDiscounted ? 0 : domainPrice;
+  const dueToday = (designInfo?.prices[currency] || 0) + (planInfo?.prices[currency] || 0) + domainToday;
+  const isCodeOnly = !!design && !plan;
   const planRenewsInDays = plan === 'yearly' ? 365 : 30;
   const lines = _.compact([
-    // The plan's usual price crossed out while it's on sale (display only: today's price is what's charged).
-    planInfo && { key: 'plan', label: t('launch_review_plan_line', { plan: t(`launch_plan_${planInfo.key}`) }), today: planInfo.price_usd, regular: getRegularPrice(planInfo.key) },
+    // The usual price crossed out while it's on sale (display only: today's price is what's charged).
+    design && designInfo && { key: 'design', label: t(`launch_plan_${design}`), today: designInfo.prices[currency], regular: getRegularPrice(design, currency) },
+    plan && planInfo && { key: 'plan', label: t('launch_review_plan_line', { plan: t(`launch_plan_${plan}`) }), today: planInfo.prices[currency], regular: getRegularPrice(plan, currency) },
     isBuyingDomain && {
       key: 'domain',
       label: t('launch_review_domain_line', { domain: domain.name }),
       today: domainToday,
-      regular: isDiscounted ? domain.price_per_year : null,
+      regular: isDiscounted ? domainPrice : null,
     },
     domain?.kind === 'own' && { key: 'domain', label: `${t('launch_review_domain_line', { domain: domain.name })}: ${t('launch_review_own_domain')}`, today: 0, regular: null },
     domain?.kind === 'subdomain' && { key: 'domain', label: `${t('launch_review_domain_line', { domain: domain.name })}: ${t('launch_review_subdomain')}`, today: 0, regular: null },
   ]);
+  // One payment each, in this order (the provider has no cart). A free first year still goes through its checkout.
+  const paymentLines = _.filter(lines, line => line.key !== 'domain' || isBuyingDomain);
+  const deliveries = _.map(paymentLines, line => ({
+    key: line.key,
+    label: line.label,
+    text: t(`orders_delivery_${line.key === 'design' ? design : line.key}`),
+  }));
   const submit = handleSubmit(registrant => onPay(isBuyingDomain ? registrant : null));
 
   return (
@@ -81,35 +96,62 @@ export default function ReviewStep({ projectId, projectName, plan, plans, domain
       <div className='rounded-2xl border bg-card p-4 text-sm'>
         {_.map(lines, line => (
           <div key={line.key} className='flex justify-between gap-3 py-1.5' data-line={line.key}>
-            <span>{line.label}</span>
+            <span>{t('launch_review_quantity', { item: line.label, interpolation: { escapeValue: false } })}</span>
             <span className='shrink-0'>
               {line.regular !== null && <s className='mr-1.5 text-muted-foreground'>{money(line.regular)}</s>}
               {money(line.today)}
             </span>
           </div>
         ))}
+        <div className='flex justify-between gap-3 py-1.5 text-muted-foreground' data-line='tax'>
+          <span>{t('launch_review_tax')}</span>
+          <span>{t('launch_review_tax_later')}</span>
+        </div>
         <div className='mt-2 flex justify-between gap-3 border-t pt-2 font-bold'>
           <span>{t('launch_review_due_today')}</span>
           <span data-total={dueToday}>{money(dueToday)}</span>
         </div>
+        <p className='mt-1 text-xs text-muted-foreground'>{t('pricing_tax_note')}</p>
       </div>
 
+      {/* How and when each is delivered, and how it's paid: shown before ordering, as the e-commerce law asks (122/2025/QH15,
+          article 12.1), in the same words as on the order afterwards (Orders). Paying in VND isn't built yet. */}
+      <dl className='grid gap-3 text-xs' data-component='order-terms'>
+        <div>
+          <dt className='text-muted-foreground'>{t('orders_delivery')}</dt>
+          {_.map(deliveries, delivery => <dd key={delivery.key} className='mt-0.5'>{delivery.label}: {delivery.text}</dd>)}
+        </div>
+        {currency === 'usd' && (
+          <div>
+            <dt className='text-muted-foreground'>{t('orders_payment_method')}</dt>
+            <dd className='mt-0.5'>{t('orders_method_card')}</dd>
+          </div>
+        )}
+      </dl>
+
       <div className='text-xs text-muted-foreground'>
-        {plan === 'one_time' && <p>{t('launch_review_one_time_note', { date: formatDateIn(planInfo?.edit_days || 30, i18n.language), interpolation: { escapeValue: false } })}</p>}
-        {plan !== 'one_time' && (
+        {isCodeOnly && <p>{t('launch_review_one_time_note', { date: formatDateIn(designInfo?.edit_days || 30, i18n.language), interpolation: { escapeValue: false } })}</p>}
+        {!isCodeOnly && (plan || isBuyingDomain) && (
           <>
             <p>{t('launch_review_renews')}</p>
             <ul className='mt-1 list-disc pl-5'>
               {planInfo && (
-                <li>{t('launch_review_renews_plan', { plan: t(`launch_plan_${planInfo.key}`), price: money(planInfo.price_usd), date: formatDateIn(planRenewsInDays, i18n.language), interpolation: { escapeValue: false } })}</li>
+                <li>{t('launch_review_renews_plan', { plan: t(`launch_plan_${planInfo.key}`), price: money(planInfo.prices[currency]), date: formatDateIn(planRenewsInDays, i18n.language), interpolation: { escapeValue: false } })}</li>
               )}
               {isBuyingDomain && (
-                <li>{t('launch_review_renews_domain', { domain: domain.name, price: money(domain.price_per_year), date: formatDateIn(365, i18n.language), interpolation: { escapeValue: false } })}</li>
+                <li>{t('launch_review_renews_domain', { domain: domain.name, price: money(domainPrice), date: formatDateIn(365, i18n.language), interpolation: { escapeValue: false } })}</li>
               )}
             </ul>
             <p className='mt-1'>{t('launch_review_cancel_anytime')}</p>
-            {planInfo && isBuyingDomain && <p className='mt-1'>{t('launch_review_two_steps')}</p>}
           </>
+        )}
+        {paymentLines.length > 1 && (
+          <div className='mt-2' data-component='payment-steps'>
+            <p>{t('launch_review_steps', { total: paymentLines.length })}</p>
+            <ol className='mt-1 list-decimal pl-5'>
+              {_.map(paymentLines, line => <li key={line.key}>{line.label}</li>)}
+            </ol>
+          </div>
         )}
       </div>
 
@@ -151,7 +193,7 @@ export default function ReviewStep({ projectId, projectName, plan, plans, domain
 
       <label className='flex items-start gap-2.5 text-sm'>
         <Checkbox checked={hasAgreed} onCheckedChange={checked => setHasAgreed(!!checked)} className='mt-0.5' data-input='terms' />
-        {t('launch_terms_agree')}
+        <span>{t('launch_terms_agree')} {t('launch_policies_agree')} <PolicyLinks policies={ORDER_POLICIES} /></span>
       </label>
 
       <div className='flex justify-between gap-2'>

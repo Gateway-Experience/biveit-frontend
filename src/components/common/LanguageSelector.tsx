@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { cn } from 'cn';
 
 import { Button } from 'src/components/shadui/button';
+import { useEnabledLanguages } from 'src/services/systemConfig';
 import { useStore } from 'src/state-store';
 import { useUpdateUser } from 'src/utils/hooks';
 import {
@@ -22,6 +23,7 @@ import { SUPPORTED_LANGUAGES } from 'src/utils/constants';
 // `options.label`: what goes next to the flag: the language's code ("EN", the default), its own name
 // ("English", for roomier spots like the sidebar), or nothing (a tight spot like the collapsed sidebar).
 // `options.side`: which side of the button the menu opens on.
+// Languages switched off on the admin Features page aren't offered (AppProvider moves people off them).
 // The menu's items are radio items: the language in use carries a tick (the focus highlight alone sits on the first
 // item when the menu opens, which made English look chosen whatever the language).
 export default function LanguageSelector({ className, options = {} }: {
@@ -32,6 +34,7 @@ export default function LanguageSelector({ className, options = {} }: {
   const { t, i18n } = useTranslation();
   const user = useStore(state => state.user);
   const updateUser = useUpdateUser();
+  const enabledLanguages = useEnabledLanguages();
 
   const selectLanguage = (code: string) => {
     i18n.changeLanguage(code);
@@ -60,7 +63,7 @@ export default function LanguageSelector({ className, options = {} }: {
       </DropdownMenuTrigger>
       <DropdownMenuContent data-menu='language' side={side} align='end' className='max-h-[70svh] w-auto min-w-0 overflow-y-auto'>
         <DropdownMenuRadioGroup value={currentLanguage.code} onValueChange={code => selectLanguage(code)}>
-          {SUPPORTED_LANGUAGES.map(language => (
+          {enabledLanguages.map(language => (
             // closeOnClick: radio items stay open after a pick by default; this is a pick-and-go menu.
             <DropdownMenuRadioItem key={language.code} value={language.code} closeOnClick data-language-option={language.code}>
               <language.Flag aria-hidden='true' className='h-4 w-auto rounded-[2px] shadow-[0_0_0_1px_var(--border)]' />

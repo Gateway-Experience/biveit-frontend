@@ -13,19 +13,25 @@ import { ADMIN_QUERY_KEY, deleteProjectPlan, getProjectPlan, saveProjectPlan } f
 import type { AdminPlanName, ProjectPlan } from 'src/types/admin';
 
 // Intentions: a project's plan on its admin page. With none (or after deleting it), the admin can give it one by hand:
-// monthly / yearly / one-time, from (now by default) to (from + the plan's period by default -- it follows from and
+// a design, monthly or yearly, from (now by default) to (from + the plan's period by default -- it follows from and
 // the plan until the admin edits it). One set here can be edited or deleted; a bought one (Polar) can only be
 // deleted, and deleting it doesn't stop Polar charging -- that's cancelled in Polar's dashboard. English only, like
 // the rest of /admin.
 
-const PLAN_LABELS: Record<AdminPlanName, string> = { monthly: 'Monthly', yearly: 'Yearly', one_time: 'One-time' };
+const PLAN_LABELS: Record<AdminPlanName, string> = {
+  ai_design: 'AI design',
+  specialist: 'Design with a specialist',
+  monthly: 'Monthly',
+  yearly: 'Yearly',
+  one_time: 'One-time (old)',
+};
 
-// The default length of each plan. One-time: the agent access a bought one gives (the BE's PLANS edit_days).
+// The default length of each plan. A design: the agent access a bought one gives (the BE's PLANS edit_days).
 const _addPeriod = (date: Date, plan: AdminPlanName) => {
   const next = new Date(date);
   if (plan === 'monthly') next.setMonth(next.getMonth() + 1);
   if (plan === 'yearly') next.setFullYear(next.getFullYear() + 1);
-  if (plan === 'one_time') next.setDate(next.getDate() + 30);
+  if (_.includes(['ai_design', 'specialist', 'one_time'], plan)) next.setDate(next.getDate() + 30);
   return next;
 };
 

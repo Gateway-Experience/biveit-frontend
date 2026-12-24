@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import _ from 'lodash';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { CreditCardIcon, ExternalLinkIcon, KeyRoundIcon, PencilIcon, RocketIcon, Trash2Icon, UserRoundIcon } from 'lucide-react';
 import { cn } from 'cn';
@@ -21,6 +21,7 @@ import { Tabs, TabsContent } from 'src/components/shadui/tabs';
 import { useStore } from 'src/state-store';
 import { getAvatarUrl, getDisplayName, getUsername } from 'src/services/user';
 import type { User } from 'src/types/user';
+import { PATHS } from 'src/utils/constants';
 import { useIsMobile, useUpdateUser } from 'src/utils/hooks';
 import { callBe } from 'src/utils/request';
 
@@ -344,6 +345,7 @@ function BillingSection() {
           {t('profile_billing_manage')}
           <ExternalLinkIcon data-icon='inline-end' />
         </Button>
+        <Link to={PATHS.orders} className='text-sm font-medium underline underline-offset-2'>{t('orders_title')}</Link>
         <p className='text-xs text-muted-foreground'>{t('profile_billing_sign_in_hint')}</p>
       </div>
     </ProfileSection>

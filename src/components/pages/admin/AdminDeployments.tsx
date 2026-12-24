@@ -75,7 +75,7 @@ export default function AdminDeployments({ projectId }: { projectId: number }) {
           <dd className='flex flex-col'>
             {_.isEmpty(status.urls) && <span className='font-mono text-xs leading-5'>no domains</span>}
             {_.map(status.urls, url => (
-              <a key={url} href={url} target='_blank' rel='noreferrer' className='font-mono text-xs leading-5 text-primary hover:underline'>{url}</a>
+              <a key={url} href={url} target='_blank' rel='noreferrer' className='font-mono text-xs leading-5 text-brand-strong hover:underline'>{url}</a>
             ))}
           </dd>
         </dl>

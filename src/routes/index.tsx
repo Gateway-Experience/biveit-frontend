@@ -18,9 +18,12 @@ import ResetPassword from 'src/components/pages/auth/ResetPassword';
 import PrivacyPolicy from 'src/components/pages/PrivacyPolicy';
 import TermsOfService from 'src/components/pages/TermsOfService';
 import CookiePolicy from 'src/components/pages/CookiePolicy';
+import { POLICIES } from 'src/components/pages/policies/policies';
+import PolicyPage from 'src/components/pages/policies/PolicyPage';
+import Orders from 'src/components/pages/Orders';
 import Pricing from 'src/components/pages/Pricing';
 import ContactUs from 'src/components/pages/ContactUs';
-import { PATHS } from 'src/utils/constants';
+import { ARE_POLICIES_SHOWN, PATHS } from 'src/utils/constants';
 import ShowCase from 'src/components/pages/ShowCase';
 import AdminDashboard from 'src/components/pages/admin/AdminDashboard';
 import AdminProjectDetail from 'src/components/pages/admin/AdminProjectDetail';
@@ -28,10 +31,12 @@ import AdminDomainTest from 'src/components/pages/admin/AdminDomainTest';
 import AdminAiUsage from 'src/components/pages/admin/AdminAiUsage';
 import AdminUsers from 'src/components/pages/admin/AdminUsers';
 import AdminSupport from 'src/components/pages/admin/AdminSupport';
+import AdminFeatures from 'src/components/pages/admin/AdminFeatures';
 import AdminConversation from 'src/components/pages/admin/AdminConversation';
 import { useStore } from 'src/state-store';
 import { isSignedInUser } from 'src/services/user';
 import { withArrivalSource } from 'src/services/arrivalSource';
+import { withThemeChoice } from 'src/services/theme';
 
 // Use ProtectedRoute for routes that are for logged in users only.
 // Unauthorized users going there will be redirected to the login page.
@@ -44,7 +49,7 @@ const _LANDING_URL = import.meta.env.VITE_LANDING_URL;
 // domain would sign up as "came from app.biveit.com".
 function RedirectToLanding() {
   useEffect(() => {
-    window.location.replace(withArrivalSource(_LANDING_URL));
+    window.location.replace(withThemeChoice(withArrivalSource(_LANDING_URL)));
   }, []);
   return null;
 }
@@ -76,6 +81,7 @@ function AppRoutes() {
         <Route path={PATHS.trash} element={<ProtectedRoute><ProjectTrash /></ProtectedRoute>} />
         <Route path={PATHS.archived} element={<ProtectedRoute><ProjectArchive /></ProtectedRoute>} />
         <Route path={PATHS.userProfile} element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
+        <Route path={PATHS.orders} element={<ProtectedRoute><Orders /></ProtectedRoute>} />
         <Route path='/showcase' element={<ShowCase />} />
       </Route>
       {/* The admin pages have their own frame and sidebar (AdminLayout), not the app's. */}
@@ -87,11 +93,15 @@ function AppRoutes() {
         <Route path={PATHS.adminAiUsage} element={<AdminAiUsage />} />
         <Route path={PATHS.adminUsers} element={<AdminUsers />} />
         <Route path={PATHS.adminSupport} element={<AdminSupport />} />
+        <Route path={PATHS.adminFeatures} element={<AdminFeatures />} />
       </Route>
       <Route element={<OpenPageLayout />}>
         <Route path={PATHS.termsOfService} element={<TermsOfService />} />
         <Route path={PATHS.privacyPolicy} element={<PrivacyPolicy />} />
         <Route path={PATHS.cookiePolicy} element={<CookiePolicy />} />
+        {ARE_POLICIES_SHOWN && POLICIES.map(policy => (
+          <Route key={policy.id} path={policy.path} element={<PolicyPage policy={policy} />} />
+        ))}
         <Route path={PATHS.pricing} element={<Pricing />} />
         <Route path={PATHS.contact} element={<ContactUs />} />
       </Route>
